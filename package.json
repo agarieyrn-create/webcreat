@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node agents/orchestrator.js",
     "create": "node agents/orchestrator.js",
-    "demo": "node agents/demo.js"
+    "demo": "node agents/demo.js",
+    "serve": "node serve.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0"
