@@ -63,6 +63,11 @@
     position: relative; z-index: 1; min-height: 100vh;
     display: flex; align-items: center; padding: 7rem 2rem 4rem;
     overflow: hidden;
+    background-image:
+      linear-gradient(to right, rgba(10,10,10,0.97) 40%, rgba(10,10,10,0.55) 100%),
+      url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400&q=80&fit=crop');
+    background-size: cover;
+    background-position: center;
   }
   .hero::before {
     content: '';
@@ -244,8 +249,17 @@
   }
   .workout-card:hover { border-color: var(--yellow); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
   .workout-img {
-    height: 140px; display: flex; align-items: center; justify-content: center;
-    font-size: 3.5rem; position: relative;
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .workout-img img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .workout-card:hover .workout-img img { transform: scale(1.07); }
+  .workout-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.55) 100%);
   }
   .workout-level {
     position: absolute; top: 0.75rem; right: 0.75rem;
@@ -327,11 +341,16 @@
     transition: all 0.3s;
   }
   .transform-card:hover { border-color: rgba(255,229,0,0.3); transform: translateY(-4px); }
-  .transform-photos { display: grid; grid-template-columns: 1fr 1fr; height: 180px; }
+  .transform-photos { display: grid; grid-template-columns: 1fr 1fr; height: 240px; }
   .transform-photo {
     display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
-    position: relative;
+    position: relative; overflow: hidden;
   }
+  .transform-photo img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    transition: transform 0.5s ease;
+  }
+  .transform-card:hover .transform-photo img { transform: scale(1.04); }
   .transform-photo:first-child { background: var(--black); }
   .transform-photo:last-child { background: linear-gradient(135deg, #1a1a1a, #252525); }
   .transform-photo-label {
@@ -674,12 +693,12 @@ const features = [
 ];
 
 const workouts = [
-  { icon: '💪', name: '上半身 パワートレーニング', dur: '35分', cal: 280, level: 'intermediate', bg: 'linear-gradient(135deg,#1a1a2e,#16213e)' },
-  { icon: '🏃', name: 'HIIT インターバル', dur: '20分', cal: 320, level: 'advanced', bg: 'linear-gradient(135deg,#2d1b69,#11001c)' },
-  { icon: '🧘', name: 'ヨガ モーニングフロー', dur: '30分', cal: 140, level: 'beginner', bg: 'linear-gradient(135deg,#1a3a2a,#0d1f16)' },
-  { icon: '🚴', name: 'サイクリング エンデュランス', dur: '45分', cal: 420, level: 'intermediate', bg: 'linear-gradient(135deg,#2a1a3a,#0d0d2b)' },
-  { icon: '🔥', name: 'フルボディ バーン', dur: '25分', cal: 350, level: 'advanced', bg: 'linear-gradient(135deg,#3a1a1a,#1a0d0d)' },
-  { icon: '🤸', name: 'ストレッチ & リカバリー', dur: '20分', cal: 80, level: 'beginner', bg: 'linear-gradient(135deg,#1a2a3a,#0d1622)' },
+  { img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=480&h=320&fit=crop&q=80', name: '上半身 パワートレーニング', dur: '35分', cal: 280, level: 'intermediate' },
+  { img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=480&h=320&fit=crop&q=80', name: 'HIIT インターバル', dur: '20分', cal: 320, level: 'advanced' },
+  { img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=480&h=320&fit=crop&q=80', name: 'ヨガ モーニングフロー', dur: '30分', cal: 140, level: 'beginner' },
+  { img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=480&h=320&fit=crop&q=80', name: 'サイクリング エンデュランス', dur: '45分', cal: 420, level: 'intermediate' },
+  { img: 'https://images.unsplash.com/photo-1549576490-b0ec4ca97b1c?w=480&h=320&fit=crop&q=80', name: 'フルボディ バーン', dur: '25分', cal: 350, level: 'advanced' },
+  { img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&h=320&fit=crop&q=80', name: 'ストレッチ & リカバリー', dur: '20分', cal: 80, level: 'beginner' },
 ];
 
 const pricingData = {
@@ -730,9 +749,24 @@ const pricingData = {
 };
 
 const transformations = [
-  { name: '田中 誠', period: '30日間のチャレンジ', before: '85', after: '79.8', weightDiff: '-5.2kg', muscleDiff: '+2.1%', emoji: '🧔', quote: '毎朝20分のHIITを続けた結果、これほど変われるとは思いませんでした。AIトレーナーのアドバイスが的確すぎる！' },
-  { name: '鈴木 あかね', period: '60日間のプログラム', before: '62', after: '54.3', weightDiff: '-7.7kg', muscleDiff: '+1.8%', emoji: '👩', quote: 'ヨガとHIITを組み合わせたプランで、体型が劇的に変化。栄養管理機能のおかげで食事改革もできました。' },
-  { name: '佐藤 大輔', period: '90日間のトレーニング', before: '78', after: '71.2', weightDiff: '-6.8kg', muscleDiff: '+4.3%', emoji: '🧑', quote: '3ヶ月で筋肉量が大幅アップ。コミュニティの仲間の応援が継続の原動力になりました。ありがとうFitLife！' },
+  {
+    name: '田中 誠', period: '30日間のチャレンジ', weightDiff: '-5.2kg', muscleDiff: '+2.1%',
+    beforeImg: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=240&h=360&fit=crop&q=80&crop=top',
+    afterImg:  'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=240&h=360&fit=crop&q=80&crop=top',
+    quote: '毎朝20分のHIITを続けた結果、これほど変われるとは思いませんでした。AIトレーナーのアドバイスが的確すぎる！'
+  },
+  {
+    name: '鈴木 あかね', period: '60日間のプログラム', weightDiff: '-7.7kg', muscleDiff: '+1.8%',
+    beforeImg: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=240&h=360&fit=crop&q=80&crop=top',
+    afterImg:  'https://images.unsplash.com/photo-1552058426-2c66a776bcfe?w=240&h=360&fit=crop&q=80&crop=top',
+    quote: 'ヨガとHIITを組み合わせたプランで、体型が劇的に変化。栄養管理機能のおかげで食事改革もできました。'
+  },
+  {
+    name: '佐藤 大輔', period: '90日間のトレーニング', weightDiff: '-6.8kg', muscleDiff: '+4.3%',
+    beforeImg: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=360&fit=crop&q=80&crop=top',
+    afterImg:  'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=240&h=360&fit=crop&q=80&crop=top',
+    quote: '3ヶ月で筋肉量が大幅アップ。コミュニティの仲間の応援が継続の原動力になりました。ありがとうFitLife！'
+  },
 ];
 
 // ---- RENDER ----
@@ -746,8 +780,9 @@ document.getElementById('features-grid').innerHTML = features.map(f => `
 
 document.getElementById('carousel-track').innerHTML = workouts.map(w => `
   <div class="workout-card">
-    <div class="workout-img" style="background:${w.bg}">
-      ${w.icon}
+    <div class="workout-img">
+      <img src="${w.img}" alt="${w.name}" loading="lazy">
+      <div class="workout-img-overlay"></div>
       <div class="workout-level ${w.level === 'beginner' ? 'level-beginner' : w.level === 'intermediate' ? 'level-intermediate' : 'level-advanced'}">
         ${w.level === 'beginner' ? '初級' : w.level === 'intermediate' ? '中級' : '上級'}
       </div>
@@ -838,13 +873,13 @@ function startTrial() {
 document.getElementById('transform-grid').innerHTML = transformations.map(t => `
   <div class="transform-card">
     <div class="transform-photos">
-      <div class="transform-photo" style="background:var(--black);">
-        <span>${t.emoji}</span>
+      <div class="transform-photo">
+        <img src="${t.beforeImg}" alt="${t.name} before" loading="lazy">
         <div class="transform-photo-label">Before</div>
       </div>
       <div class="transform-divider">→</div>
-      <div class="transform-photo" style="background:var(--black3);">
-        <span style="filter:brightness(1.2);">${t.emoji}</span>
+      <div class="transform-photo">
+        <img src="${t.afterImg}" alt="${t.name} after" loading="lazy">
         <div class="transform-photo-label">After</div>
       </div>
     </div>
