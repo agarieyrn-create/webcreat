@@ -172,6 +172,9 @@
     position:absolute;
     inset:0;
     background:linear-gradient(135deg,#1A1A1A 0%,#2D2520 40%,#3D3028 100%);
+    background-image: linear-gradient(to bottom, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.75) 100%), url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80&fit=crop');
+    background-size: cover;
+    background-position: center;
     z-index:0;
   }
   .hero-pattern {
@@ -354,20 +357,16 @@
   .product-img {
     width:100%;
     height:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
     position:relative;
     transition:transform 0.5s ease;
-    font-size:0.75rem;
-    font-weight:600;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:rgba(255,255,255,0.7);
-    text-align:center;
-    padding:16px;
+    overflow:hidden;
   }
-  .product-card:hover .product-img { transform:scale(1.04); }
+  .product-img img {
+    width:100%; height:100%; object-fit:cover; object-position:top center;
+    transition:transform 0.5s ease;
+    display:block;
+  }
+  .product-card:hover .product-img img { transform:scale(1.05); }
   .product-overlay {
     position:absolute;
     inset:0;
@@ -571,14 +570,11 @@
     width:70px;
     height:90px;
     border-radius:4px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:0.55rem;
-    font-weight:700;
-    color:rgba(255,255,255,0.7);
-    text-align:center;
-    padding:6px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .cart-item-img img {
+    width:100%; height:100%; object-fit:cover; object-position:top center; display:block;
   }
   .cart-item-name { font-size:0.85rem; font-weight:600; color:var(--dark); margin-bottom:4px; }
   .cart-item-size { font-size:0.72rem; color:var(--gray-light); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.05em; }
@@ -718,16 +714,10 @@
   .modal-img {
     aspect-ratio:3/4;
     border-radius:8px 0 0 8px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:0.8rem;
-    font-weight:600;
-    color:rgba(255,255,255,0.6);
-    text-transform:uppercase;
-    letter-spacing:0.1em;
-    text-align:center;
-    padding:24px;
+    overflow:hidden;
+  }
+  .modal-img img {
+    width:100%; height:100%; object-fit:cover; object-position:top center; display:block;
   }
   .modal-content { padding:40px 36px; }
   .modal-badge { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:8px; }
@@ -1133,73 +1123,85 @@
 const products = [
   {
     id:1, name:'カシミア ハイネック ニット', category:'tops', price:38000,
-    color:'#2C3E50', badge:'new', sale:false,
+    img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&h=800&fit=crop&q=80',
+    badge:'new', sale:false,
     desc:'モンゴル産最高級カシミアを100%使用。柔らかな肌触りと保温性を兼ね備えた、秋冬の定番アイテム。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:2, name:'ウール テーパード トラウザー', category:'bottoms', price:42000,
-    color:'#1A1A2E', badge:'new', sale:false,
+    img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=800&fit=crop&q=80',
+    badge:'new', sale:false,
     desc:'イタリア産ウールを使用したテーパードトラウザー。クリーンなシルエットが現代的な佇まいを演出。',
     sizes:['34','36','38','40','42']
   },
   {
     id:3, name:'レザー ミニマル トートバッグ', category:'accessories', price:68000,
-    color:'#8B7355', badge:'', sale:false,
+    img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=800&fit=crop&q=80',
+    badge:'', sale:false,
     desc:'イタリア・フィレンツェのタンナリーで鞣した最高級カーフレザー使用。経年変化を楽しむ一生物のバッグ。',
     sizes:['ONE']
   },
   {
     id:4, name:'ダブルフェイス ウール コート', category:'outerwear', price:128000,
-    color:'#3D3D3D', badge:'new', sale:false,
+    img:'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=600&h=800&fit=crop&q=80',
+    badge:'new', sale:false,
     desc:'英国ハリス社のダブルフェイスウールを使用した贅沢なオーバーコート。ミニマルなデザインの中に確かな品質感。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:5, name:'シルク ブラウス', category:'tops', price:29800,
-    color:'#C4A882', badge:'', sale:true, oldPrice:42000,
+    img:'https://images.unsplash.com/photo-1490481651971-daf8dad0b801?w=600&h=800&fit=crop&q=80',
+    badge:'', sale:true, oldPrice:42000,
     desc:'中国杭州産22匁シルクを使用した上品なブラウス。なめらかな光沢と肌への優しい感触が特長。',
     sizes:['XS','S','M','L']
   },
   {
     id:6, name:'プリーツ スカート', category:'bottoms', price:31000,
-    color:'#6B6B6B', badge:'new', sale:false,
+    img:'https://images.unsplash.com/photo-1583496661160-fb5218cdf3d7?w=600&h=800&fit=crop&q=80',
+    badge:'new', sale:false,
     desc:'上質なウール混紡素材のプリーツスカート。膝下丈で品格のある着こなしを実現。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:7, name:'スクエア スカーフ 90', category:'accessories', price:18800,
-    color:'#8B4513', badge:'', sale:false,
+    img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=800&fit=crop&q=80',
+    badge:'', sale:false,
     desc:'14匁のシルクツイルを使用したスクエアスカーフ。LUXEオリジナルプリントが美しい一品。',
     sizes:['90×90cm']
   },
   {
     id:8, name:'カシミア チェスターコート', category:'outerwear', price:198000,
-    color:'#4A3728', badge:'new', sale:false,
+    img:'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&h=800&fit=crop&q=80',
+    badge:'new', sale:false,
     desc:'スコットランド産ピュアカシミアのチェスターコート。伝統的な仕立てと現代的なシルエットが調和。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:9, name:'リネン ワイドパンツ', category:'bottoms', price:24800,
-    color:'#D4C5A9', badge:'', sale:true, oldPrice:34000,
+    img:'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=800&fit=crop&q=80',
+    badge:'', sale:true, oldPrice:34000,
     desc:'フランス産高品質リネンを使用したワイドシルエットパンツ。リラックスしながらも洗練された印象。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:10, name:'メリノ クルーネック', category:'tops', price:22000,
-    color:'#2F4F4F', badge:'', sale:false,
+    img:'https://images.unsplash.com/photo-1618677366787-9727aacca7ea?w=600&h=800&fit=crop&q=80',
+    badge:'', sale:false,
     desc:'ニュージーランド産メリノウールのクルーネックニット。チクチクなく、一年中使えるオールシーズン対応。',
     sizes:['XS','S','M','L','XL','2XL']
   },
   {
     id:11, name:'ゴールド チェーン ネックレス', category:'accessories', price:32000,
-    color:'#C9A84C', badge:'new', sale:false,
+    img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=800&fit=crop&q=80',
+    badge:'new', sale:false,
     desc:'K18ゴールドのシンプルなチェーンネックレス。40cmと45cmのダブルウェイで様々なスタイルに対応。',
     sizes:['40cm','45cm']
   },
   {
     id:12, name:'テクニカル ブルゾン', category:'outerwear', price:52000,
-    color:'#1C2833', badge:'', sale:true, oldPrice:72000,
+    img:'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&h=800&fit=crop&q=80',
+    badge:'', sale:true, oldPrice:72000,
     desc:'防水透湿加工を施した高機能テクニカルブルゾン。都市型アウトドアに対応するミニマルデザイン。',
     sizes:['XS','S','M','L','XL']
   }
@@ -1260,8 +1262,8 @@ function renderProducts(filter) {
       <div class="product-img-wrap">
         ${p.badge === 'new' ? '<div class="badge-new">New</div>' : ''}
         ${p.sale ? '<div class="badge-sale">Sale</div>' : ''}
-        <div class="product-img" style="${getProductBgStyle(p)}">
-          ${p.name}
+        <div class="product-img">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
         </div>
         <div class="product-overlay">
           <button class="product-quick-view" onclick="openQuickView(${p.id})">クイックビュー</button>
@@ -1340,7 +1342,7 @@ function updateCartUI() {
     el.className = 'cart-item';
     const p = products.find(p => p.id === item.productId);
     el.innerHTML = `
-      <div class="cart-item-img" style="${getProductBgStyle(p)}">${p.name}</div>
+      <div class="cart-item-img"><img src="${p.img}" alt="${p.name}"></div>
       <div>
         <div class="cart-item-name">${item.name}</div>
         <div class="cart-item-size">サイズ: ${item.size}</div>
@@ -1410,8 +1412,7 @@ function openQuickView(productId) {
   const p = products.find(pr => pr.id === productId);
   currentModalProduct = p;
 
-  document.getElementById('modalImg').style = getProductBgStyle(p);
-  document.getElementById('modalImg').innerHTML = p.name;
+  document.getElementById('modalImg').innerHTML = `<img src="${p.img}" alt="${p.name}">`;
   document.getElementById('modalBadge').textContent = p.badge === 'new' ? '新作アイテム' : getCategoryLabel(p.category);
   document.getElementById('modalName').textContent = p.name;
   document.getElementById('modalPrice').textContent = formatPrice(p.price);
