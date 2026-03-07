@@ -85,6 +85,9 @@
     justify-content: center;
     text-align: center;
     padding: 6rem 2rem 4rem;
+    background-image: linear-gradient(to bottom, rgba(5,5,20,0.85) 0%, rgba(5,5,20,0.7) 100%), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80&fit=crop');
+    background-size: cover;
+    background-position: center;
   }
   .hero-badge {
     display: inline-flex;
@@ -1000,14 +1003,14 @@ setInterval(updateCountdown, 1000);
 
 // ---- DATA ----
 const speakers = [
-  { initials: 'TY', name: 'Tanaka Yuki', company: 'Google Japan', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
-  { initials: 'SK', name: 'Sato Kenji', company: 'Microsoft Azure', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Azure'] },
-  { initials: 'MW', name: 'Maya Watanabe', company: 'Vercel', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
-  { initials: 'RN', name: 'Ren Nakamura', company: 'OpenAI', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
-  { initials: 'AK', name: 'Aoi Kimura', company: 'Stripe', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
-  { initials: 'HI', name: 'Hiro Ishida', company: 'LINE Corp', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
-  { initials: 'YM', name: 'Yuki Matsuda', company: 'Cloudflare', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
-  { initials: 'KO', name: 'Kana Ogawa', company: 'GitHub', talk: 'AI-Powered Developer Tools & Copilot', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'GitHub'] },
+  { initials: 'TY', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80&crop=face', name: 'Tanaka Yuki', company: 'Google Japan', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
+  { initials: 'SK', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80&crop=face', name: 'Sato Kenji', company: 'Microsoft Azure', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Azure'] },
+  { initials: 'MW', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&q=80&crop=face', name: 'Maya Watanabe', company: 'Vercel', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
+  { initials: 'RN', img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&q=80&crop=face', name: 'Ren Nakamura', company: 'OpenAI', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
+  { initials: 'AK', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=80&crop=face', name: 'Aoi Kimura', company: 'Stripe', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
+  { initials: 'HI', img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&q=80&crop=face', name: 'Hiro Ishida', company: 'LINE Corp', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
+  { initials: 'YM', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80&crop=face', name: 'Yuki Matsuda', company: 'Cloudflare', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
+  { initials: 'KO', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80&crop=face', name: 'Kana Ogawa', company: 'GitHub', talk: 'AI-Powered Developer Tools & Copilot', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'GitHub'] },
 ];
 
 const scheduleData = {
@@ -1065,7 +1068,7 @@ const faqs = [
 // ---- RENDER ----
 document.getElementById('speakers-grid').innerHTML = speakers.map(s => `
   <div class="speaker-card">
-    <div class="speaker-avatar" style="background:${s.bg}">${s.initials}</div>
+    <img src="${s.img}" alt="${s.name}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:top;margin:0 auto 1rem;display:block;border:3px solid rgba(255,255,255,0.1);">
     <div class="speaker-name">${s.name}</div>
     <div class="speaker-company">${s.company}</div>
     <div class="speaker-talk">"${s.talk}"</div>

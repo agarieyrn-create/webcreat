@@ -435,6 +435,16 @@
     opacity: 0.15;
     color: white;
     font-weight: 900;
+    position: relative;
+    overflow: hidden;
+  }
+  .article-image-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
   }
 
   .article-card:hover .article-image-bg { transform: scale(1.05); }
@@ -1203,6 +1213,7 @@
   const allArticles = [
     {
       id: 0,
+      img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=360&fit=crop&q=80',
       cat: 'Web開発',
       catBadge: 'badge-web',
       title: 'Rustを2025年に学ぶべき5つの理由',
@@ -1234,6 +1245,7 @@
     },
     {
       id: 1,
+      img: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&h=360&fit=crop&q=80',
       cat: 'AI',
       catBadge: 'badge-ai',
       title: 'LLMアプリ開発入門：RAGパターンで作る社内ナレッジベース',
@@ -1245,6 +1257,7 @@
     },
     {
       id: 2,
+      img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=360&fit=crop&q=80',
       cat: 'Web開発',
       catBadge: 'badge-web',
       title: 'Next.js 15の新機能を完全解説——Partial Prerendering時代の到来',
@@ -1256,6 +1269,7 @@
     },
     {
       id: 3,
+      img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=360&fit=crop&q=80',
       cat: 'クラウド',
       catBadge: 'badge-cloud',
       title: 'AWSとGoogle Cloudのコスト比較 — どちらを選ぶべきか？',
@@ -1267,6 +1281,7 @@
     },
     {
       id: 4,
+      img: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&h=360&fit=crop&q=80',
       cat: 'AI',
       catBadge: 'badge-ai',
       title: 'TypeScriptで作るAIエージェント——LangGraph実践入門',
@@ -1278,6 +1293,7 @@
     },
     {
       id: 5,
+      img: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=360&fit=crop&q=80',
       cat: 'キャリア',
       catBadge: 'badge-career',
       title: '30代エンジニアのキャリア戦略——マネージャーかスペシャリストか',
@@ -1289,6 +1305,7 @@
     },
     {
       id: 6,
+      img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=360&fit=crop&q=80',
       cat: 'セキュリティ',
       catBadge: 'badge-security',
       title: 'ゼロトラストセキュリティの実装ガイド2025——中小企業向け実践編',
@@ -1300,6 +1317,7 @@
     },
     {
       id: 7,
+      img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=360&fit=crop&q=80',
       cat: 'Web開発',
       catBadge: 'badge-web',
       title: 'CSS Grid vs Flexbox——2025年、どちらをいつ使うべきか',
@@ -1311,6 +1329,7 @@
     },
     {
       id: 8,
+      img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=360&fit=crop&q=80',
       cat: 'クラウド',
       catBadge: 'badge-cloud',
       title: 'Kubernetes入門——2025年版：Minikubeから本番まで',
@@ -1381,7 +1400,7 @@
       <div class="article-card" onclick="openArticleModal(${a.id})">
         <div class="article-image">
           <div class="article-image-bg" style="background:${articleImages[a.id % articleImages.length]}">
-            ${a.cat}
+            ${a.img ? `<img src="${a.img}" alt="${a.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" loading="lazy">` : a.cat}
           </div>
           <div class="article-badge"><span class="badge ${a.catBadge}">${getCatEmoji(a.cat)} ${a.cat}</span></div>
         </div>

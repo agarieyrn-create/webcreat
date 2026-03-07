@@ -498,10 +498,27 @@
   }
 
   .menu-item {
-    padding: 1.5rem;
     background: var(--cream-dark);
     border-left: 3px solid var(--gold);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+
+  .menu-item-img {
+    height: 140px;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .menu-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .menu-item-content {
+    padding: 1.5rem;
   }
 
   .menu-item:hover {
@@ -678,14 +695,14 @@
 
   .gallery-item:hover .gallery-bg { transform: scale(1.05); }
 
-  .gallery-item:nth-child(1) .gallery-bg { background: linear-gradient(135deg, #8B1A1A, #3D0C0C); }
-  .gallery-item:nth-child(2) .gallery-bg { background: linear-gradient(135deg, #4A2010, #8B4513); }
-  .gallery-item:nth-child(3) .gallery-bg { background: linear-gradient(135deg, #1A3A1A, #2D5A2D); }
-  .gallery-item:nth-child(4) .gallery-bg { background: linear-gradient(135deg, #1A1A3A, #2D2D8B); }
-  .gallery-item:nth-child(5) .gallery-bg { background: linear-gradient(135deg, #3A1A2D, #8B2D5A); }
-  .gallery-item:nth-child(6) .gallery-bg { background: linear-gradient(135deg, #3A2A1A, #8B6530); }
-  .gallery-item:nth-child(7) .gallery-bg { background: linear-gradient(135deg, #1A2D3A, #2D6580); }
-  .gallery-item:nth-child(8) .gallery-bg { background: linear-gradient(135deg, #2D1A3A, #6B3A8B); }
+  .gallery-item:nth-child(1) .gallery-bg { background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(2) .gallery-bg { background: url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(3) .gallery-bg { background: url('https://images.unsplash.com/photo-1517457373614-b7152f800fd1?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(4) .gallery-bg { background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(5) .gallery-bg { background: url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(6) .gallery-bg { background: url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3df1?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(7) .gallery-bg { background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
+  .gallery-item:nth-child(8) .gallery-bg { background: url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3df1?w=400&h=300&fit=crop&q=80') center/cover no-repeat; }
 
   .gallery-label {
     color: rgba(255,255,255,0.9);
@@ -978,49 +995,67 @@
     <div class="menu-panel active" id="tab-lunch">
       <div class="menu-grid">
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">季節のお刺身定食</span>
-            <span class="menu-item-price">¥2,800</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop&q=80" alt="季節のお刺身定食" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">季節のお刺身定食</span>
+              <span class="menu-item-price">¥2,800</span>
+            </div>
+            <p class="menu-item-desc">その日に届いた新鮮な魚介を職人が丁寧に捌いた、旬のお刺身盛り合わせ。ご飯、味噌汁、小鉢付き。</p>
+            <span class="menu-item-tag">人気No.1</span>
           </div>
-          <p class="menu-item-desc">その日に届いた新鮮な魚介を職人が丁寧に捌いた、旬のお刺身盛り合わせ。ご飯、味噌汁、小鉢付き。</p>
-          <span class="menu-item-tag">人気No.1</span>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">和牛すき焼き御膳</span>
-            <span class="menu-item-price">¥4,200</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop&q=80" alt="和牛すき焼き御膳" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">和牛すき焼き御膳</span>
+              <span class="menu-item-price">¥4,200</span>
+            </div>
+            <p class="menu-item-desc">厳選した国産和牛をすき焼きスタイルで。甘辛のたれが絡む至極の一品。ご飯、漬物付き。</p>
+            <span class="menu-item-tag">季節限定</span>
           </div>
-          <p class="menu-item-desc">厳選した国産和牛をすき焼きスタイルで。甘辛のたれが絡む至極の一品。ご飯、漬物付き。</p>
-          <span class="menu-item-tag">季節限定</span>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">天ぷら盛り合わせ定食</span>
-            <span class="menu-item-price">¥2,500</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&h=300&fit=crop&q=80" alt="天ぷら盛り合わせ定食" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">天ぷら盛り合わせ定食</span>
+              <span class="menu-item-price">¥2,500</span>
+            </div>
+            <p class="menu-item-desc">海老・野菜を中心とした揚げたての天ぷら。サクッと軽い衣と素材の旨みをお楽しみください。</p>
           </div>
-          <p class="menu-item-desc">海老・野菜を中心とした揚げたての天ぷら。サクッと軽い衣と素材の旨みをお楽しみください。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">茶碗蒸し御膳</span>
-            <span class="menu-item-price">¥1,980</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=400&h=300&fit=crop&q=80" alt="茶碗蒸し御膳" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">茶碗蒸し御膳</span>
+              <span class="menu-item-price">¥1,980</span>
+            </div>
+            <p class="menu-item-desc">出汁の効いたなめらかな茶碗蒸しに、銀杏・百合根・鶏肉を合わせた優しい逸品。</p>
           </div>
-          <p class="menu-item-desc">出汁の効いたなめらかな茶碗蒸しに、銀杏・百合根・鶏肉を合わせた優しい逸品。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">鴨せいろそば</span>
-            <span class="menu-item-price">¥1,800</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&h=300&fit=crop&q=80" alt="鴨せいろそば" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">鴨せいろそば</span>
+              <span class="menu-item-price">¥1,800</span>
+            </div>
+            <p class="menu-item-desc">石臼挽きのそば粉を手打ちした十割蕎麦。鴨の旨みが溶け込んだ温かいつけ汁で召し上がれ。</p>
           </div>
-          <p class="menu-item-desc">石臼挽きのそば粉を手打ちした十割蕎麦。鴨の旨みが溶け込んだ温かいつけ汁で召し上がれ。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">本日のランチ御膳</span>
-            <span class="menu-item-price">¥1,500</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop&q=80" alt="本日のランチ御膳" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">本日のランチ御膳</span>
+              <span class="menu-item-price">¥1,500</span>
+            </div>
+            <p class="menu-item-desc">料理長が厳選した本日の一品料理を中心とした日替わり御膳。内容はお問い合わせください。</p>
+            <span class="menu-item-tag">日替わり</span>
           </div>
-          <p class="menu-item-desc">料理長が厳選した本日の一品料理を中心とした日替わり御膳。内容はお問い合わせください。</p>
-          <span class="menu-item-tag">日替わり</span>
         </div>
       </div>
     </div>
@@ -1029,48 +1064,66 @@
     <div class="menu-panel" id="tab-dinner">
       <div class="menu-grid">
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">鮪の大トロ刺身</span>
-            <span class="menu-item-price">¥3,800</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1564834744159-ff0ea41ba4b9?w=400&h=300&fit=crop&q=80" alt="鮪の大トロ刺身" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">鮪の大トロ刺身</span>
+              <span class="menu-item-price">¥3,800</span>
+            </div>
+            <p class="menu-item-desc">本鮪の大トロを贅沢に使った刺身。口の中でとろける極上の脂の甘みをお楽しみください。</p>
           </div>
-          <p class="menu-item-desc">本鮪の大トロを贅沢に使った刺身。口の中でとろける極上の脂の甘みをお楽しみください。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">炭火焼き和牛ステーキ</span>
-            <span class="menu-item-price">¥8,500</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=400&h=300&fit=crop&q=80" alt="炭火焼き和牛ステーキ" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">炭火焼き和牛ステーキ</span>
+              <span class="menu-item-price">¥8,500</span>
+            </div>
+            <p class="menu-item-desc">A5ランク国産和牛を炭火でじっくり焼き上げた一皿。山葵と塩でシンプルにどうぞ。</p>
+            <span class="menu-item-tag">シェフ特選</span>
           </div>
-          <p class="menu-item-desc">A5ランク国産和牛を炭火でじっくり焼き上げた一皿。山葵と塩でシンプルにどうぞ。</p>
-          <span class="menu-item-tag">シェフ特選</span>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">伊勢海老の鬼殻焼き</span>
-            <span class="menu-item-price">¥6,200</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=300&fit=crop&q=80" alt="伊勢海老の鬼殻焼き" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">伊勢海老の鬼殻焼き</span>
+              <span class="menu-item-price">¥6,200</span>
+            </div>
+            <p class="menu-item-desc">新鮮な伊勢海老を殻ごと豪快に焼き上げ。磯の香りと甘みが凝縮された逸品です。</p>
           </div>
-          <p class="menu-item-desc">新鮮な伊勢海老を殻ごと豪快に焼き上げ。磯の香りと甘みが凝縮された逸品です。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">湯葉とトリュフの茶碗蒸し</span>
-            <span class="menu-item-price">¥2,200</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop&q=80" alt="湯葉とトリュフの茶碗蒸し" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">湯葉とトリュフの茶碗蒸し</span>
+              <span class="menu-item-price">¥2,200</span>
+            </div>
+            <p class="menu-item-desc">豆乳の湯葉にトリュフを合わせた洋と和の融合。芳醇な香りと繊細な味わいの一品。</p>
           </div>
-          <p class="menu-item-desc">豆乳の湯葉にトリュフを合わせた洋と和の融合。芳醇な香りと繊細な味わいの一品。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">鮎の塩焼き</span>
-            <span class="menu-item-price">¥2,800</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop&q=80" alt="鮎の塩焼き" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">鮎の塩焼き</span>
+              <span class="menu-item-price">¥2,800</span>
+            </div>
+            <p class="menu-item-desc">夏の川魚・鮎を丁寧に塩焼きに。内臓の苦みと身の甘みのコントラストをお楽しみください。</p>
+            <span class="menu-item-tag">旬</span>
           </div>
-          <p class="menu-item-desc">夏の川魚・鮎を丁寧に塩焼きに。内臓の苦みと身の甘みのコントラストをお楽しみください。</p>
-          <span class="menu-item-tag">旬</span>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">黒毛和牛の煮込み</span>
-            <span class="menu-item-price">¥4,500</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&h=300&fit=crop&q=80" alt="黒毛和牛の煮込み" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">黒毛和牛の煮込み</span>
+              <span class="menu-item-price">¥4,500</span>
+            </div>
+            <p class="menu-item-desc">黒毛和牛をじっくり煮込んだ、旨みが凝縮した一皿。季節野菜を添えて。</p>
           </div>
-          <p class="menu-item-desc">黒毛和牛をじっくり煮込んだ、旨みが凝縮した一皿。季節野菜を添えて。</p>
         </div>
       </div>
     </div>
@@ -1079,35 +1132,47 @@
     <div class="menu-panel" id="tab-course">
       <div class="menu-grid">
         <div class="menu-item" style="border-left-color: var(--red);">
-          <div class="menu-item-header">
-            <span class="menu-item-name">桜コース（全6品）</span>
-            <span class="menu-item-price">¥12,000</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&h=300&fit=crop&q=80" alt="桜コース" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">桜コース（全6品）</span>
+              <span class="menu-item-price">¥12,000</span>
+            </div>
+            <p class="menu-item-desc">前菜・お造り・焼き物・煮物・ご飯・デザートの基本コース。旬の食材をふんだんに使ったおすすめの構成です。</p>
+            <span class="menu-item-tag">おすすめ</span>
           </div>
-          <p class="menu-item-desc">前菜・お造り・焼き物・煮物・ご飯・デザートの基本コース。旬の食材をふんだんに使ったおすすめの構成です。</p>
-          <span class="menu-item-tag">おすすめ</span>
         </div>
         <div class="menu-item" style="border-left-color: var(--red);">
-          <div class="menu-item-header">
-            <span class="menu-item-name">彩コース（全8品）</span>
-            <span class="menu-item-price">¥18,000</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop&q=80" alt="彩コース" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">彩コース（全8品）</span>
+              <span class="menu-item-price">¥18,000</span>
+            </div>
+            <p class="menu-item-desc">前菜・お造り・椀物・焼き物・揚げ物・煮物・ご飯・デザートの充実したコース。記念日などの特別な日に。</p>
           </div>
-          <p class="menu-item-desc">前菜・お造り・椀物・焼き物・揚げ物・煮物・ご飯・デザートの充実したコース。記念日などの特別な日に。</p>
         </div>
         <div class="menu-item" style="border-left-color: var(--gold);">
-          <div class="menu-item-header">
-            <span class="menu-item-name">匠コース（全10品）</span>
-            <span class="menu-item-price">¥28,000</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1564834744159-ff0ea41ba4b9?w=400&h=300&fit=crop&q=80" alt="匠コース" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">匠コース（全10品）</span>
+              <span class="menu-item-price">¥28,000</span>
+            </div>
+            <p class="menu-item-desc">料理長が腕を振るう究極のコース。希少食材と職人技が織りなす最高峰の和食体験。要事前予約。</p>
+            <span class="menu-item-tag">要予約</span>
           </div>
-          <p class="menu-item-desc">料理長が腕を振るう究極のコース。希少食材と職人技が織りなす最高峰の和食体験。要事前予約。</p>
-          <span class="menu-item-tag">要予約</span>
         </div>
         <div class="menu-item" style="border-left-color: var(--gold);">
-          <div class="menu-item-header">
-            <span class="menu-item-name">お昼の懐石（全5品）</span>
-            <span class="menu-item-price">¥8,500</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=400&h=300&fit=crop&q=80" alt="お昼の懐石" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">お昼の懐石（全5品）</span>
+              <span class="menu-item-price">¥8,500</span>
+            </div>
+            <p class="menu-item-desc">昼の光の中でゆっくりとお楽しみいただける昼懐石。厳選した旬の食材で構成した昼限定のコース。</p>
+            <span class="menu-item-tag">昼限定</span>
           </div>
-          <p class="menu-item-desc">昼の光の中でゆっくりとお楽しみいただける昼懐石。厳選した旬の食材で構成した昼限定のコース。</p>
-          <span class="menu-item-tag">昼限定</span>
         </div>
       </div>
     </div>
@@ -1116,47 +1181,65 @@
     <div class="menu-panel" id="tab-drink">
       <div class="menu-grid">
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">日本酒（獺祭 純米大吟醸）</span>
-            <span class="menu-item-price">¥1,800</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop&q=80" alt="日本酒" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">日本酒（獺祭 純米大吟醸）</span>
+              <span class="menu-item-price">¥1,800</span>
+            </div>
+            <p class="menu-item-desc">山口県旭酒造の最高峰。フルーティーな香りとなめらかな口当たりが特徴のプレミアム日本酒。</p>
           </div>
-          <p class="menu-item-desc">山口県旭酒造の最高峰。フルーティーな香りとなめらかな口当たりが特徴のプレミアム日本酒。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">吟醸酒（地酒セレクション）</span>
-            <span class="menu-item-price">¥900</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop&q=80" alt="地酒" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">吟醸酒（地酒セレクション）</span>
+              <span class="menu-item-price">¥900</span>
+            </div>
+            <p class="menu-item-desc">全国各地から厳選した地酒を季節ごとにご用意。本日のセレクションはスタッフまで。</p>
+            <span class="menu-item-tag">季節限定</span>
           </div>
-          <p class="menu-item-desc">全国各地から厳選した地酒を季節ごとにご用意。本日のセレクションはスタッフまで。</p>
-          <span class="menu-item-tag">季節限定</span>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">抹茶</span>
-            <span class="menu-item-price">¥800</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop&q=80" alt="抹茶" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">抹茶</span>
+              <span class="menu-item-price">¥800</span>
+            </div>
+            <p class="menu-item-desc">宇治産の上質な抹茶を点てた一服。和菓子を添えてお出しします。食後のひとときに。</p>
           </div>
-          <p class="menu-item-desc">宇治産の上質な抹茶を点てた一服。和菓子を添えてお出しします。食後のひとときに。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">梅酒ソーダ</span>
-            <span class="menu-item-price">¥700</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop&q=80" alt="梅酒ソーダ" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">梅酒ソーダ</span>
+              <span class="menu-item-price">¥700</span>
+            </div>
+            <p class="menu-item-desc">自家製梅酒をソーダで割った、甘酸っぱい爽やかなドリンク。食前酒としても人気。</p>
           </div>
-          <p class="menu-item-desc">自家製梅酒をソーダで割った、甘酸っぱい爽やかなドリンク。食前酒としても人気。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">ノンアルコール桜ドリンク</span>
-            <span class="menu-item-price">¥600</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=300&fit=crop&q=80" alt="桜ドリンク" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">ノンアルコール桜ドリンク</span>
+              <span class="menu-item-price">¥600</span>
+            </div>
+            <p class="menu-item-desc">桜の花びらを漬け込んだシロップと炭酸水で作るオリジナルドリンク。見た目も美しい一杯。</p>
           </div>
-          <p class="menu-item-desc">桜の花びらを漬け込んだシロップと炭酸水で作るオリジナルドリンク。見た目も美しい一杯。</p>
         </div>
         <div class="menu-item">
-          <div class="menu-item-header">
-            <span class="menu-item-name">ウイスキー（山崎12年）</span>
-            <span class="menu-item-price">¥2,200</span>
+          <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop&q=80" alt="ウイスキー" loading="lazy"></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <span class="menu-item-name">ウイスキー（山崎12年）</span>
+              <span class="menu-item-price">¥2,200</span>
+            </div>
+            <p class="menu-item-desc">サントリー山崎蒸溜所の傑作。甘い木の香りと豊かな余韻が特徴の国産プレミアムウイスキー。</p>
           </div>
-          <p class="menu-item-desc">サントリー山崎蒸溜所の傑作。甘い木の香りと豊かな余韻が特徴の国産プレミアムウイスキー。</p>
         </div>
       </div>
     </div>
