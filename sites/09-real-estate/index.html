@@ -698,7 +698,8 @@ function openPropModal(id) {
   if (!p) return;
   document.getElementById('prop-modal-inner').innerHTML = `
     <button class="modal-close" onclick="closePropModal()">✕</button>
-    <div class="modal-img" style="background:${p.grad}">
+    <div class="modal-img" style="overflow:hidden;position:relative;">
+      <img src="${p.img}" alt="${p.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
       <div class="modal-img-overlay"></div>
       <div class="modal-img-content">
         <div class="prop-type-badge">${p.type}</div>
