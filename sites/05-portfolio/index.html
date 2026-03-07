@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuki Tanaka — UX/UI Designer Portfolio</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000000;
+    --near-black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --mid: #333333;
+    --light-mid: #666666;
+    --light: #AAAAAA;
+    --pale: #EEEEEE;
+    --white: #FFFFFF;
+    --coral: #FF6B6B;
+    --coral-light: #FF8E8E;
+    --coral-dark: #E05555;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ===== CUSTOM CURSOR ===== */
+  .cursor {
+    width: 12px;
+    height: 12px;
+    background: var(--coral);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  .cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,107,107,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  body.cursor-hover .cursor { width: 6px; height: 6px; background: var(--coral-light); }
+  body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: rgba(255,107,107,0.8); }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    mix-blend-mode: normal;
+  }
+
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  nav.scrolled::before { opacity: 1; }
+
+  .nav-name {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-name span { color: var(--coral); }
+
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--coral);
+    transition: width 0.3s ease, left 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; left: 0; }
+
+  .nav-cta {
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--coral);
+    color: var(--coral) !important;
+    border-radius: 2px;
+    transition: all 0.3s ease !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--coral) !important; color: var(--white) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,107,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,107,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 30s linear infinite;
+  }
+
+  @keyframes gridDrift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(60px, 60px); }
+  }
+
+  .hero-number {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: clamp(12rem, 20vw, 22rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.015);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: slideInLeft 0.8s ease 0.3s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--coral);
+  }
+
+  .hero-eyebrow span {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--coral);
+    text-transform: uppercase;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .hero-name-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  .hero-name-line:nth-child(1) { animation: nameReveal 0.8s cubic-bezier(0.16,1,0.3,1) 0.5s forwards; }
+  .hero-name-line:nth-child(2) { animation: nameReveal 0.8s cubic-bezier(0.16,1,0.3,1) 0.7s forwards; }
+
+  @keyframes nameReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-name span { color: var(--coral); }
+
+  .hero-role {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--light);
+    letter-spacing: 0.05em;
+    margin-bottom: 3rem;
+    height: 1.8em;
+    opacity: 0;
+    animation: fadeIn 0.8s ease 1.2s forwards;
+  }
+
+  .hero-role .type-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--coral);
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+  }
+
+  @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 0.8s ease 1.5s forwards;
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--coral);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background: var(--coral-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--light);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--white);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--light-mid);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 2s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--coral), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ===== SECTION COMMONS ===== */
+  section { padding: 7rem 4rem; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--coral);
+  }
+
+  h2.section-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--near-black); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-photo-wrap {
+    position: relative;
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--coral) 0%, #FF4F4F 40%, #CC3333 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 60%);
+  }
+
+  .about-photo-ring {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255,107,107,0.3);
+    animation: spinSlow 20s linear infinite;
+  }
+
+  .about-photo-ring::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: var(--coral);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--coral);
+    letter-spacing: -0.05em;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--light);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .about-text { color: var(--light); line-height: 1.9; margin-bottom: 1rem; }
+
+  /* ===== SKILLS ===== */
+  .skills { background: var(--black); }
+
+  .skills-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .skill-item { margin-bottom: 2rem; }
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .skill-percent { color: var(--coral); font-weight: 700; }
+
+  .skill-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral), var(--coral-light));
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .skill-item.animated .skill-fill { width: var(--target-width); }
+
+  .skills-desc {
+    color: var(--light);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .skills-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .tool-tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--light);
+    transition: all 0.3s ease;
+  }
+
+  .tool-tag:hover {
+    border-color: var(--coral);
+    color: var(--coral);
+  }
+
+  /* ===== WORK ===== */
+  .work { background: var(--near-black); }
+
+  .work-inner { max-width: 1200px; margin: 0 auto; }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,107,107,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .project-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:nth-child(1) .project-image { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+  .project-card:nth-child(2) .project-image { background: linear-gradient(135deg, #1a0a0a, #3d1010, #6b1515); }
+  .project-card:nth-child(3) .project-image { background: linear-gradient(135deg, #0a1a0a, #103d10, #156b15); }
+  .project-card:nth-child(4) .project-image { background: linear-gradient(135deg, #1a0a1a, #3d1040, #6b156b); }
+  .project-card:nth-child(5) .project-image { background: linear-gradient(135deg, #1a1a0a, #3d3d10, #6b6b15); }
+  .project-card:nth-child(6) .project-image { background: linear-gradient(135deg, #0a1a1a, #103d3d, #156b6b); }
+
+  .project-image-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    opacity: 0.15;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -0.05em;
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,107,107,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s ease;
+  }
+
+  .project-card:hover .project-overlay { background: rgba(255,107,107,0.15); }
+
+  .project-overlay span {
+    color: white;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+  }
+
+  .project-card:hover .project-overlay span { opacity: 1; transform: translateY(0); }
+
+  .project-body { padding: 1.5rem; }
+
+  .project-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--light);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--coral);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+  }
+
+  .project-link:hover { border-bottom: 1px solid var(--coral); }
+
+  /* ===== MODAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.08);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: none;
+    color: var(--light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+  }
+
+  .modal-close:hover { border-color: var(--coral); color: var(--coral); }
+
+  .modal-hero {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .modal-body { padding: 2.5rem; }
+
+  .modal-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 2rem; }
+
+  .modal-section { margin-bottom: 2rem; }
+
+  .modal-section h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .modal-section h4::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--coral);
+  }
+
+  .modal-section p { color: var(--light); line-height: 1.9; font-size: 0.9rem; }
+
+  .modal-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .modal-result-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+
+  .modal-result-item .num { font-size: 1.8rem; font-weight: 900; color: var(--coral); }
+  .modal-result-item .label { font-size: 0.7rem; color: var(--light); letter-spacing: 0.1em; }
+
+  /* ===== PROCESS ===== */
+  .process { background: var(--black); }
+  .process-inner { max-width: 1200px; margin: 0 auto; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 12.5%;
+    width: 75%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,107,107,0.3), transparent);
+  }
+
+  .process-step { text-align: center; padding: 0 1.5rem; }
+
+  .step-num {
+    width: 80px;
+    height: 80px;
+    border: 1px solid rgba(255,107,107,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.8rem;
+    background: rgba(255,107,107,0.05);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+  .step-desc { font-size: 0.82rem; color: var(--light); line-height: 1.7; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--near-black); }
+  .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    font-size: 5rem;
+    color: rgba(255,107,107,0.2);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .testimonial-text { color: var(--light); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.5rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--coral), #FF4F4F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .author-name { font-size: 0.85rem; font-weight: 700; }
+  .author-company { font-size: 0.72rem; color: var(--light-mid); letter-spacing: 0.1em; }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--black); }
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 1rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .form-input:focus { border-color: var(--coral); background: rgba(255,107,107,0.03); }
+  .form-input::placeholder { color: var(--light-mid); }
+
+  .form-textarea { height: 130px; resize: vertical; }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .contact-link:hover { color: var(--coral); }
+
+  .contact-link-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--near-black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left { font-size: 0.8rem; color: var(--light-mid); letter-spacing: 0.1em; }
+  .footer-left strong { color: var(--coral); }
+
+  .footer-socials { display: flex; gap: 1rem; }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--light);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .social-icon:hover { border-color: var(--coral); color: var(--coral); }
+
+  /* ===== REVEAL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  @media (max-width: 900px) {
+    section { padding: 5rem 2rem; }
+    nav { padding: 1.5rem 2rem; }
+    .hero { padding: 8rem 2rem 4rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-name">Yuki <span>Tanaka</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-number">YT</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>Senior UX/UI Designer — Tokyo & Remote</span>
+    </div>
+    <h1 class="hero-name">
+      <span class="hero-name-line">Yuki</span>
+      <span class="hero-name-line"><span>Tanaka</span></span>
+    </h1>
+    <p class="hero-role" id="heroRole"><span id="typeText"></span><span class="type-cursor"></span></p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="reveal-left">
+      <div class="about-photo-wrap">
+        <div class="about-photo">
+          <span style="position:relative;z-index:1;font-size:4rem">🎨</span>
+        </div>
+        <div class="about-photo-ring"></div>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Exp</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Clients</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Designing with<br>purpose & heart</h2>
+      <p class="about-text">
+        I'm a Senior UX/UI Designer based in Tokyo, passionate about crafting digital experiences that are not only beautiful but deeply human. With over 5 years of experience spanning fintech, e-commerce, and SaaS, I bridge the gap between complex user needs and intuitive design solutions.
+      </p>
+      <p class="about-text">
+        My process is rooted in empathy — listening to users, understanding their frustrations, and translating insights into elegant interfaces. I believe great design is invisible; it just works. Whether redesigning a banking app or building a new product from zero, I bring clarity, craft, and care to every pixel.
+      </p>
+      <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+        <a href="#work" class="btn btn-primary" style="font-size:0.8rem;padding:0.8rem 1.5rem;">View Work</a>
+        <a href="#" class="btn btn-outline" style="font-size:0.8rem;padding:0.8rem 1.5rem;">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="skills-inner">
+    <div class="reveal">
+      <div class="section-tag">Expertise</div>
+      <h2 class="section-title">Craft &<br>Capabilities</h2>
+      <p class="skills-desc">
+        From early-stage discovery to pixel-perfect delivery, I work across the full design spectrum. My toolkit spans industry-leading design tools, research methodologies, and front-end development.
+      </p>
+      <div class="skills-tools">
+        <span class="tool-tag">Figma</span>
+        <span class="tool-tag">Adobe XD</span>
+        <span class="tool-tag">Sketch</span>
+        <span class="tool-tag">Principle</span>
+        <span class="tool-tag">InVision</span>
+        <span class="tool-tag">Framer</span>
+        <span class="tool-tag">Miro</span>
+        <span class="tool-tag">Notion</span>
+      </div>
+    </div>
+    <div class="reveal" id="skillBars">
+      <div class="skill-item" data-skill="95">
+        <div class="skill-header">
+          <span>Figma</span>
+          <span class="skill-percent">95%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--target-width: 95%"></div></div>
+      </div>
+      <div class="skill-item" data-skill="90">
+        <div class="skill-header">
+          <span>Adobe XD</span>
+          <span class="skill-percent">90%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--target-width: 90%"></div></div>
+      </div>
+      <div class="skill-item" data-skill="88">
+        <div class="skill-header">
+          <span>Prototyping</span>
+          <span class="skill-percent">88%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--target-width: 88%"></div></div>
+      </div>
+      <div class="skill-item" data-skill="92">
+        <div class="skill-header">
+          <span>User Research</span>
+          <span class="skill-percent">92%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--target-width: 92%"></div></div>
+      </div>
+      <div class="skill-item" data-skill="80">
+        <div class="skill-header">
+          <span>CSS / HTML</span>
+          <span class="skill-percent">80%</span>
+        </div>
+        <div class="skill-bar"><div class="skill-fill" style="--target-width: 80%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-inner">
+    <div class="section-tag reveal">Selected Work</div>
+    <h2 class="section-title reveal">Projects that<br>made a difference</h2>
+    <div class="work-grid">
+      <div class="project-card reveal" data-project="0">
+        <div class="project-image">
+          <div class="project-image-icon">FIN</div>
+          <div class="project-overlay"><span>View Case Study →</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">Fintech · Mobile App</div>
+          <h3 class="project-title">Nova Banking — Redesign</h3>
+          <p class="project-desc">Complete UX overhaul of a legacy banking app serving 2M+ users, reducing task completion time by 40%.</p>
+          <button class="project-link" onclick="openModal(0)">View Case Study →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-project="1">
+        <div class="project-image">
+          <div class="project-image-icon">ECO</div>
+          <div class="project-overlay"><span>View Case Study →</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">E-Commerce · Web</div>
+          <h3 class="project-title">Artisan — Marketplace Platform</h3>
+          <p class="project-desc">Designed an end-to-end artisan goods marketplace, boosting seller onboarding conversion by 65%.</p>
+          <button class="project-link" onclick="openModal(1)">View Case Study →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-project="2">
+        <div class="project-image">
+          <div class="project-image-icon">HR</div>
+          <div class="project-overlay"><span>View Case Study →</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">SaaS · Dashboard</div>
+          <h3 class="project-title">PeopleFirst — HR Platform</h3>
+          <p class="project-desc">Designed a complex HR analytics dashboard handling data for 500+ enterprise clients with clarity.</p>
+          <button class="project-link" onclick="openModal(2)">View Case Study →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-image">
+          <div class="project-image-icon">EDU</div>
+          <div class="project-overlay"><span>Coming Soon</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">EdTech · Mobile</div>
+          <h3 class="project-title">LearnFlow — Study App</h3>
+          <p class="project-desc">Gamified learning experience for language learners, increasing daily active usage by 3x in 6 months.</p>
+          <button class="project-link">Coming Soon →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-image">
+          <div class="project-image-icon">HLTH</div>
+          <div class="project-overlay"><span>Coming Soon</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">Healthcare · Web App</div>
+          <h3 class="project-title">MindSpace — Wellness Platform</h3>
+          <p class="project-desc">Mental wellness tracking app designed with extreme attention to emotional safety and privacy.</p>
+          <button class="project-link">Coming Soon →</button>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-image">
+          <div class="project-image-icon">IOT</div>
+          <div class="project-overlay"><span>Coming Soon</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-cat">IoT · Design System</div>
+          <h3 class="project-title">Lumio Smart Home — Design System</h3>
+          <p class="project-desc">Built a comprehensive design system from scratch for a connected home product ecosystem.</p>
+          <button class="project-link">Coming Soon →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hero" id="modalHero"></div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modalCat"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-tag reveal">How I Work</div>
+    <h2 class="section-title reveal">My Design<br>Process</h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">🔍</div>
+        <h3 class="step-title">01 · Discover</h3>
+        <p class="step-desc">Deep dive into user research, stakeholder interviews, and competitive analysis to understand the real problem.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">💡</div>
+        <h3 class="step-title">02 · Define</h3>
+        <p class="step-desc">Synthesize research into user personas, journey maps, and a clear problem statement that guides design decisions.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">✏️</div>
+        <h3 class="step-title">03 · Design</h3>
+        <p class="step-desc">Rapid ideation, wireframing, and high-fidelity prototyping with iterative feedback loops from users and stakeholders.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">🚀</div>
+        <h3 class="step-title">04 · Deliver</h3>
+        <p class="step-desc">Pixel-perfect handoff with design systems, component libraries, and ongoing collaboration with dev teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-tag reveal">Kind Words</div>
+    <h2 class="section-title reveal">What clients say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <p class="testimonial-text">Yuki doesn't just design interfaces — she designs experiences. The Nova Banking project was a complete transformation. Her empathy for users and ability to translate complex flows into simple journeys is unmatched.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Akira Kimura</div>
+            <div class="author-company">CTO · Nova Financial Services</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">Working with Yuki was a game-changer for Artisan. She understood both the business goals and user needs from day one. The marketplace she designed became the backbone of our growth strategy.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <div class="author-name">Sarah Klein</div>
+            <div class="author-company">CEO · Artisan Marketplace</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">The design system Yuki created for PeopleFirst saved our engineering team months of work. Her documentation is thorough, her components are airtight, and her taste is simply excellent.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">TM</div>
+          <div>
+            <div class="author-name">Tomoko Matsuda</div>
+            <div class="author-company">Head of Product · PeopleFirst</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-tag">Let's Talk</div>
+      <h2 class="section-title">Got a project<br>in mind?</h2>
+      <p style="color:var(--light);line-height:1.9;margin-bottom:2rem;font-size:0.9rem;">I'm always open to discussing new projects, creative ideas, or opportunities to bring your vision to life. Let's build something great together.</p>
+      <div class="contact-links">
+        <a href="mailto:yuki@yukitanaka.design" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <span>yuki@yukitanaka.design</span>
+        </a>
+        <a href="https://linkedin.com" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <span>linkedin.com/in/yukitanaka</span>
+        </a>
+        <a href="https://dribbble.com" class="contact-link">
+          <div class="contact-link-icon">dr</div>
+          <span>dribbble.com/yukitanaka</span>
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <input type="text" class="form-input" placeholder="Your Name" required>
+        <input type="email" class="form-input" placeholder="Email Address" required>
+        <input type="text" class="form-input" placeholder="Project Type (e.g. Mobile App Redesign)">
+        <textarea class="form-input form-textarea" placeholder="Tell me about your project..."></textarea>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>Yuki Tanaka</strong> — UX/UI Designer · © 2024 All Rights Reserved
+  </div>
+  <div class="footer-socials">
+    <a href="#" class="social-icon">Tw</a>
+    <a href="#" class="social-icon">Dr</a>
+    <a href="#" class="social-icon">Be</a>
+    <a href="#" class="social-icon">Li</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  (function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button, .project-card, .tool-tag, .social-icon').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+    });
+  });
+
+  // Typewriter
+  const roles = ['UX Designer', 'Product Designer', 'Design Lead', 'Visual Storyteller'];
+  let roleIdx = 0, charIdx = 0, isDeleting = false;
+  const typeEl = document.getElementById('typeText');
+
+  function type() {
+    const current = roles[roleIdx];
+    if (isDeleting) {
+      typeEl.textContent = current.slice(0, --charIdx);
+    } else {
+      typeEl.textContent = current.slice(0, ++charIdx);
+    }
+    let delay = isDeleting ? 60 : 100;
+    if (!isDeleting && charIdx === current.length) {
+      delay = 2000;
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      delay = 400;
+    }
+    setTimeout(type, delay);
+  }
+  type();
+
+  // Intersection observer for reveals
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill bars
+        const fills = entry.target.querySelectorAll ? entry.target.querySelectorAll('.skill-item') : [];
+        fills.forEach(item => item.classList.add('animated'));
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // Skills animation on parent visibility
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-item').forEach(item => item.classList.add('animated'));
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const skillSection = document.getElementById('skillBars');
+  if (skillSection) skillObserver.observe(skillSection);
+
+  // Modal data
+  const projects = [
+    {
+      cat: 'Fintech · Mobile App',
+      title: 'Nova Banking — UX Redesign',
+      color: 'linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)',
+      challenge: 'Nova Banking\'s mobile app had a satisfaction score of 2.1/5. Users complained of confusing navigation, hidden features, and a transfer flow requiring 12 steps. With 2 million users and a competitor gaining ground, we needed a complete UX overhaul without losing existing users.',
+      process: 'I conducted 24 user interviews, ran tree-testing with 150 participants, and mapped 8 core user journeys. I identified that 73% of users primarily used 3 features (balance check, transfer, card lock) — yet these were buried 3+ levels deep. I ran 4 rounds of usability testing with progressive fidelity prototypes, iterating based on real user data.',
+      solution: 'Redesigned the IA to surface the top 3 tasks on the home screen. Reduced the transfer flow from 12 steps to 5 with smart defaults and biometric shortcuts. Introduced a unified notification center and a card management hub. Built a component library ensuring consistency across 80+ screens.',
+      results: [
+        { num: '40%', label: 'Faster Task Completion' },
+        { num: '4.6★', label: 'New App Store Rating' },
+        { num: '31%', label: 'Fewer Support Tickets' },
+      ]
+    },
+    {
+      cat: 'E-Commerce · Web Platform',
+      title: 'Artisan — Marketplace Design',
+      color: 'linear-gradient(135deg, #1a0a0a, #3d1010, #6b1515)',
+      challenge: 'Artisan wanted to build a marketplace for independent craftspeople to sell handmade goods. Sellers were non-technical artisans intimidated by existing platforms. The onboarding flow needed to be simple enough for a grandmother using a computer for the first time, while powerful enough for professional sellers.',
+      process: 'I embedded with 12 artisan sellers over 2 weeks, observing how they ran their businesses offline. Ran card sorting to understand how they categorized their own products. Built a "jobs-to-be-done" framework for both buyers and sellers. Tested prototypes at three craft fairs with real potential users.',
+      solution: 'Designed a guided 5-step onboarding that felt like a conversation, not a form. Created a smart product listing tool with photo guidance and AI-assisted descriptions. Built a dashboard showing only the metrics artisans care about (sales, views, messages). Designed a discovery experience emphasizing story and craft over algorithmically ranked listings.',
+      results: [
+        { num: '65%', label: 'Onboarding Conversion' },
+        { num: '4.2min', label: 'Avg. Time to First Listing' },
+        { num: '89%', label: 'Seller Satisfaction Score' },
+      ]
+    },
+    {
+      cat: 'SaaS · Analytics Dashboard',
+      title: 'PeopleFirst — HR Platform',
+      color: 'linear-gradient(135deg, #0a1a0a, #103d10, #156b15)',
+      challenge: 'PeopleFirst needed a dashboard for HR managers to track employee performance, engagement, and compensation across complex enterprise organizations. The existing tool required a 3-day training course. Managers were using spreadsheets instead, creating data silos and compliance risks.',
+      process: 'Conducted contextual inquiry sessions with 18 HR managers across 5 client companies. Built affinity maps revealing that managers needed different views: strategic overview for executives, detail drill-down for HR specialists, and action-oriented views for line managers. Ran a design sprint to explore innovative approaches to data visualization.',
+      solution: 'Created a role-based dashboard system with three distinct "modes." Designed a progressive disclosure pattern — simple summary cards that expand into rich detail on demand. Built 40+ reusable components into a comprehensive design system. Reduced learning curve through progressive onboarding and contextual help.',
+      results: [
+        { num: '78%', label: 'Reduction in Training Time' },
+        { num: '3.2×', label: 'Increase in Daily Active Use' },
+        { num: '96%', label: 'Net Promoter Score' },
+      ]
+    }
+  ];
+
+  function openModal(idx) {
+    const p = projects[idx];
+    if (!p) return;
+    document.getElementById('modalHero').style.background = p.color;
+    document.getElementById('modalCat').textContent = p.cat;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalBody').innerHTML = `
+      <div class="modal-section">
+        <h4>The Challenge</h4>
+        <p>${p.challenge}</p>
+      </div>
+      <div class="modal-section">
+        <h4>My Process</h4>
+        <p>${p.process}</p>
+      </div>
+      <div class="modal-section">
+        <h4>The Solution</h4>
+        <p>${p.solution}</p>
+      </div>
+      <div class="modal-section">
+        <h4>Results</h4>
+        <div class="modal-results">
+          ${p.results.map(r => `<div class="modal-result-item"><div class="num">${r.num}</div><div class="label">${r.label}</div></div>`).join('')}
+        </div>
+      </div>
+    `;
+    document.getElementById('modalBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalBackdrop').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Add click handler to project cards
+  document.querySelectorAll('.project-card[data-project]').forEach(card => {
+    card.addEventListener('click', () => {
+      const idx = parseInt(card.dataset.project);
+      openModal(idx);
+    });
+  });
+
+  // Contact form
+  function submitContact(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#22C55E';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>

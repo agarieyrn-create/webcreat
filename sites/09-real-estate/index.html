@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HouseFind — 日本最大の不動産物件検索サイト</title>
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy-dark: #142847;
+    --navy-light: #2C5282;
+    --orange: #F97316;
+    --orange-dark: #EA6B0D;
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --gray: #64748B;
+    --light-gray: #E2E8F0;
+    --dark: #0F172A;
+    --border: #E2E8F0;
+    --card-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--dark); background: var(--off-white); overflow-x: hidden; }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    font-size: 1.4rem; font-weight: 900; color: var(--navy); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 0.125rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    padding: 0.5rem 0.875rem; border-radius: 6px; transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); background: var(--off-white); }
+  .nav-auth { display: flex; gap: 0.5rem; }
+  .btn-nav-login { background: none; border: 1px solid var(--border); color: var(--gray); padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .btn-nav-login:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-nav-register { background: var(--orange); border: none; color: white; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-nav-register:hover { background: var(--orange-dark); }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%);
+    padding: 7rem 2rem 3rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect x='39' y='39' width='2' height='2' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .hero-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .hero-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: white; line-height: 1.15; margin-bottom: 0.5rem; }
+  .hero-title span { color: var(--orange); }
+  .hero-sub { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 2rem; }
+  /* Search Bar */
+  .search-box {
+    background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  }
+  .search-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; }
+  .search-tab {
+    padding: 0.5rem 1.25rem; border-radius: 8px; border: none; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    background: none; color: var(--gray); transition: all 0.2s;
+  }
+  .search-tab.active { background: var(--navy); color: white; }
+  .search-fields { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 0.75rem; align-items: end; }
+  @media(max-width:768px){ .search-fields { grid-template-columns: 1fr 1fr; } }
+  .sf-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .sf-label { font-size: 0.7rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.04em; }
+  .sf-input, .sf-select {
+    padding: 0.65rem 0.875rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; color: var(--dark);
+    outline: none; transition: border-color 0.2s; background: white;
+  }
+  .sf-input:focus, .sf-select:focus { border-color: var(--navy); }
+  .btn-search {
+    background: var(--orange); border: none; color: white; padding: 0.65rem 1.75rem; border-radius: 8px;
+    font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; height: fit-content;
+  }
+  .btn-search:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .hero-stats { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+  .hero-stat { text-align: center; color: rgba(255,255,255,0.8); font-size: 0.875rem; }
+  .hero-stat strong { display: block; font-size: 1.3rem; font-weight: 800; color: white; }
+
+  /* ---- MAIN LAYOUT ---- */
+  .main-layout { max-width: 1300px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start; }
+  @media(max-width:1024px){ .main-layout { grid-template-columns: 1fr; } }
+
+  /* ---- FILTER PANEL ---- */
+  .filter-panel {
+    background: white; border-radius: 16px; border: 1px solid var(--border);
+    padding: 1.5rem; position: sticky; top: 80px;
+    box-shadow: var(--card-shadow);
+  }
+  .filter-panel h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--dark); padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .filter-section { margin-bottom: 1.5rem; }
+  .filter-section h4 { font-size: 0.75rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  .filter-check-list { display: flex; flex-direction: column; gap: 0.4rem; }
+  .filter-check {
+    display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;
+    padding: 0.25rem; border-radius: 4px; transition: background 0.15s;
+  }
+  .filter-check:hover { background: var(--off-white); }
+  .filter-check input[type="checkbox"] { accent-color: var(--navy); width: 15px; height: 15px; }
+  .price-slider-wrap { padding: 0 0.25rem; }
+  .price-range-display { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--gray); margin-bottom: 0.5rem; }
+  .price-range-display span { font-weight: 600; color: var(--navy); }
+  input[type="range"] { width: 100%; accent-color: var(--navy); }
+  .btn-filter-reset { width: 100%; background: none; border: 1px solid var(--border); color: var(--gray); padding: 0.625rem; border-radius: 8px; font-size: 0.875rem; cursor: pointer; margin-top: 0.5rem; transition: all 0.2s; }
+  .btn-filter-reset:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-filter-apply { width: 100%; background: var(--navy); border: none; color: white; padding: 0.75rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-filter-apply:hover { background: var(--navy-dark); }
+
+  /* ---- RESULTS AREA ---- */
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem; }
+  .results-count { font-size: 0.9rem; color: var(--gray); }
+  .results-count strong { color: var(--dark); }
+  .sort-select { padding: 0.5rem 0.875rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem; color: var(--dark); outline: none; background: white; cursor: pointer; }
+  /* ---- PROPERTY TABS ---- */
+  .prop-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .prop-tab {
+    padding: 0.5rem 1.25rem; border-radius: 8px; border: 1.5px solid var(--border); font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; background: white; color: var(--gray); transition: all 0.2s;
+  }
+  .prop-tab.active { background: var(--navy); border-color: var(--navy); color: white; }
+  /* ---- PROPERTY GRID ---- */
+  .property-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .property-card {
+    background: white; border-radius: 14px; border: 1px solid var(--border); overflow: hidden;
+    box-shadow: var(--card-shadow); transition: all 0.3s; cursor: pointer;
+  }
+  .property-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.12); border-color: var(--navy); }
+  .prop-img {
+    height: 170px; position: relative; display: flex; align-items: flex-end; padding: 0.75rem;
+    background-size: cover;
+  }
+  .prop-type-badge {
+    background: rgba(0,0,0,0.75); color: white; font-size: 0.7rem; font-weight: 700;
+    padding: 0.25rem 0.6rem; border-radius: 6px; backdrop-filter: blur(4px);
+  }
+  .prop-fav-btn {
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    transition: all 0.2s; backdrop-filter: blur(4px);
+  }
+  .prop-fav-btn:hover { transform: scale(1.15); }
+  .prop-fav-btn.favorited { background: #FFF0F0; }
+  .prop-body { padding: 1rem; }
+  .prop-price { font-size: 1.25rem; font-weight: 800; color: var(--orange); margin-bottom: 0.25rem; }
+  .prop-price span { font-size: 0.8rem; font-weight: 400; color: var(--gray); }
+  .prop-location { font-size: 0.8rem; color: var(--gray); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.35rem; }
+  .prop-specs { display: flex; gap: 0.75rem; font-size: 0.8rem; color: var(--gray); margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .prop-spec { display: flex; align-items: center; gap: 0.2rem; }
+  .prop-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.875rem; }
+  .prop-badge {
+    font-size: 0.65rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px;
+    background: #EFF6FF; color: var(--navy-light); border: 1px solid #BFDBFE;
+  }
+  .btn-detail { width: 100%; background: var(--navy); border: none; color: white; padding: 0.65rem; border-radius: 8px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-detail:hover { background: var(--navy-dark); }
+
+  /* ---- MAP SECTION ---- */
+  .map-section { background: white; border-radius: 16px; border: 1px solid var(--border); padding: 1.5rem; margin-top: 2rem; box-shadow: var(--card-shadow); }
+  .map-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+  .map-placeholder {
+    background: #F1F5F9; border-radius: 12px; height: 300px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-pin {
+    position: absolute; width: 20px; height: 20px;
+    background: var(--orange); border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .map-pin:hover { transform: rotate(-45deg) scale(1.3); }
+  .map-overlay-label { position: relative; z-index: 1; text-align: center; pointer-events: none; }
+  .map-overlay-label p { font-size: 0.9rem; color: var(--gray); }
+
+  /* ---- AGENTS ---- */
+  .agents-section { max-width: 1300px; margin: 0 auto; padding: 0 2rem 3rem; }
+  .agents-section h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; }
+  .agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .agent-card { background: white; border-radius: 14px; border: 1px solid var(--border); padding: 1.5rem; box-shadow: var(--card-shadow); }
+  .agent-top { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+  .agent-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; color: white; flex-shrink: 0; }
+  .agent-name { font-weight: 700; font-size: 1rem; }
+  .agent-title { font-size: 0.8rem; color: var(--gray); }
+  .agent-areas { font-size: 0.8rem; color: var(--gray); margin-bottom: 1rem; }
+  .agent-areas strong { color: var(--navy); }
+  .agent-stats { display: flex; gap: 1.5rem; margin-bottom: 1.25rem; }
+  .agent-stat { }
+  .agent-stat .val { font-weight: 700; font-size: 1rem; color: var(--dark); }
+  .agent-stat .lbl { font-size: 0.7rem; color: var(--gray); }
+  .btn-contact-agent { width: 100%; background: none; border: 1.5px solid var(--navy); color: var(--navy); padding: 0.65rem; border-radius: 8px; font-size: 0.875rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-contact-agent:hover { background: var(--navy); color: white; }
+
+  /* ---- MODAL ---- */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(4px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 20px; padding: 0; width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; box-shadow: 0 32px 80px rgba(0,0,0,0.25); }
+  .modal-img { height: 240px; position: relative; display: flex; align-items: flex-end; padding: 1.25rem; border-radius: 20px 20px 0 0; }
+  .modal-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent); border-radius: 20px 20px 0 0; }
+  .modal-img-content { position: relative; z-index: 1; }
+  .modal-body { padding: 1.5rem; }
+  .modal-header-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.25rem; }
+  .modal-close { background: var(--off-white); border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 1.2rem; color: var(--gray); position: absolute; top: 1rem; right: 1rem; z-index: 10; }
+  .modal-price { font-size: 2rem; font-weight: 900; color: var(--orange); }
+  .modal-price span { font-size: 1rem; font-weight: 400; color: var(--gray); }
+  .modal-address { font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem; }
+  .modal-specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1.25rem 0; }
+  .modal-spec { background: var(--off-white); border-radius: 8px; padding: 0.75rem; text-align: center; }
+  .modal-spec .val { font-weight: 700; font-size: 1rem; color: var(--dark); }
+  .modal-spec .lbl { font-size: 0.7rem; color: var(--gray); margin-top: 0.25rem; }
+  .modal-floorplan { background: var(--off-white); border-radius: 10px; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 1rem 0; color: var(--gray); }
+  .modal-contact-form h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; }
+  .form-input-sm { width: 100%; padding: 0.65rem 0.875rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; outline: none; margin-bottom: 0.75rem; transition: border-color 0.2s; }
+  .form-input-sm:focus { border-color: var(--navy); }
+  .btn-contact-modal { width: 100%; background: var(--orange); border: none; color: white; padding: 0.875rem; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-contact-modal:hover { background: var(--orange-dark); }
+  .nearby-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .nearby-chip { font-size: 0.75rem; padding: 0.3rem 0.75rem; border-radius: 100px; background: var(--off-white); border: 1px solid var(--border); color: var(--gray); }
+
+  /* ---- FOOTER ---- */
+  footer { background: var(--navy-dark); color: rgba(255,255,255,0.8); padding: 3rem 2rem 2rem; }
+  .footer-inner { max-width: 1300px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+  @media(max-width:768px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-logo { font-size: 1.3rem; font-weight: 900; color: white; margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--orange); }
+  .footer-brand p { font-size: 0.85rem; opacity: 0.7; line-height: 1.6; }
+  .footer-col h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.875rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.4rem; }
+  .footer-col a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.8rem; opacity: 0.5; }
+  /* ---- SAVED SECTION ---- */
+  .saved-section { background: white; border-radius: 16px; border: 1px solid var(--border); padding: 1.5rem; margin-top: 2rem; box-shadow: var(--card-shadow); }
+  .saved-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .saved-empty { text-align: center; padding: 2rem; color: var(--gray); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">House<span>Find</span></a>
+  <ul class="nav-links">
+    <li><a href="#">売買</a></li>
+    <li><a href="#">賃貸</a></li>
+    <li><a href="#">新築</a></li>
+    <li><a href="#">投資</a></li>
+  </ul>
+  <div class="nav-auth">
+    <button class="btn-nav-login">ログイン</button>
+    <button class="btn-nav-register">新規登録</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Japan's Modern Property Platform</div>
+    <h1 class="hero-title">理想の家を、<span>見つけよう</span></h1>
+    <p class="hero-sub">300,000件以上の物件から、あなたにぴったりの一軒を</p>
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="search-tab active">賃貸</button>
+        <button class="search-tab">売買</button>
+        <button class="search-tab">新築</button>
+      </div>
+      <div class="search-fields">
+        <div class="sf-group">
+          <span class="sf-label">エリア</span>
+          <input type="text" class="sf-input" placeholder="渋谷区、新宿区、港区..." id="search-area">
+        </div>
+        <div class="sf-group">
+          <span class="sf-label">家賃上限</span>
+          <select class="sf-select" id="search-price">
+            <option>指定なし</option>
+            <option>〜5万円</option>
+            <option>〜10万円</option>
+            <option>〜15万円</option>
+            <option>〜20万円</option>
+            <option>〜30万円</option>
+          </select>
+        </div>
+        <div class="sf-group">
+          <span class="sf-label">物件種別</span>
+          <select class="sf-select" id="search-type">
+            <option>すべて</option>
+            <option>マンション</option>
+            <option>一戸建て</option>
+            <option>土地</option>
+          </select>
+        </div>
+        <div class="sf-group">
+          <span class="sf-label">間取り</span>
+          <select class="sf-select" id="search-rooms">
+            <option>指定なし</option>
+            <option>1K・1R</option>
+            <option>1LDK</option>
+            <option>2LDK</option>
+            <option>3LDK</option>
+            <option>4LDK+</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="applyFilters()">🔍 検索</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>305,821</strong>件掲載中</div>
+      <div class="hero-stat"><strong>23区</strong>全エリア対応</div>
+      <div class="hero-stat"><strong>98%</strong>写真付き</div>
+      <div class="hero-stat"><strong>即入居</strong>可能物件多数</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+  <!-- FILTER -->
+  <aside class="filter-panel">
+    <h3>🔍 絞り込み検索</h3>
+    <div class="filter-section">
+      <h4>エリア</h4>
+      <div class="filter-check-list">
+        <label class="filter-check"><input type="checkbox" class="area-filter" value="渋谷区" checked> 渋谷区</label>
+        <label class="filter-check"><input type="checkbox" class="area-filter" value="新宿区" checked> 新宿区</label>
+        <label class="filter-check"><input type="checkbox" class="area-filter" value="目黒区" checked> 目黒区</label>
+        <label class="filter-check"><input type="checkbox" class="area-filter" value="港区" checked> 港区</label>
+        <label class="filter-check"><input type="checkbox" class="area-filter" value="品川区" checked> 品川区</label>
+        <label class="filter-check"><input type="checkbox" class="area-filter" value="世田谷区" checked> 世田谷区</label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h4>家賃 (上限)</h4>
+      <div class="price-slider-wrap">
+        <div class="price-range-display">〜<span id="price-display">30</span>万円</div>
+        <input type="range" min="5" max="50" value="30" step="1" id="price-slider" oninput="updatePriceDisplay(this.value)">
+      </div>
+    </div>
+    <div class="filter-section">
+      <h4>間取り</h4>
+      <div class="filter-check-list">
+        <label class="filter-check"><input type="checkbox" class="room-filter" value="1K" checked> 1K・1R</label>
+        <label class="filter-check"><input type="checkbox" class="room-filter" value="1LDK" checked> 1LDK</label>
+        <label class="filter-check"><input type="checkbox" class="room-filter" value="2LDK" checked> 2LDK</label>
+        <label class="filter-check"><input type="checkbox" class="room-filter" value="3LDK" checked> 3LDK</label>
+        <label class="filter-check"><input type="checkbox" class="room-filter" value="4LDK" checked> 4LDK以上</label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h4>物件種別</h4>
+      <div class="filter-check-list">
+        <label class="filter-check"><input type="checkbox" class="type-filter" value="マンション" checked> マンション</label>
+        <label class="filter-check"><input type="checkbox" class="type-filter" value="一戸建て" checked> 一戸建て</label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h4>築年数</h4>
+      <div class="filter-check-list">
+        <label class="filter-check"><input type="checkbox"> 築5年以内</label>
+        <label class="filter-check"><input type="checkbox"> 築10年以内</label>
+        <label class="filter-check"><input type="checkbox"> 築20年以内</label>
+        <label class="filter-check"><input type="checkbox"> 指定なし</label>
+      </div>
+    </div>
+    <button class="btn-filter-apply" onclick="applyFilters()">この条件で検索</button>
+    <button class="btn-filter-reset" onclick="resetFilters()">リセット</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <div>
+    <div class="prop-tabs">
+      <button class="prop-tab active" onclick="setTab('all', this)">すべて</button>
+      <button class="prop-tab" onclick="setTab('mansion', this)">マンション</button>
+      <button class="prop-tab" onclick="setTab('house', this)">一戸建て</button>
+      <button class="prop-tab" onclick="setTab('saved', this)">❤️ 保存済み</button>
+    </div>
+    <div class="results-header">
+      <div class="results-count"><strong id="results-count">12</strong>件の物件が見つかりました</div>
+      <select class="sort-select" onchange="sortProperties(this.value)">
+        <option value="default">おすすめ順</option>
+        <option value="price-asc">家賃: 低い順</option>
+        <option value="price-desc">家賃: 高い順</option>
+        <option value="new">新着順</option>
+      </select>
+    </div>
+    <div class="property-grid" id="property-grid"></div>
+
+    <!-- MAP -->
+    <div class="map-section">
+      <h3>🗺️ エリアマップ</h3>
+      <div class="map-placeholder" id="map-area">
+        <div class="map-grid"></div>
+        <div class="map-overlay-label"><p>物件をクリックすると位置を確認できます</p></div>
+      </div>
+    </div>
+
+    <!-- SAVED -->
+    <div class="saved-section" id="saved-section" style="display:none">
+      <h3>❤️ 保存済み物件 <span id="saved-count-badge" style="background:#FFF0F0;color:#E53E3E;padding:0.2rem 0.6rem;border-radius:100px;font-size:0.75rem;">0</span></h3>
+      <div id="saved-grid" class="property-grid"></div>
+      <div class="saved-empty" id="saved-empty">保存した物件はまだありません</div>
+    </div>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<div class="agents-section">
+  <h2>担当エージェント</h2>
+  <div class="agents-grid" id="agents-grid"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">House<span>Find</span></div>
+        <p>日本全国の賃貸・売買物件を一元検索できる不動産プラットフォーム。最新の物件情報をリアルタイムで提供しています。</p>
+      </div>
+      <div class="footer-col">
+        <h4>物件を探す</h4>
+        <ul>
+          <li><a href="#">賃貸を探す</a></li>
+          <li><a href="#">売買物件</a></li>
+          <li><a href="#">新築マンション</a></li>
+          <li><a href="#">投資物件</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サービス</h4>
+        <ul>
+          <li><a href="#">物件を掲載する</a></li>
+          <li><a href="#">エージェント登録</a></li>
+          <li><a href="#">価格査定</a></li>
+          <li><a href="#">住宅ローン計算</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>会社情報</h4>
+        <ul>
+          <li><a href="#">会社概要</a></li>
+          <li><a href="#">プライバシー</a></li>
+          <li><a href="#">利用規約</a></li>
+          <li><a href="#">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 HouseFind Inc. 宅地建物取引業免許: 国土交通大臣（1）第XXXXX号</p>
+      <p>すべての物件情報は掲載時点のものです。最新情報はエージェントにお問い合わせください。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- PROPERTY MODAL -->
+<div class="modal-overlay" id="prop-modal">
+  <div class="modal" id="prop-modal-inner"></div>
+</div>
+
+<script>
+// ---- PROPERTY DATA ----
+const properties = [
+  { id:1, type:'マンション', area:'渋谷区', station:'渋谷駅', walk:5, price:'18.5万', priceNum:185000, rooms:'2LDK', size:65, age:3, badges:['オートロック','ペット可','宅配BOX'], grad:'linear-gradient(135deg,#667eea,#764ba2)', name:'グランドマークス渋谷', address:'渋谷区渋谷2-15-1', floor:'9F', nearby:['スーパー 徒歩3分','コンビニ 徒歩1分','病院 徒歩8分'] },
+  { id:2, type:'一戸建て', area:'世田谷区', station:'三軒茶屋駅', walk:8, price:'28万', priceNum:280000, rooms:'4LDK', size:110, age:8, badges:['駐車場','庭付き','南向き'], grad:'linear-gradient(135deg,#f6d365,#fda085)', name:'世田谷ヒルズ', address:'世田谷区太子堂3-10', floor:'2F', nearby:['公園 徒歩5分','小学校 徒歩7分','スーパー 徒歩4分'] },
+  { id:3, type:'マンション', area:'新宿区', station:'新宿駅', walk:6, price:'12万', priceNum:120000, rooms:'1LDK', size:42, age:12, badges:['オートロック','宅配BOX'], grad:'linear-gradient(135deg,#4facfe,#00f2fe)', name:'アーバンコート新宿', address:'新宿区西新宿1-2-3', floor:'5F', nearby:['コンビニ 徒歩2分','薬局 徒歩5分','ジム 徒歩10分'] },
+  { id:4, type:'マンション', area:'港区', station:'六本木駅', walk:3, price:'32万', priceNum:320000, rooms:'3LDK', size:90, age:2, badges:['コンシェルジュ','フィットネス','タワー'], grad:'linear-gradient(135deg,#30cfd0,#667eea)', name:'ザ・タワー六本木', address:'港区六本木3-5-2', floor:'28F', nearby:['レストラン 多数','コンビニ 徒歩1分','病院 徒歩5分'] },
+  { id:5, type:'一戸建て', area:'目黒区', station:'中目黒駅', walk:10, price:'22万', priceNum:220000, rooms:'3LDK', size:85, age:15, badges:['庭付き','駐車場','ペット可'], grad:'linear-gradient(135deg,#a8edea,#fed6e3)', name:'目黒ガーデンハウス', address:'目黒区上目黒2-8-12', floor:'1F', nearby:['目黒川 徒歩3分','スーパー 徒歩6分','保育園 徒歩5分'] },
+  { id:6, type:'マンション', area:'品川区', station:'品川駅', walk:7, price:'14万', priceNum:140000, rooms:'2LDK', size:58, age:5, badges:['オートロック','ペット可','駅近'], grad:'linear-gradient(135deg,#ffecd2,#fcb69f)', name:'パークハイム品川', address:'品川区高輪4-3-7', floor:'7F', nearby:['コンビニ 徒歩3分','スーパー 徒歩8分'] },
+  { id:7, type:'マンション', area:'渋谷区', station:'恵比寿駅', walk:4, price:'25万', priceNum:250000, rooms:'2LDK', size:72, age:1, badges:['新築','オートロック','宅配BOX','EV'], grad:'linear-gradient(135deg,#a1c4fd,#c2e9fb)', name:'レジデンス恵比寿', address:'渋谷区恵比寿1-10-3', floor:'12F', nearby:['恵比寿ガーデン 徒歩5分','スーパー 徒歩4分'] },
+  { id:8, type:'一戸建て', area:'世田谷区', station:'用賀駅', walk:6, price:'35万', priceNum:350000, rooms:'4LDK', size:130, age:0, badges:['新築','駐車場2台','太陽光','ZEH'], grad:'linear-gradient(135deg,#fddb92,#d1fdff)', name:'世田谷新築邸宅', address:'世田谷区用賀2-15', floor:'2F', nearby:['砧公園 徒歩10分','小学校 徒歩8分'] },
+  { id:9, type:'マンション', area:'新宿区', station:'四谷三丁目駅', walk:2, price:'16万', priceNum:160000, rooms:'1LDK', size:48, age:7, badges:['オートロック','浴室乾燥機'], grad:'linear-gradient(135deg,#e0c3fc,#8ec5fc)', name:'コンフォート四谷', address:'新宿区四谷3-11-5', floor:'4F', nearby:['スーパー 徒歩5分','コンビニ 徒歩2分'] },
+  { id:10, type:'マンション', area:'目黒区', station:'学芸大学駅', walk:8, price:'20万', priceNum:200000, rooms:'3LDK', size:78, age:6, badges:['ペット可','オートロック','宅配BOX'], grad:'linear-gradient(135deg,#96fbc4,#f9f586)', name:'グリーンコート学芸大', address:'目黒区鷹番3-2-8', floor:'3F', nearby:['公園 徒歩7分','スーパー 徒歩5分','学校 徒歩10分'] },
+  { id:11, type:'マンション', area:'港区', station:'麻布十番駅', walk:3, price:'28万', priceNum:280000, rooms:'2LDK', size:68, age:4, badges:['タワー','コンシェルジュ','眺望良好'], grad:'linear-gradient(135deg,#f093fb,#f5576c)', name:'パークタワー麻布', address:'港区麻布十番2-3-1', floor:'18F', nearby:['麻布十番商店街 徒歩2分','スーパー 徒歩5分'] },
+  { id:12, type:'一戸建て', area:'品川区', station:'大崎駅', walk:12, price:'24万', priceNum:240000, rooms:'3LDK', size:95, age:10, badges:['駐車場','ペット可','庭付き'], grad:'linear-gradient(135deg,#89f7fe,#66a6ff)', name:'大崎ファミリーハウス', address:'品川区大崎4-5-12', floor:'2F', nearby:['スーパー 徒歩6分','公園 徒歩8分','保育園 徒歩5分'] },
+];
+
+const agents = [
+  { initials:'TK', bg:'#1E3A5F', name:'田中 健太', title:'シニアエージェント', areas:'渋谷区・目黒区・港区', deals:87, rating:'4.9' },
+  { initials:'SM', bg:'#744210', name:'佐藤 美咲', title:'プロパティスペシャリスト', areas:'新宿区・品川区・世田谷区', deals:63, rating:'4.8' },
+  { initials:'YI', bg:'#1A3A2A', name:'吉田 一郎', title:'投資物件エキスパート', areas:'港区・中央区・千代田区', deals:142, rating:'5.0' },
+];
+
+// ---- STATE ----
+let favorites = JSON.parse(localStorage.getItem('hf-favs') || '[]');
+let currentFilter = 'all';
+let displayedProperties = [...properties];
+
+// ---- RENDER PROPERTIES ----
+function renderProperties(props, containerId = 'property-grid') {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  if (props.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--gray);">条件に合う物件が見つかりませんでした</div>';
+    document.getElementById('results-count').textContent = '0';
+    return;
+  }
+  document.getElementById('results-count').textContent = props.length;
+  grid.innerHTML = props.map(p => `
+    <div class="property-card" onclick="openPropModal(${p.id})">
+      <div class="prop-img" style="background:${p.grad}">
+        <div class="prop-type-badge">${p.type}</div>
+        <button class="prop-fav-btn ${favorites.includes(p.id) ? 'favorited' : ''}" onclick="toggleFav(event,${p.id})" title="お気に入り">
+          ${favorites.includes(p.id) ? '❤️' : '🤍'}
+        </button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">${p.price}<span>/月</span></div>
+        <div class="prop-location">📍 ${p.area} · ${p.station} 徒歩${p.walk}分</div>
+        <div class="prop-specs">
+          <span class="prop-spec">🛏 ${p.rooms}</span>
+          <span class="prop-spec">📐 ${p.size}㎡</span>
+          <span class="prop-spec">🏗 築${p.age === 0 ? '新築' : p.age + '年'}</span>
+        </div>
+        <div class="prop-badges">${p.badges.map(b => `<span class="prop-badge">${b}</span>`).join('')}</div>
+        <button class="btn-detail">詳細を見る →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderProperties(properties);
+
+// ---- AGENTS ----
+document.getElementById('agents-grid').innerHTML = agents.map(a => `
+  <div class="agent-card">
+    <div class="agent-top">
+      <div class="agent-avatar" style="background:${a.bg}">${a.initials}</div>
+      <div>
+        <div class="agent-name">${a.name}</div>
+        <div class="agent-title">${a.title}</div>
+      </div>
+    </div>
+    <div class="agent-areas">得意エリア: <strong>${a.areas}</strong></div>
+    <div class="agent-stats">
+      <div class="agent-stat"><div class="val">${a.deals}</div><div class="lbl">成約件数</div></div>
+      <div class="agent-stat"><div class="val">★ ${a.rating}</div><div class="lbl">満足度</div></div>
+    </div>
+    <button class="btn-contact-agent">📞 問い合わせる</button>
+  </div>
+`).join('');
+
+// ---- MAP PINS ----
+const mapPositions = [
+  {x:'20%',y:'30%'},{x:'40%',y:'50%'},{x:'60%',y:'25%'},{x:'75%',y:'60%'},
+  {x:'30%',y:'70%'},{x:'55%',y:'75%'},{x:'45%',y:'35%'},{x:'80%',y:'40%'},
+  {x:'25%',y:'55%'},{x:'65%',y:'50%'},{x:'50%',y:'55%'},{x:'70%',y:'70%'}
+];
+const mapArea = document.getElementById('map-area');
+mapPositions.forEach((pos, i) => {
+  if (i < properties.length) {
+    const pin = document.createElement('div');
+    pin.className = 'map-pin';
+    pin.style.left = pos.x; pin.style.top = pos.y;
+    pin.title = properties[i].name;
+    pin.onclick = (e) => { e.stopPropagation(); openPropModal(properties[i].id); };
+    mapArea.appendChild(pin);
+  }
+});
+
+// ---- FAVORITES ----
+function toggleFav(event, id) {
+  event.stopPropagation();
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(f => f !== id);
+  } else {
+    favorites.push(id);
+  }
+  localStorage.setItem('hf-favs', JSON.stringify(favorites));
+  if (currentFilter === 'saved') {
+    renderSaved();
+  } else {
+    renderProperties(displayedProperties);
+  }
+  updateSavedCount();
+}
+
+function updateSavedCount() {
+  const badge = document.getElementById('saved-count-badge');
+  if (badge) badge.textContent = favorites.length;
+}
+updateSavedCount();
+
+function renderSaved() {
+  const savedProps = properties.filter(p => favorites.includes(p.id));
+  const grid = document.getElementById('saved-grid');
+  const empty = document.getElementById('saved-empty');
+  if (savedProps.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    renderProperties(savedProps, 'saved-grid');
+  }
+  document.getElementById('results-count').textContent = savedProps.length;
+}
+
+// ---- TABS ----
+function setTab(tab, btn) {
+  currentFilter = tab;
+  document.querySelectorAll('.prop-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const savedSection = document.getElementById('saved-section');
+  const propGrid = document.getElementById('property-grid');
+  if (tab === 'saved') {
+    savedSection.style.display = 'block';
+    propGrid.style.display = 'none';
+    renderSaved();
+  } else {
+    savedSection.style.display = 'none';
+    propGrid.style.display = 'grid';
+    if (tab === 'mansion') {
+      displayedProperties = properties.filter(p => p.type === 'マンション');
+    } else if (tab === 'house') {
+      displayedProperties = properties.filter(p => p.type === '一戸建て');
+    } else {
+      displayedProperties = [...properties];
+    }
+    renderProperties(displayedProperties);
+  }
+}
+
+// ---- FILTERS ----
+function applyFilters() {
+  const checkedAreas = [...document.querySelectorAll('.area-filter:checked')].map(c => c.value);
+  const maxPrice = parseInt(document.getElementById('price-slider').value) * 10000;
+  displayedProperties = properties.filter(p => {
+    return checkedAreas.includes(p.area) && p.priceNum <= maxPrice;
+  });
+  renderProperties(displayedProperties);
+}
+
+function resetFilters() {
+  document.querySelectorAll('.area-filter').forEach(c => c.checked = true);
+  document.getElementById('price-slider').value = 30;
+  updatePriceDisplay(30);
+  displayedProperties = [...properties];
+  renderProperties(displayedProperties);
+}
+
+function updatePriceDisplay(val) {
+  document.getElementById('price-display').textContent = val;
+}
+
+function sortProperties(val) {
+  let sorted = [...displayedProperties];
+  if (val === 'price-asc') sorted.sort((a,b) => a.priceNum - b.priceNum);
+  else if (val === 'price-desc') sorted.sort((a,b) => b.priceNum - a.priceNum);
+  else if (val === 'new') sorted.sort((a,b) => a.age - b.age);
+  renderProperties(sorted);
+}
+
+// ---- SEARCH TABS ----
+document.querySelectorAll('.search-tab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.search-tab').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ---- PROPERTY MODAL ----
+function openPropModal(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('prop-modal-inner').innerHTML = `
+    <button class="modal-close" onclick="closePropModal()">✕</button>
+    <div class="modal-img" style="background:${p.grad}">
+      <div class="modal-img-overlay"></div>
+      <div class="modal-img-content">
+        <div class="prop-type-badge">${p.type}</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-header-row">
+        <div>
+          <div class="modal-price">${p.price}<span>/月</span></div>
+          <div class="modal-address">📍 ${p.area} · ${p.station} 徒歩${p.walk}分 · ${p.floor}</div>
+        </div>
+        <button style="background:none;border:none;font-size:1.5rem;cursor:pointer;" onclick="toggleFav(event,${p.id})">${favorites.includes(p.id) ? '❤️' : '🤍'}</button>
+      </div>
+      <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:0.5rem;">${p.name}</h3>
+      <div class="modal-specs-grid">
+        <div class="modal-spec"><div class="val">${p.rooms}</div><div class="lbl">間取り</div></div>
+        <div class="modal-spec"><div class="val">${p.size}㎡</div><div class="lbl">専有面積</div></div>
+        <div class="modal-spec"><div class="val">築${p.age === 0 ? '新築' : p.age + '年'}</div><div class="lbl">築年数</div></div>
+        <div class="modal-spec"><div class="val">${p.floor}</div><div class="lbl">階数</div></div>
+      </div>
+      <div class="prop-badges" style="margin-bottom:1rem;">${p.badges.map(b => `<span class="prop-badge">${b}</span>`).join('')}</div>
+      <div class="modal-floorplan">🏠 間取り図</div>
+      <div style="margin-bottom:1.25rem;">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--gray);margin-bottom:0.5rem;">近隣施設</div>
+        <div class="nearby-list">${p.nearby.map(n => `<span class="nearby-chip">📍 ${n}</span>`).join('')}</div>
+      </div>
+      <div class="modal-contact-form">
+        <h4>📩 エージェントに問い合わせる</h4>
+        <input type="text" class="form-input-sm" placeholder="お名前" id="mc-name">
+        <input type="email" class="form-input-sm" placeholder="メールアドレス">
+        <input type="tel" class="form-input-sm" placeholder="電話番号">
+        <button class="btn-contact-modal" onclick="submitContact()">問い合わせを送る →</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('prop-modal').classList.add('open');
+}
+
+function closePropModal() {
+  document.getElementById('prop-modal').classList.remove('open');
+}
+
+function submitContact() {
+  const name = document.getElementById('mc-name')?.value;
+  if (!name) { alert('お名前をご入力ください。'); return; }
+  document.querySelector('.modal-contact-form').innerHTML = `
+    <div style="text-align:center;padding:1.5rem;">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">✅</div>
+      <h4>お問い合わせを送信しました</h4>
+      <p style="color:var(--gray);font-size:0.9rem;margin-top:0.5rem;">担当エージェントより24時間以内にご連絡いたします。</p>
+    </div>
+  `;
+}
+
+document.getElementById('prop-modal').addEventListener('click', function(e) {
+  if (e.target === this) closePropModal();
+});
+</script>
+</body>
+</html>

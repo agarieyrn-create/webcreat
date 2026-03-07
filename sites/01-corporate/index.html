@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Corp — クラウド・AI・サイバーセキュリティのITコンサルティング</title>
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-light: #0D1F3C;
+    --navy-mid: #112244;
+    --blue: #0078FF;
+    --blue-light: #3399FF;
+    --blue-glow: rgba(0,120,255,0.3);
+    --white: #FFFFFF;
+    --gray: #A0AEC0;
+    --gray-light: #E2E8F0;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; font-size:16px; }
+  body {
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--navy);
+    color:var(--white);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  a { color:inherit; text-decoration:none; }
+  img { max-width:100%; }
+  .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+  .section { padding:100px 0; }
+  .section-label {
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:12px;
+  }
+  .section-title {
+    font-size:clamp(2rem,4vw,3rem);
+    font-weight:800;
+    line-height:1.2;
+    margin-bottom:16px;
+  }
+  .section-subtitle {
+    font-size:1.1rem;
+    color:var(--gray);
+    max-width:580px;
+  }
+  .btn {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 32px;
+    border-radius:8px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:var(--transition);
+    border:none;
+  }
+  .btn-primary {
+    background:var(--blue);
+    color:#fff;
+  }
+  .btn-primary:hover {
+    background:var(--blue-light);
+    transform:translateY(-2px);
+    box-shadow:0 8px 30px var(--blue-glow);
+  }
+  .btn-outline {
+    background:transparent;
+    color:#fff;
+    border:2px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover {
+    border-color:var(--blue);
+    color:var(--blue);
+  }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-delay-1 { transition-delay:0.1s; }
+  .reveal-delay-2 { transition-delay:0.2s; }
+  .reveal-delay-3 { transition-delay:0.3s; }
+  .reveal-delay-4 { transition-delay:0.4s; }
+
+  /* ===== NAV ===== */
+  nav {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:1000;
+    padding:0 24px;
+    transition:var(--transition);
+  }
+  nav.scrolled {
+    background:rgba(10,22,40,0.95);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--card-border);
+    box-shadow:0 4px 30px rgba(0,0,0,0.4);
+  }
+  .nav-inner {
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:72px;
+  }
+  .nav-logo {
+    font-size:1.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#fff 0%,var(--blue-light) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    letter-spacing:-0.03em;
+  }
+  .nav-logo span { color:var(--blue); -webkit-text-fill-color:var(--blue); }
+  .nav-links {
+    display:flex;
+    align-items:center;
+    gap:36px;
+    list-style:none;
+  }
+  .nav-links a {
+    font-size:0.9rem;
+    font-weight:500;
+    color:var(--gray);
+    transition:var(--transition);
+    position:relative;
+  }
+  .nav-links a::after {
+    content:'';
+    position:absolute;
+    bottom:-4px;
+    left:0;
+    width:0;
+    height:2px;
+    background:var(--blue);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover { color:#fff; }
+  .nav-links a:hover::after { width:100%; }
+  .nav-cta { display:flex; align-items:center; gap:16px; }
+  .hamburger {
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    padding:8px;
+    background:none;
+    border:none;
+  }
+  .hamburger span {
+    display:block;
+    width:24px;
+    height:2px;
+    background:#fff;
+    transition:var(--transition);
+    border-radius:2px;
+  }
+  .hamburger.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity:0; }
+  .hamburger.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display:none;
+    position:fixed;
+    top:72px;
+    left:0;
+    right:0;
+    background:rgba(10,22,40,0.98);
+    backdrop-filter:blur(20px);
+    padding:24px;
+    border-bottom:1px solid var(--card-border);
+    z-index:999;
+    flex-direction:column;
+    gap:16px;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    padding:12px 0;
+    font-size:1.1rem;
+    border-bottom:1px solid var(--card-border);
+    color:var(--gray);
+    transition:color 0.3s;
+  }
+  .mobile-menu a:hover { color:#fff; }
+
+  /* ===== HERO ===== */
+  #hero {
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+  }
+  #particle-canvas {
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+  .hero-content {
+    position:relative;
+    z-index:1;
+    padding-top:80px;
+    max-width:780px;
+  }
+  .hero-badge {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(0,120,255,0.15);
+    border:1px solid rgba(0,120,255,0.3);
+    border-radius:100px;
+    padding:6px 16px;
+    font-size:0.8rem;
+    font-weight:600;
+    color:var(--blue-light);
+    margin-bottom:24px;
+    letter-spacing:0.05em;
+  }
+  .hero-badge-dot {
+    width:6px;
+    height:6px;
+    background:var(--blue);
+    border-radius:50%;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(0.8); }
+  }
+  .hero-title {
+    font-size:clamp(2.5rem,6vw,4.5rem);
+    font-weight:900;
+    line-height:1.1;
+    margin-bottom:24px;
+    letter-spacing:-0.03em;
+  }
+  .hero-title .gradient-text {
+    background:linear-gradient(135deg,#fff 0%,var(--blue-light) 50%,#a78bfa 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-subtitle {
+    font-size:1.2rem;
+    color:var(--gray);
+    margin-bottom:40px;
+    line-height:1.7;
+    max-width:560px;
+  }
+  .hero-buttons { display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-scroll {
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    color:var(--gray);
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    animation:bounce 2s infinite;
+  }
+  .hero-scroll-line {
+    width:1px;
+    height:40px;
+    background:linear-gradient(to bottom,var(--gray),transparent);
+  }
+  @keyframes bounce {
+    0%,100% { transform:translateX(-50%) translateY(0); }
+    50% { transform:translateX(-50%) translateY(8px); }
+  }
+
+  /* ===== SERVICES ===== */
+  #services { background:var(--navy); }
+  .services-header { margin-bottom:64px; }
+  .services-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+  }
+  .service-card {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:36px;
+    transition:var(--transition);
+    position:relative;
+    overflow:hidden;
+    cursor:default;
+  }
+  .service-card::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,rgba(0,120,255,0.05) 0%,transparent 60%);
+    opacity:0;
+    transition:opacity 0.3s;
+  }
+  .service-card:hover::before { opacity:1; }
+  .service-card:hover {
+    border-color:rgba(0,120,255,0.4);
+    transform:translateY(-6px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(0,120,255,0.2);
+  }
+  .service-icon {
+    width:56px;
+    height:56px;
+    background:linear-gradient(135deg,rgba(0,120,255,0.2),rgba(0,120,255,0.05));
+    border:1px solid rgba(0,120,255,0.3);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:24px;
+    transition:var(--transition);
+  }
+  .service-card:hover .service-icon {
+    background:linear-gradient(135deg,rgba(0,120,255,0.4),rgba(0,120,255,0.1));
+    box-shadow:0 0 20px var(--blue-glow);
+  }
+  .service-icon svg { width:28px; height:28px; fill:none; stroke:var(--blue-light); stroke-width:1.8; }
+  .service-title {
+    font-size:1.2rem;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .service-desc {
+    font-size:0.9rem;
+    color:var(--gray);
+    line-height:1.7;
+    margin-bottom:20px;
+  }
+  .service-link {
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--blue-light);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:gap 0.3s;
+  }
+  .service-card:hover .service-link { gap:10px; }
+
+  /* ===== STATS ===== */
+  #stats {
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy-mid) 100%);
+    padding:80px 0;
+    border-top:1px solid var(--card-border);
+    border-bottom:1px solid var(--card-border);
+  }
+  .stats-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:40px;
+    text-align:center;
+  }
+  .stat-number {
+    font-size:clamp(2.5rem,5vw,4rem);
+    font-weight:900;
+    background:linear-gradient(135deg,#fff,var(--blue-light));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .stat-label {
+    font-size:0.9rem;
+    color:var(--gray);
+    letter-spacing:0.05em;
+  }
+
+  /* ===== CLIENTS ===== */
+  #clients { padding:60px 0; }
+  .clients-label {
+    text-align:center;
+    font-size:0.8rem;
+    color:var(--gray);
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    margin-bottom:40px;
+  }
+  .clients-track-wrap { overflow:hidden; position:relative; }
+  .clients-track-wrap::before,
+  .clients-track-wrap::after {
+    content:'';
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:120px;
+    z-index:2;
+  }
+  .clients-track-wrap::before { left:0; background:linear-gradient(to right,var(--navy),transparent); }
+  .clients-track-wrap::after { right:0; background:linear-gradient(to left,var(--navy),transparent); }
+  .clients-track {
+    display:flex;
+    gap:60px;
+    animation:marquee 25s linear infinite;
+    width:max-content;
+  }
+  @keyframes marquee {
+    0% { transform:translateX(0); }
+    100% { transform:translateX(-50%); }
+  }
+  .client-logo {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    white-space:nowrap;
+    color:var(--gray);
+    font-size:1rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    opacity:0.5;
+    transition:opacity 0.3s;
+  }
+  .client-logo:hover { opacity:1; }
+  .client-logo-icon {
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.7rem;
+    font-weight:900;
+    color:var(--blue-light);
+  }
+
+  /* ===== TEAM ===== */
+  #team { background:var(--navy-light); }
+  .team-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:24px;
+    margin-top:60px;
+  }
+  .team-card {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:36px 28px;
+    text-align:center;
+    transition:var(--transition);
+  }
+  .team-card:hover {
+    border-color:rgba(0,120,255,0.3);
+    transform:translateY(-4px);
+    box-shadow:0 16px 40px rgba(0,0,0,0.3);
+  }
+  .team-avatar {
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin:0 auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.5rem;
+    font-weight:800;
+    color:#fff;
+    position:relative;
+  }
+  .team-avatar::after {
+    content:'';
+    position:absolute;
+    inset:-3px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),#a78bfa);
+    z-index:-1;
+  }
+  .team-name { font-size:1.1rem; font-weight:700; margin-bottom:6px; }
+  .team-role { font-size:0.85rem; color:var(--blue-light); margin-bottom:12px; font-weight:500; }
+  .team-bio { font-size:0.85rem; color:var(--gray); line-height:1.6; }
+  .team-socials { display:flex; justify-content:center; gap:12px; margin-top:20px; }
+  .team-social {
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:var(--transition);
+  }
+  .team-social:hover { border-color:var(--blue); background:rgba(0,120,255,0.1); }
+  .team-social svg { width:16px; height:16px; fill:var(--gray); }
+  .team-social:hover svg { fill:var(--blue-light); }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background:var(--navy); }
+  .testimonials-slider {
+    position:relative;
+    overflow:hidden;
+    margin-top:60px;
+  }
+  .testimonials-track {
+    display:flex;
+    transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .testimonial-slide {
+    min-width:100%;
+    padding:0 40px;
+  }
+  .testimonial-card {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:20px;
+    padding:48px;
+    max-width:800px;
+    margin:0 auto;
+    position:relative;
+  }
+  .testimonial-quote {
+    font-size:4rem;
+    line-height:1;
+    color:var(--blue);
+    opacity:0.3;
+    font-family:Georgia,serif;
+    position:absolute;
+    top:24px;
+    left:40px;
+  }
+  .testimonial-text {
+    font-size:1.1rem;
+    line-height:1.8;
+    color:rgba(255,255,255,0.9);
+    margin-bottom:32px;
+    font-style:italic;
+    position:relative;
+    z-index:1;
+    padding-top:24px;
+  }
+  .testimonial-author { display:flex; align-items:center; gap:16px; }
+  .testimonial-avatar {
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:1.1rem;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .testimonial-name { font-weight:700; font-size:1rem; }
+  .testimonial-company { font-size:0.85rem; color:var(--gray); }
+  .testimonial-stars { color:#F59E0B; font-size:0.9rem; margin-top:4px; }
+  .slider-controls {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+    margin-top:40px;
+  }
+  .slider-btn {
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:var(--transition);
+    color:#fff;
+  }
+  .slider-btn:hover { border-color:var(--blue); background:rgba(0,120,255,0.15); }
+  .slider-dots { display:flex; gap:8px; }
+  .slider-dot {
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--card-border);
+    cursor:pointer;
+    transition:var(--transition);
+  }
+  .slider-dot.active { background:var(--blue); width:24px; border-radius:4px; }
+
+  /* ===== CONTACT ===== */
+  #contact { background:var(--navy-light); }
+  .contact-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    margin-top:60px;
+  }
+  .contact-info { }
+  .contact-info-title { font-size:1.5rem; font-weight:700; margin-bottom:16px; }
+  .contact-info-desc { color:var(--gray); line-height:1.7; margin-bottom:40px; }
+  .contact-details { display:flex; flex-direction:column; gap:20px; }
+  .contact-detail {
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .contact-detail-icon {
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:rgba(0,120,255,0.1);
+    border:1px solid rgba(0,120,255,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .contact-detail-icon svg { width:20px; height:20px; stroke:var(--blue-light); fill:none; stroke-width:2; }
+  .contact-detail-label { font-size:0.8rem; color:var(--gray); margin-bottom:2px; }
+  .contact-detail-value { font-weight:600; }
+  .contact-form { }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group {
+    margin-bottom:20px;
+    position:relative;
+  }
+  .form-group label {
+    display:block;
+    font-size:0.85rem;
+    font-weight:500;
+    color:var(--gray);
+    margin-bottom:8px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width:100%;
+    padding:14px 16px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--card-border);
+    border-radius:10px;
+    color:#fff;
+    font-size:0.95rem;
+    font-family:inherit;
+    transition:var(--transition);
+    outline:none;
+    resize:vertical;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color:rgba(160,174,192,0.5); }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color:var(--blue);
+    background:rgba(0,120,255,0.05);
+    box-shadow:0 0 0 3px rgba(0,120,255,0.1);
+  }
+  .form-group .error-msg {
+    font-size:0.78rem;
+    color:#FC8181;
+    margin-top:6px;
+    display:none;
+  }
+  .form-group.has-error input,
+  .form-group.has-error textarea {
+    border-color:#FC8181;
+  }
+  .form-group.has-error .error-msg { display:block; }
+  .form-group.is-valid input,
+  .form-group.is-valid textarea {
+    border-color:#68D391;
+  }
+  .form-submit { width:100%; padding:16px; font-size:1rem; }
+  .form-success {
+    display:none;
+    text-align:center;
+    padding:40px;
+    background:rgba(72,187,120,0.1);
+    border:1px solid rgba(72,187,120,0.3);
+    border-radius:16px;
+    color:#68D391;
+  }
+  .form-success h3 { font-size:1.3rem; margin-bottom:8px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background:var(--navy);
+    border-top:1px solid var(--card-border);
+    padding:80px 0 40px;
+  }
+  .footer-grid {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:60px;
+    margin-bottom:60px;
+  }
+  .footer-brand { }
+  .footer-logo {
+    font-size:1.5rem;
+    font-weight:900;
+    background:linear-gradient(135deg,#fff,var(--blue-light));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:16px;
+  }
+  .footer-desc { font-size:0.9rem; color:var(--gray); line-height:1.7; margin-bottom:24px; max-width:280px; }
+  .footer-socials { display:flex; gap:12px; }
+  .footer-social {
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:var(--transition);
+  }
+  .footer-social:hover { border-color:var(--blue); background:rgba(0,120,255,0.1); }
+  .footer-social svg { width:18px; height:18px; fill:var(--gray); transition:fill 0.3s; }
+  .footer-social:hover svg { fill:var(--blue-light); }
+  .footer-col h4 {
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gray);
+    margin-bottom:20px;
+  }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-col ul li a {
+    font-size:0.9rem;
+    color:var(--gray);
+    transition:color 0.3s;
+  }
+  .footer-col ul li a:hover { color:#fff; }
+  .footer-bottom {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:32px;
+    border-top:1px solid var(--card-border);
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .footer-bottom p { font-size:0.85rem; color:var(--gray); }
+  .footer-bottom-links { display:flex; gap:24px; }
+  .footer-bottom-links a { font-size:0.85rem; color:var(--gray); transition:color 0.3s; }
+  .footer-bottom-links a:hover { color:#fff; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1024px) {
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .contact-grid { grid-template-columns:1fr; gap:48px; }
+  }
+  @media (max-width:768px) {
+    .section { padding:70px 0; }
+    .nav-links, .nav-cta { display:none; }
+    .hamburger { display:flex; }
+    .footer-grid { grid-template-columns:1fr 1fr; gap:40px; }
+    .form-row { grid-template-columns:1fr; }
+    .testimonial-card { padding:32px 24px; }
+    .testimonial-slide { padding:0 16px; }
+    .hero-title { font-size:clamp(2rem,7vw,3.5rem); }
+  }
+  @media (max-width:480px) {
+    .footer-grid { grid-template-columns:1fr; }
+    .stats-grid { grid-template-columns:1fr 1fr; }
+    .hero-buttons { flex-direction:column; }
+    .hero-buttons .btn { width:100%; justify-content:center; }
+  }
+
+  /* gradient bg shape */
+  .hero-glow {
+    position:absolute;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(0,120,255,0.15) 0%,transparent 70%);
+    top:-100px;
+    right:-100px;
+    z-index:0;
+    animation:glowPulse 6s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100% { transform:scale(1); opacity:0.6; }
+    50% { transform:scale(1.1); opacity:1; }
+  }
+  .scroll-top {
+    position:fixed;
+    bottom:32px;
+    right:32px;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:var(--blue);
+    border:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:900;
+    opacity:0;
+    transform:translateY(20px);
+    transition:var(--transition);
+    box-shadow:0 4px 20px var(--blue-glow);
+  }
+  .scroll-top.visible { opacity:1; transform:translateY(0); }
+  .scroll-top:hover { background:var(--blue-light); }
+  .scroll-top svg { width:20px; height:20px; stroke:#fff; fill:none; stroke-width:2.5; }
+
+  select option { background:var(--navy-mid); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Tech<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">サービス</a></li>
+      <li><a href="#stats">実績</a></li>
+      <li><a href="#team">チーム</a></li>
+      <li><a href="#testimonials">お客様の声</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">無料相談</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">サービス</a>
+  <a href="#stats" onclick="closeMobile()">実績</a>
+  <a href="#team" onclick="closeMobile()">チーム</a>
+  <a href="#testimonials" onclick="closeMobile()">お客様の声</a>
+  <a href="#contact" onclick="closeMobile()">お問い合わせ</a>
+  <a href="#contact" class="btn btn-primary" onclick="closeMobile()" style="text-align:center;margin-top:8px;">無料相談</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        2024年 Gartner Magic Quadrant リーダー
+      </div>
+      <h1 class="hero-title">
+        次世代の<br>
+        <span class="gradient-text">デジタルトランス</span><br>
+        <span class="gradient-text">フォーメーション</span><br>
+        を実現する
+      </h1>
+      <p class="hero-subtitle">
+        TechNova Corpは、クラウドインフラ・AI・サイバーセキュリティ・DevOpsの領域で、
+        企業のデジタル戦略を包括的にサポートするITコンサルティング企業です。
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          無料コンサルティング
+        </a>
+        <a href="#services" class="btn btn-outline">サービスを見る</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="services-header">
+      <p class="section-label reveal">Our Services</p>
+      <h2 class="section-title reveal reveal-delay-1">企業の成長を加速する<br>4つのコアサービス</h2>
+      <p class="section-subtitle reveal reveal-delay-2">最新テクノロジーと深い専門知識で、お客様のビジネス課題を解決し、競争優位性を生み出します。</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- Cloud -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        </div>
+        <div class="service-title">クラウドインフラ</div>
+        <div class="service-desc">AWS・Azure・GCPを活用したマルチクラウド戦略の設計・構築・運用を一気通貫でサポート。コスト最適化から99.99%の可用性実現まで。</div>
+        <a href="#contact" class="service-link">詳細を見る <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- AI/ML -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4z"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div class="service-title">AI &amp; 機械学習</div>
+        <div class="service-desc">生成AIの業務活用から予測分析・異常検知システムの構築まで。LLMファインチューニング・MLOps基盤の整備をトータル支援します。</div>
+        <a href="#contact" class="service-link">詳細を見る <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- Cybersecurity -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="service-title">サイバーセキュリティ</div>
+        <div class="service-desc">ゼロトラストアーキテクチャの導入・セキュリティ監査・SOC構築・インシデントレスポンスを通じて、企業資産を多層的に保護します。</div>
+        <a href="#contact" class="service-link">詳細を見る <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- DevOps -->
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="service-title">DevOps &amp; 自動化</div>
+        <div class="service-desc">CI/CDパイプライン・IaC・コンテナオーケストレーション(Kubernetes)の導入で、開発サイクルを劇的に高速化・安定化します。</div>
+        <a href="#contact" class="service-link">詳細を見る <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-number" data-target="10000" data-suffix="+">0</div>
+        <div class="stat-label">グローバルクライアント</div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="stat-number" data-target="99.9" data-suffix="%" data-decimal="1">0</div>
+        <div class="stat-label">システム稼働率</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="stat-number" data-target="500" data-suffix="+">0</div>
+        <div class="stat-label">専門エンジニア</div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="stat-number" data-target="15" data-suffix="ヶ国">0</div>
+        <div class="stat-label">グローバル展開</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="container">
+    <p class="clients-label">導入実績のある企業様（一部）</p>
+  </div>
+  <div class="clients-track-wrap">
+    <div class="clients-track" id="clientsTrack">
+      <div class="client-logo"><div class="client-logo-icon">T</div>TechCorp Japan</div>
+      <div class="client-logo"><div class="client-logo-icon">F</div>Fujisan Holdings</div>
+      <div class="client-logo"><div class="client-logo-icon">S</div>Sakura Digital</div>
+      <div class="client-logo"><div class="client-logo-icon">N</div>Nihon Finance</div>
+      <div class="client-logo"><div class="client-logo-icon">K</div>Kawasaki Tech</div>
+      <div class="client-logo"><div class="client-logo-icon">A</div>Asahi Systems</div>
+      <div class="client-logo"><div class="client-logo-icon">M</div>Mitsubishi Cloud</div>
+      <div class="client-logo"><div class="client-logo-icon">H</div>Hiroshi Global</div>
+      <!-- duplicate for seamless loop -->
+      <div class="client-logo"><div class="client-logo-icon">T</div>TechCorp Japan</div>
+      <div class="client-logo"><div class="client-logo-icon">F</div>Fujisan Holdings</div>
+      <div class="client-logo"><div class="client-logo-icon">S</div>Sakura Digital</div>
+      <div class="client-logo"><div class="client-logo-icon">N</div>Nihon Finance</div>
+      <div class="client-logo"><div class="client-logo-icon">K</div>Kawasaki Tech</div>
+      <div class="client-logo"><div class="client-logo-icon">A</div>Asahi Systems</div>
+      <div class="client-logo"><div class="client-logo-icon">M</div>Mitsubishi Cloud</div>
+      <div class="client-logo"><div class="client-logo-icon">H</div>Hiroshi Global</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="container">
+    <p class="section-label reveal">Our Team</p>
+    <h2 class="section-title reveal reveal-delay-1">世界トップクラスの<br>専門家チーム</h2>
+    <p class="section-subtitle reveal reveal-delay-2">グローバルな経験と深い技術力を持つリーダーシップチームが、お客様の成功を直接サポートします。</p>
+    <div class="team-grid">
+
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0078FF,#a78bfa);">TK</div>
+        <div class="team-name">田中 健一</div>
+        <div class="team-role">CEO &amp; Co-Founder</div>
+        <div class="team-bio">元GoogleエンジニアとしてGCP基盤を構築。MIT Computer Science修士。15年以上の企業DX支援経験を持つ。</div>
+        <div class="team-socials">
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#10B981,#0078FF);">YS</div>
+        <div class="team-name">山田 咲子</div>
+        <div class="team-role">CTO</div>
+        <div class="team-bio">AIセキュリティ領域の第一人者。Microsoftリサーチ出身。機械学習エンジニアリングのベストプラクティスを推進。</div>
+        <div class="team-socials">
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">HW</div>
+        <div class="team-name">渡辺 博</div>
+        <div class="team-role">VP of Cloud Engineering</div>
+        <div class="team-bio">AWSおよびAzure認定アーキテクト。大手金融機関のクラウド移行プロジェクトを100件以上リード。</div>
+        <div class="team-socials">
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#8B5CF6,#EC4899);">MN</div>
+        <div class="team-name">中島 美穂</div>
+        <div class="team-role">Head of Cybersecurity</div>
+        <div class="team-bio">CISSP・CEH資格保有。APJ地域のサイバーセキュリティフレームワーク策定に多数貢献。元警察庁サイバー部門顧問。</div>
+        <div class="team-socials">
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="team-social"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <p class="section-label reveal">Testimonials</p>
+    <h2 class="section-title reveal reveal-delay-1">お客様からの<br>信頼の声</h2>
+    <div class="testimonials-slider reveal reveal-delay-2">
+      <div class="testimonials-track" id="testimonialsTrack">
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">TechNova Corpのクラウド移行支援により、インフラコストを42%削減しながらシステムパフォーマンスを3倍向上させることができました。彼らの技術力と提案力は他社と比べて圧倒的です。移行後の運用サポートも非常に丁寧で、安心して任せられます。</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg,#0078FF,#a78bfa);">SK</div>
+              <div>
+                <div class="testimonial-name">鈴木 一郎</div>
+                <div class="testimonial-company">Fujisan Holdings — CIO</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">AIを活用した不正検知システムの導入で、詐欺被害を前年比87%削減できました。TechNovaチームはビジネス要件を深く理解した上で、最適なMLアーキテクチャを設計してくれました。プロジェクト完遂後も継続的な改善提案をいただいており、真のパートナーです。</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg,#10B981,#0078FF);">MT</div>
+              <div>
+                <div class="testimonial-name">松田 孝之</div>
+                <div class="testimonial-company">Nihon Finance — CDO</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">ゼロトラストセキュリティの導入から運用まで、TechNovaの専門チームが完全にサポートしてくれました。セキュリティインシデントがゼロになり、監査対応の工数も60%削減。投資対効果が非常に明確で、経営層への説明も容易になりました。</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:linear-gradient(135deg,#F59E0B,#EF4444);">AO</div>
+              <div>
+                <div class="testimonial-name">大野 亜紀</div>
+                <div class="testimonial-company">Sakura Digital — CISO</div>
+                <div class="testimonial-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn" aria-label="前へ">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" id="nextBtn" aria-label="次へ">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <p class="section-label reveal">Contact Us</p>
+    <h2 class="section-title reveal reveal-delay-1">無料コンサルティングを<br>ご予約ください</h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-title">まずはお気軽にご相談を</div>
+        <div class="contact-info-desc">
+          ビジネス課題・技術的な悩み・導入コストへの不安など、どんなことでもお聞かせください。経験豊富なコンサルタントが、最適なソリューションをご提案します。初回相談は完全無料です。
+        </div>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">電話番号</div>
+              <div class="contact-detail-value">03-1234-5678</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">メールアドレス</div>
+              <div class="contact-detail-value">info@technova-corp.jp</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">所在地</div>
+              <div class="contact-detail-value">東京都千代田区大手町1-1-1 TechNova Tower</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-1">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group" id="fg-name">
+              <label for="name">お名前 <span style="color:#FC8181">*</span></label>
+              <input type="text" id="name" name="name" placeholder="山田 太郎" autocomplete="name">
+              <div class="error-msg">お名前を入力してください</div>
+            </div>
+            <div class="form-group" id="fg-company">
+              <label for="company">会社名 <span style="color:#FC8181">*</span></label>
+              <input type="text" id="company" name="company" placeholder="株式会社サンプル" autocomplete="organization">
+              <div class="error-msg">会社名を入力してください</div>
+            </div>
+          </div>
+          <div class="form-group" id="fg-email">
+            <label for="email">メールアドレス <span style="color:#FC8181">*</span></label>
+            <input type="email" id="email" name="email" placeholder="yamada@example.com" autocomplete="email">
+            <div class="error-msg">有効なメールアドレスを入力してください</div>
+          </div>
+          <div class="form-group" id="fg-service">
+            <label for="service">ご興味のあるサービス</label>
+            <select id="service" name="service">
+              <option value="">選択してください</option>
+              <option value="cloud">クラウドインフラ</option>
+              <option value="ai">AI &amp; 機械学習</option>
+              <option value="security">サイバーセキュリティ</option>
+              <option value="devops">DevOps &amp; 自動化</option>
+              <option value="other">その他・総合的なご相談</option>
+            </select>
+          </div>
+          <div class="form-group" id="fg-message">
+            <label for="message">お問い合わせ内容 <span style="color:#FC8181">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="課題や要件をできる限り詳しくご記載ください..."></textarea>
+            <div class="error-msg">お問い合わせ内容を入力してください（10文字以上）</div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            送信する
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg width="48" height="48" fill="none" stroke="#68D391" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:16px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <h3>送信完了！</h3>
+          <p>ありがとうございます。2営業日以内にご連絡いたします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">TechNova Corp</div>
+        <div class="footer-desc">クラウド・AI・セキュリティで、企業のデジタル未来を創造するITパートナー。東京本社、グローバル15拠点にて事業展開中。</div>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="#" class="footer-social" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="footer-social" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+          <a href="#" class="footer-social" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>サービス</h4>
+        <ul>
+          <li><a href="#services">クラウドインフラ</a></li>
+          <li><a href="#services">AI &amp; 機械学習</a></li>
+          <li><a href="#services">サイバーセキュリティ</a></li>
+          <li><a href="#services">DevOps &amp; 自動化</a></li>
+          <li><a href="#services">ITコンサルティング</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>会社情報</h4>
+        <ul>
+          <li><a href="#">会社概要</a></li>
+          <li><a href="#">採用情報</a></li>
+          <li><a href="#">プレスリリース</a></li>
+          <li><a href="#">パートナーシップ</a></li>
+          <li><a href="#">CSR活動</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>リソース</h4>
+        <ul>
+          <li><a href="#">技術ブログ</a></li>
+          <li><a href="#">ホワイトペーパー</a></li>
+          <li><a href="#">ウェビナー</a></li>
+          <li><a href="#">導入事例</a></li>
+          <li><a href="#">サポート</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 TechNova Corp. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">利用規約</a>
+        <a href="#">情報セキュリティ方針</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" aria-label="トップへ戻る">
+  <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+// ===== NAVBAR =====
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+    scrollTopBtn.classList.add('visible');
+  } else {
+    navbar.classList.remove('scrolled');
+    scrollTopBtn.classList.remove('visible');
+  }
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+});
+
+function closeMobile() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+}
+
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ===== CANVAS PARTICLES =====
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.5;
+    this.vy = (Math.random() - 0.5) * 0.5;
+    this.r = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.5 + 0.1;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,120,255,${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+let mouse = { x: -9999, y: -9999 };
+canvas.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(0,120,255,${0.15 * (1 - dist / 120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+    // Mouse interaction
+    const mdx = particles[i].x - mouse.x;
+    const mdy = particles[i].y - mouse.y;
+    const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+    if (mdist < 150) {
+      ctx.beginPath();
+      ctx.moveTo(particles[i].x, particles[i].y);
+      ctx.lineTo(mouse.x, mouse.y);
+      ctx.strokeStyle = `rgba(0,120,255,${0.3 * (1 - mdist / 150)})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ===== INTERSECTION OBSERVER REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ===== STATS COUNTER =====
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const decimal = parseInt(el.dataset.decimal) || 0;
+  const duration = 2000;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = target * eased;
+    el.textContent = (decimal > 0 ? current.toFixed(decimal) : Math.floor(current).toLocaleString()) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const statNumbers = document.querySelectorAll('.stat-number');
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(el => statsObs.observe(el));
+
+// ===== TESTIMONIALS SLIDER =====
+const track = document.getElementById('testimonialsTrack');
+const slides = track.children;
+const dotsContainer = document.getElementById('sliderDots');
+let current = 0;
+const total = slides.length;
+
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+  dot.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(dot);
+}
+
+function goTo(index) {
+  current = (index + total) % total;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+setInterval(() => goTo(current + 1), 5000);
+
+// ===== CONTACT FORM VALIDATION =====
+const form = document.getElementById('contactForm');
+
+function validate(id, checkFn) {
+  const input = document.getElementById(id);
+  const group = document.getElementById('fg-' + id);
+  if (!group) return true;
+  const valid = checkFn(input.value.trim());
+  group.classList.toggle('has-error', !valid);
+  group.classList.toggle('is-valid', valid);
+  return valid;
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const v1 = validate('name', v => v.length > 0);
+  const v2 = validate('company', v => v.length > 0);
+  const v3 = validate('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  const v4 = validate('message', v => v.length >= 10);
+  if (v1 && v2 && v3 && v4) {
+    form.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+});
+
+['name', 'company', 'email', 'message'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('blur', () => {
+    if (id === 'name' || id === 'company') validate(id, v => v.length > 0);
+    if (id === 'email') validate(id, v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    if (id === 'message') validate(id, v => v.length >= 10);
+  });
+});
+</script>
+</body>
+</html>

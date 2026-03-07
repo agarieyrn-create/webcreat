@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevConf 2026 — Japan's Largest Developer Conference</title>
+<style>
+  :root {
+    --bg: #0D1117;
+    --bg2: #161B22;
+    --bg3: #21262D;
+    --neon: #00FF88;
+    --neon2: #00CC6A;
+    --white: #FFFFFF;
+    --gray: #8B949E;
+    --border: #30363D;
+    --accent: #58A6FF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+  /* ---- CANVAS BACKGROUND ---- */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: rgba(13,17,23,0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Courier New', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--neon);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 0.25rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--white); background: var(--bg3); }
+  .nav-cta {
+    background: var(--neon);
+    color: var(--bg) !important;
+    font-weight: 700 !important;
+    border-radius: 6px;
+  }
+  .nav-cta:hover { background: var(--neon2) !important; }
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,255,136,0.1);
+    border: 1px solid rgba(0,255,136,0.3);
+    color: var(--neon);
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    padding: 0.375rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title .green { color: var(--neon); }
+  .hero-year {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: var(--gray);
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+  .hero-tagline {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2.5rem;
+  }
+  .hero-tagline .accent { color: var(--neon); }
+  /* ---- COUNTDOWN ---- */
+  .countdown {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cd-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.75rem;
+    min-width: 90px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cd-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--neon);
+  }
+  .cd-num {
+    font-family: 'Courier New', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--neon);
+    line-height: 1;
+    min-width: 3ch;
+    text-align: center;
+  }
+  .cd-label {
+    font-size: 0.7rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--neon);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: var(--neon2); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,255,136,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--bg3); border-color: var(--gray); }
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+  .hero-meta-item .icon { font-size: 1.1rem; }
+  /* ---- SECTION COMMON ---- */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--neon);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .section-sub {
+    color: var(--gray);
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+  /* ---- SPEAKERS ---- */
+  .speakers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .speaker-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .speaker-card:hover {
+    border-color: var(--neon);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,255,136,0.1);
+  }
+  .speaker-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border: 2px solid var(--neon);
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .speaker-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .speaker-company { font-size: 0.8rem; color: var(--gray); margin-bottom: 0.75rem; }
+  .speaker-talk {
+    font-size: 0.875rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    font-style: italic;
+  }
+  .tech-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .badge {
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--gray);
+  }
+  .badge.green { border-color: rgba(0,255,136,0.3); color: var(--neon); background: rgba(0,255,136,0.05); }
+  /* ---- SCHEDULE ---- */
+  .schedule-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--neon); border-bottom-color: var(--neon); }
+  .tab-btn:hover:not(.active) { color: var(--white); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    font-family: 'Courier New', monospace;
+    transition: border-color 0.2s;
+  }
+  .schedule-row:hover { border-color: rgba(0,255,136,0.3); }
+  .sched-time { color: var(--neon); font-size: 0.9rem; font-weight: 700; }
+  .sched-session { }
+  .sched-name { font-family: 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .sched-speaker { font-family: 'Courier New', monospace; font-size: 0.75rem; color: var(--gray); }
+  .sched-meta { text-align: right; }
+  .sched-room {
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .sched-dur {
+    font-size: 0.7rem;
+    color: var(--gray);
+    background: var(--bg3);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  /* ---- TICKETS ---- */
+  .tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .ticket-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .ticket-card.featured {
+    border-color: var(--neon);
+    box-shadow: 0 0 40px rgba(0,255,136,0.1);
+  }
+  .ticket-badge-top {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--neon);
+    color: var(--bg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 1rem;
+    border-radius: 0 0 8px 8px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .ticket-tier { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; font-family: 'Courier New', monospace; }
+  .ticket-price { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.25rem; }
+  .ticket-price span { font-size: 1rem; font-weight: 400; color: var(--gray); }
+  .ticket-desc { font-size: 0.875rem; color: var(--gray); margin-bottom: 1.5rem; }
+  .ticket-features { list-style: none; flex: 1; margin-bottom: 2rem; }
+  .ticket-features li {
+    font-size: 0.875rem;
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .ticket-features li::before { content: '✓'; color: var(--neon); font-weight: 700; flex-shrink: 0; }
+  .ticket-features li.no::before { content: '✗'; color: var(--gray); }
+  .ticket-features li.no { color: var(--gray); }
+  .btn-ticket {
+    width: 100%;
+    padding: 0.875rem;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ticket-primary { background: var(--neon); color: var(--bg); }
+  .btn-ticket-primary:hover { background: var(--neon2); transform: translateY(-1px); }
+  .btn-ticket-outline { background: transparent; color: var(--white); border: 1px solid var(--border); }
+  .btn-ticket-outline:hover { border-color: var(--neon); color: var(--neon); }
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .modal-title { font-size: 1.25rem; font-weight: 700; }
+  .modal-close {
+    background: var(--bg3);
+    border: none;
+    color: var(--gray);
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { color: var(--white); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-size: 0.8rem; color: var(--gray); margin-bottom: 0.4rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-input, .form-select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--neon); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .total-display {
+    background: var(--bg);
+    border: 1px solid var(--neon);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .total-label { font-size: 0.875rem; color: var(--gray); }
+  .total-amount { font-size: 1.5rem; font-weight: 800; color: var(--neon); font-family: 'Courier New', monospace; }
+  /* ---- SPONSORS ---- */
+  .sponsor-tier { margin-bottom: 3rem; }
+  .sponsor-tier-label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sponsor-tier-label.gold { color: #FFD700; }
+  .sponsor-tier-label.silver { color: #C0C0C0; }
+  .sponsor-tier-label.bronze { color: #CD7F32; }
+  .sponsor-logos { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .sponsor-logo {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: var(--gray);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .sponsor-logo:hover { border-color: var(--neon); color: var(--neon); }
+  .sponsor-logo.lg { width: 200px; height: 80px; font-size: 1.1rem; }
+  .sponsor-logo.md { width: 160px; height: 64px; font-size: 0.9rem; }
+  .sponsor-logo.sm { width: 120px; height: 52px; font-size: 0.8rem; }
+  /* ---- VENUE ---- */
+  .venue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  @media(max-width:768px){ .venue-grid { grid-template-columns: 1fr; } }
+  .venue-map {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .venue-map-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.5;
+  }
+  .venue-map-pin {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .venue-map-pin .pin {
+    width: 40px; height: 40px;
+    background: var(--neon);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    margin: 0 auto 0.5rem;
+    box-shadow: 0 0 20px rgba(0,255,136,0.5);
+  }
+  .venue-map-pin .pin-label {
+    transform: rotate(0);
+    color: var(--neon);
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .venue-info h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+  .venue-detail {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    align-items: flex-start;
+  }
+  .venue-detail .icon { color: var(--neon); flex-shrink: 0; margin-top: 0.1rem; }
+  .venue-detail p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+  .access-steps { list-style: none; margin-top: 1.5rem; }
+  .access-steps li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+    align-items: flex-start;
+  }
+  .access-steps li .step-num {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    background: var(--neon);
+    color: var(--bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  /* ---- FAQ ---- */
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    background: var(--bg2);
+    border: none;
+    color: var(--white);
+    text-align: left;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+  .faq-q:hover { background: var(--bg3); }
+  .faq-q .arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    color: var(--neon);
+  }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: var(--bg2);
+  }
+  .faq-item.open .faq-a { max-height: 300px; }
+  .faq-a-inner {
+    padding: 0 1.5rem 1.25rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  /* ---- FOOTER ---- */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+  @media(max-width:768px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand .logo { font-family: 'Courier New', monospace; font-size: 1.3rem; font-weight: 700; color: var(--neon); margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 0.875rem; color: var(--gray); line-height: 1.6; }
+  .footer-col h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; color: var(--gray); }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a { color: var(--gray); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--neon); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--gray); font-family: 'Courier New', monospace; }
+  .footer-socials { display: flex; gap: 0.5rem; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .social-btn:hover { border-color: var(--neon); color: var(--neon); }
+  /* ---- SUCCESS MSG ---- */
+  .success-msg {
+    text-align: center;
+    padding: 2rem;
+  }
+  .success-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--neon);
+  }
+  .success-msg h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .success-msg p { color: var(--gray); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Dev<span>Conf</span></a>
+  <ul class="nav-links">
+    <li><a href="#sessions">Sessions</a></li>
+    <li><a href="#speakers">Speakers</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#sponsors">Sponsors</a></li>
+    <li><a href="#tickets" class="nav-cta">Register</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">LIVE — SEPTEMBER 15–16, 2026 · TOKYO</div>
+  <h1 class="hero-title"><span class="green">Dev</span>Conf</h1>
+  <div class="hero-year">// 2026</div>
+  <p class="hero-sub">Japan's Largest Developer Conference</p>
+  <p class="hero-tagline">Join <span class="accent">5,000+</span> Developers. Build the Future.</p>
+  <div class="countdown">
+    <div class="cd-block"><div class="cd-num" id="cd-days">000</div><div class="cd-label">Days</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Minutes</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Seconds</div></div>
+  </div>
+  <div class="hero-btns">
+    <button class="btn btn-primary" onclick="openModal('General')">Register Now →</button>
+    <a href="#sessions" class="btn btn-outline">View Sessions</a>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="icon">📍</span> 東京国際フォーラム</div>
+    <div class="hero-meta-item"><span class="icon">🗓️</span> 2026.09.15 – 16</div>
+    <div class="hero-meta-item"><span class="icon">🎤</span> 60+ Speakers</div>
+    <div class="hero-meta-item"><span class="icon">⚡</span> 5,000+ Attendees</div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers" style="background: rgba(22,27,34,0.5);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">// speakers</div>
+      <h2 class="section-title">World-Class Speakers</h2>
+      <p class="section-sub">Industry leaders and open source legends sharing cutting-edge insights</p>
+    </div>
+    <div class="speakers-grid" id="speakers-grid"></div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule sessions" style="background: rgba(13,17,23,0.9);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">// schedule</div>
+      <h2 class="section-title">Conference Agenda</h2>
+      <p class="section-sub">Two packed days of keynotes, workshops, and deep-dives</p>
+    </div>
+    <div class="schedule-tabs">
+      <button class="tab-btn active" onclick="switchTab('day1', this)">Day 1 — Sep 15</button>
+      <button class="tab-btn" onclick="switchTab('day2', this)">Day 2 — Sep 16</button>
+    </div>
+    <div id="day1" class="tab-content active" id="schedule-day1"></div>
+    <div id="day2" class="tab-content" id="schedule-day2"></div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section id="tickets" style="background: rgba(22,27,34,0.5);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">// tickets</div>
+      <h2 class="section-title">Choose Your Pass</h2>
+      <p class="section-sub">Secure your spot at DevConf 2026 — limited seats available</p>
+    </div>
+    <div class="tickets-grid" id="tickets-grid"></div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors" style="background: rgba(13,17,23,0.9);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">// sponsors</div>
+      <h2 class="section-title">Our Sponsors</h2>
+      <p class="section-sub">Thank you to the companies supporting DevConf 2026</p>
+    </div>
+    <div id="sponsors-content"></div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section id="venue" style="background: rgba(22,27,34,0.5);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">// venue</div>
+      <h2 class="section-title">Conference Venue</h2>
+    </div>
+    <div class="venue-grid">
+      <div class="venue-map">
+        <div class="venue-map-grid"></div>
+        <div class="venue-map-pin">
+          <div class="pin"></div>
+          <div class="pin-label">東京国際フォーラム</div>
+        </div>
+      </div>
+      <div class="venue-info">
+        <h3>東京国際フォーラム</h3>
+        <div class="venue-detail">
+          <span class="icon">📍</span>
+          <p>〒100-0005 東京都千代田区丸の内3丁目5-1</p>
+        </div>
+        <div class="venue-detail">
+          <span class="icon">🚉</span>
+          <p>JR有楽町駅 徒歩1分 / 東京メトロ有楽町線 有楽町駅 直結</p>
+        </div>
+        <div class="venue-detail">
+          <span class="icon">🏛️</span>
+          <p>ホールA・B・C・D、展示ホール、会議室を使用（全フロア対応）</p>
+        </div>
+        <ul class="access-steps">
+          <li><div class="step-num">1</div><span>JR有楽町駅の国際フォーラム口から出て正面の建物です</span></li>
+          <li><div class="step-num">2</div><span>正面エントランスにて受付。事前登録QRコードをご提示ください</span></li>
+          <li><div class="step-num">3</div><span>バッジを受け取り、ウェルカムバッグとともにセッションへ</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: rgba(13,17,23,0.9);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">// faq</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">DevConf 2026</div>
+        <p>Japan's premier developer conference bringing together the brightest minds in tech. Two days of inspiration, learning, and community.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Event</h4>
+        <ul>
+          <li><a href="#sessions">Sessions</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#venue">Venue</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Attend</h4>
+        <ul>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#sponsors">Sponsors</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Code of Conduct</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">info@devconf.jp</a></li>
+          <li><a href="#">Press Enquiries</a></li>
+          <li><a href="#">Sponsorship</a></li>
+          <li><a href="#">Volunteer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DevConf Japan. All rights reserved. // Built with ❤️ by developers, for developers.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#">𝕏</a>
+        <a class="social-btn" href="#">in</a>
+        <a class="social-btn" href="#">▶</a>
+        <a class="social-btn" href="#">⚡</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PURCHASE MODAL -->
+<div class="modal-overlay" id="purchase-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🎟️ チケット購入</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-form-content">
+      <div class="form-group">
+        <label class="form-label">お名前</label>
+        <input type="text" class="form-input" placeholder="山田 太郎">
+      </div>
+      <div class="form-group">
+        <label class="form-label">メールアドレス</label>
+        <input type="email" class="form-input" placeholder="taro@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">会社名 / 所属</label>
+        <input type="text" class="form-input" placeholder="株式会社〇〇">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">チケット種別</label>
+          <select class="form-select" id="modal-ticket-type" onchange="calcTotal()">
+            <option value="15000">Early Bird — ¥15,000</option>
+            <option value="25000">General — ¥25,000</option>
+            <option value="50000">VIP — ¥50,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">枚数</label>
+          <select class="form-select" id="modal-qty" onchange="calcTotal()">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+      </div>
+      <div class="total-display">
+        <span class="total-label">合計金額</span>
+        <span class="total-amount" id="modal-total">¥15,000</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitPurchase()">
+        購入を確定する →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- CANVAS PARTICLE GRID ----
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', () => { resize(); initParticles(); });
+
+function initParticles() {
+  particles = [];
+  const cols = Math.ceil(W / 60), rows = Math.ceil(H / 60);
+  for (let x = 0; x <= cols; x++) {
+    for (let y = 0; y <= rows; y++) {
+      particles.push({
+        x: x * 60, y: y * 60,
+        ox: x * 60, oy: y * 60,
+        vx: 0, vy: 0,
+        bright: Math.random() > 0.93
+      });
+    }
+  }
+}
+initParticles();
+
+let mouse = { x: -1000, y: -1000 };
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+function animCanvas() {
+  ctx.clearRect(0, 0, W, H);
+  const t = Date.now() * 0.001;
+  particles.forEach(p => {
+    const dx = mouse.x - p.x, dy = mouse.y - p.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 120) {
+      p.vx -= dx / dist * 0.5;
+      p.vy -= dy / dist * 0.5;
+    }
+    p.vx += (p.ox - p.x) * 0.05;
+    p.vy += (p.oy - p.y) * 0.05;
+    p.vx *= 0.85; p.vy *= 0.85;
+    p.x += p.vx; p.y += p.vy;
+    const alpha = p.bright ? (0.5 + 0.5 * Math.sin(t * 2 + p.ox)) : 0.15;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.bright ? 2 : 1, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,255,136,${alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animCanvas);
+}
+animCanvas();
+
+// ---- COUNTDOWN ----
+function updateCountdown() {
+  const target = new Date('2026-09-15T09:00:00+09:00').getTime();
+  const now = Date.now();
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ---- DATA ----
+const speakers = [
+  { initials: 'TY', name: 'Tanaka Yuki', company: 'Google Japan', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
+  { initials: 'SK', name: 'Sato Kenji', company: 'Microsoft Azure', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Azure'] },
+  { initials: 'MW', name: 'Maya Watanabe', company: 'Vercel', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
+  { initials: 'RN', name: 'Ren Nakamura', company: 'OpenAI', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
+  { initials: 'AK', name: 'Aoi Kimura', company: 'Stripe', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
+  { initials: 'HI', name: 'Hiro Ishida', company: 'LINE Corp', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
+  { initials: 'YM', name: 'Yuki Matsuda', company: 'Cloudflare', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
+  { initials: 'KO', name: 'Kana Ogawa', company: 'GitHub', talk: 'AI-Powered Developer Tools & Copilot', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'GitHub'] },
+];
+
+const scheduleData = {
+  day1: [
+    { time: '09:00', name: 'オープニングキーノート', speaker: 'Tanaka Yuki', room: 'Hall A', dur: '60min' },
+    { time: '10:30', name: 'WebAssembly Deep Dive', speaker: 'Tanaka Yuki', room: 'Hall A', dur: '45min' },
+    { time: '11:30', name: 'Kubernetes at Scale Workshop', speaker: 'Sato Kenji', room: 'Hall B', dur: '90min' },
+    { time: '13:30', name: 'Edge Computing with Next.js', speaker: 'Maya Watanabe', room: 'Hall A', dur: '45min' },
+    { time: '15:00', name: 'LLM Integration Patterns', speaker: 'Ren Nakamura', room: 'Hall C', dur: '60min' },
+    { time: '16:30', name: 'Day 1 ライトニングトーク', speaker: '各スピーカー', room: 'Hall A', dur: '60min' },
+  ],
+  day2: [
+    { time: '09:30', name: 'Day 2 キーノート', speaker: 'Aoi Kimura', room: 'Hall A', dur: '60min' },
+    { time: '11:00', name: 'Payment Infra Workshop', speaker: 'Aoi Kimura', room: 'Hall B', dur: '90min' },
+    { time: '13:00', name: 'Realtime Apps at Scale', speaker: 'Hiro Ishida', room: 'Hall A', dur: '45min' },
+    { time: '14:30', name: 'Zero-Trust Security', speaker: 'Yuki Matsuda', room: 'Hall C', dur: '45min' },
+    { time: '15:30', name: 'AI Developer Tools', speaker: 'Kana Ogawa', room: 'Hall A', dur: '60min' },
+    { time: '17:00', name: 'クロージングセレモニー & ネットワーキング', speaker: '全員', room: 'Expo Hall', dur: '90min' },
+  ]
+};
+
+const tickets = [
+  {
+    tier: 'Early Bird', price: '¥15,000', priceVal: 15000, desc: '限定200枚 — 早期申込割引',
+    featured: false,
+    features: ['両日参加', '全セッション聴講', '懇親会参加', 'スワッグバッグ', { text: 'VIP Lounge', no: true }, { text: 'Speaker Dinner', no: true }]
+  },
+  {
+    tier: 'General', price: '¥25,000', priceVal: 25000, desc: '標準参加パス — 最人気',
+    featured: true, badge: 'MOST POPULAR',
+    features: ['両日参加', '全セッション聴講', '懇親会参加', 'スワッグバッグ', 'ワークショップ参加', { text: 'Speaker Dinner', no: true }]
+  },
+  {
+    tier: 'VIP', price: '¥50,000', priceVal: 50000, desc: 'VIP特典フルパッケージ',
+    featured: false,
+    features: ['両日参加', '全セッション聴講', 'VIP Lounge アクセス', 'Speaker Dinner', '専用懇親会', 'スピーカーとの個別面談']
+  },
+];
+
+const sponsors = {
+  gold: ['TechCorp Japan', 'CloudStar Inc', 'DevStack Ltd'],
+  silver: ['CodeBase Co', 'InfraCloud', 'DataBridge', 'APIHub'],
+  bronze: ['StartupKit', 'DevTools Pro', 'GitFlow', 'NodeNinja', 'ReactStudio']
+};
+
+const faqs = [
+  { q: 'チケットのキャンセル・払い戻しはできますか？', a: 'イベント開始90日前まではキャンセル手数料なしで全額返金いたします。90日前以降のキャンセルは払い戻し不可となりますが、チケットの譲渡は可能です。' },
+  { q: '会場にはどうやって行けばいいですか？', a: 'JR有楽町駅の国際フォーラム口から徒歩1分です。東京メトロ有楽町線有楽町駅直結のため、公共交通機関でのアクセスを推奨しています。会場周辺に駐車場はございません。' },
+  { q: '録画・アーカイブはありますか？', a: 'GeneralおよびVIPチケット保有者は、イベント終了後2週間以内に全セッションのアーカイブ動画へアクセスできます。Early Birdチケットでは主要キーノートのみ提供されます。' },
+  { q: 'ワークショップへの参加方法は？', a: 'GeneralおよびVIPチケット保有者はすべてのワークショップに参加可能です。人気ワークショップは事前予約制のため、登録完了後に届くメールから各ワークショップの座席を確保してください。' },
+  { q: 'ランチや食事は提供されますか？', a: '両日ともランチは含まれています。ベジタリアン・ヴィーガン・グルテンフリー対応のメニューもご用意しています。VIPチケットでは初日夜のSpeaker Dinnerにもご招待します。' },
+  { q: '企業の複数名参加向けの団体割引はありますか？', a: '10名以上の団体でのお申し込みに対しては15%の割引が適用されます。20名以上の場合は25%割引となります。詳細はsponsors@devconf.jpまでお問い合わせください。' },
+];
+
+// ---- RENDER ----
+document.getElementById('speakers-grid').innerHTML = speakers.map(s => `
+  <div class="speaker-card">
+    <div class="speaker-avatar" style="background:${s.bg}">${s.initials}</div>
+    <div class="speaker-name">${s.name}</div>
+    <div class="speaker-company">${s.company}</div>
+    <div class="speaker-talk">"${s.talk}"</div>
+    <div class="tech-badges">${s.tags.map(t => `<span class="badge green">${t}</span>`).join('')}</div>
+  </div>
+`).join('');
+
+function renderSchedule(day, elId) {
+  document.getElementById(elId).innerHTML = scheduleData[day].map(s => `
+    <div class="schedule-row">
+      <div class="sched-time">${s.time}</div>
+      <div class="sched-session">
+        <div class="sched-name">${s.name}</div>
+        <div class="sched-speaker">// ${s.speaker}</div>
+      </div>
+      <div class="sched-meta">
+        <div class="sched-room">${s.room}</div>
+        <div class="sched-dur">${s.dur}</div>
+      </div>
+    </div>
+  `).join('');
+}
+renderSchedule('day1', 'day1');
+renderSchedule('day2', 'day2');
+
+document.getElementById('tickets-grid').innerHTML = tickets.map(t => `
+  <div class="ticket-card ${t.featured ? 'featured' : ''}">
+    ${t.badge ? `<div class="ticket-badge-top">${t.badge}</div>` : ''}
+    <div class="ticket-tier">${t.tier}</div>
+    <div class="ticket-price">${t.price}<span>/person</span></div>
+    <div class="ticket-desc">${t.desc}</div>
+    <ul class="ticket-features">
+      ${t.features.map(f => typeof f === 'string' ? `<li>${f}</li>` : `<li class="no">${f.text}</li>`).join('')}
+    </ul>
+    <button class="${t.featured ? 'btn-ticket btn-ticket-primary' : 'btn-ticket btn-ticket-outline'}" onclick="openModal('${t.tier}')">Buy Now →</button>
+  </div>
+`).join('');
+
+document.getElementById('sponsors-content').innerHTML = `
+  <div class="sponsor-tier">
+    <div class="sponsor-tier-label gold">🥇 Gold Sponsors</div>
+    <div class="sponsor-logos">${sponsors.gold.map(s => `<div class="sponsor-logo lg">${s}</div>`).join('')}</div>
+  </div>
+  <div class="sponsor-tier">
+    <div class="sponsor-tier-label silver">🥈 Silver Sponsors</div>
+    <div class="sponsor-logos">${sponsors.silver.map(s => `<div class="sponsor-logo md">${s}</div>`).join('')}</div>
+  </div>
+  <div class="sponsor-tier">
+    <div class="sponsor-tier-label bronze">🥉 Bronze Sponsors</div>
+    <div class="sponsor-logos">${sponsors.bronze.map(s => `<div class="sponsor-logo sm">${s}</div>`).join('')}</div>
+  </div>
+`;
+
+document.getElementById('faq-list').innerHTML = faqs.map((f, i) => `
+  <div class="faq-item" id="faq-${i}">
+    <button class="faq-q" onclick="toggleFaq(${i})">
+      <span>${f.q}</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+  </div>
+`).join('');
+
+// ---- INTERACTIONS ----
+function switchTab(day, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(day).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleFaq(i) {
+  const el = document.getElementById(`faq-${i}`);
+  el.classList.toggle('open');
+}
+
+const priceMap = { 'Early Bird': 15000, 'General': 25000, 'VIP': 50000 };
+
+function openModal(tier) {
+  const sel = document.getElementById('modal-ticket-type');
+  const val = { 'Early Bird': '15000', 'General': '25000', 'VIP': '50000' };
+  if (sel && val[tier]) sel.value = val[tier];
+  calcTotal();
+  document.getElementById('purchase-modal').classList.add('open');
+  document.getElementById('modal-form-content').innerHTML = document.getElementById('modal-form-content').innerHTML;
+  // Re-render form
+  document.getElementById('purchase-modal').querySelector('.modal').innerHTML = `
+    <div class="modal-header">
+      <div class="modal-title">🎟️ チケット購入 — ${tier}</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">お名前</label>
+      <input type="text" class="form-input" placeholder="山田 太郎" id="m-name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">メールアドレス</label>
+      <input type="email" class="form-input" placeholder="taro@example.com" id="m-email">
+    </div>
+    <div class="form-group">
+      <label class="form-label">会社名 / 所属</label>
+      <input type="text" class="form-input" placeholder="株式会社〇〇" id="m-company">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">チケット種別</label>
+        <select class="form-select" id="modal-ticket-type" onchange="calcTotal()">
+          <option value="15000" ${tier==='Early Bird'?'selected':''}>Early Bird — ¥15,000</option>
+          <option value="25000" ${tier==='General'?'selected':''}>General — ¥25,000</option>
+          <option value="50000" ${tier==='VIP'?'selected':''}>VIP — ¥50,000</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">枚数</label>
+        <select class="form-select" id="modal-qty" onchange="calcTotal()">
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+    </div>
+    <div class="total-display">
+      <span class="total-label">合計金額</span>
+      <span class="total-amount" id="modal-total">¥${(tier==='VIP'?50000:tier==='General'?25000:15000).toLocaleString()}</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitPurchase()">
+      購入を確定する →
+    </button>
+  `;
+}
+
+function closeModal() {
+  document.getElementById('purchase-modal').classList.remove('open');
+}
+
+function calcTotal() {
+  const price = parseInt(document.getElementById('modal-ticket-type')?.value || 15000);
+  const qty = parseInt(document.getElementById('modal-qty')?.value || 1);
+  const total = document.getElementById('modal-total');
+  if (total) total.textContent = '¥' + (price * qty).toLocaleString();
+}
+
+function submitPurchase() {
+  const name = document.getElementById('m-name')?.value;
+  const email = document.getElementById('m-email')?.value;
+  if (!name || !email) { alert('お名前とメールアドレスをご入力ください。'); return; }
+  document.getElementById('purchase-modal').querySelector('.modal').innerHTML = `
+    <div class="success-msg">
+      <div class="success-icon">✅</div>
+      <h3>ご購入ありがとうございます！</h3>
+      <p style="margin-top:0.5rem;">確認メールを ${email} に送信しました。<br>DevConf 2026でお会いしましょう！</p>
+      <button class="btn btn-outline" style="margin-top:1.5rem;" onclick="closeModal()">閉じる</button>
+    </div>
+  `;
+}
+
+document.getElementById('purchase-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>

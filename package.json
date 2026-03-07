@@ -1,0 +1,20 @@
+{
+  "name": "webcreat-agent-system",
+  "version": "1.0.0",
+  "description": "Web制作エージェントチーム — 5つの専門AIエージェントが協力してウェブサイトを制作",
+  "type": "module",
+  "main": "agents/orchestrator.js",
+  "scripts": {
+    "start": "node agents/orchestrator.js",
+    "create": "node agents/orchestrator.js",
+    "demo": "node agents/demo.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "webcreat",
+  "license": "MIT"
+}

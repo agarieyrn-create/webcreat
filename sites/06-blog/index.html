@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechInsight — テクノロジーの最前線を伝えるメディア</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #3B82F6;
+    --blue-dark: #2563EB;
+    --blue-light: #60A5FA;
+
+    /* Light mode */
+    --bg: #F8FAFC;
+    --bg2: #FFFFFF;
+    --bg3: #F1F5F9;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text2: #334155;
+    --text3: #64748B;
+    --text4: #94A3B8;
+    --card-bg: #FFFFFF;
+    --nav-bg: rgba(248,250,252,0.9);
+    --sidebar-bg: #FFFFFF;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0F172A;
+    --bg2: #1E293B;
+    --bg3: #334155;
+    --border: #334155;
+    --text: #F8FAFC;
+    --text2: #CBD5E1;
+    --text3: #94A3B8;
+    --text4: #475569;
+    --card-bg: #1E293B;
+    --nav-bg: rgba(15,23,42,0.95);
+    --sidebar-bg: #1E293B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: -0.05em;
+  }
+
+  .nav-logo-text {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+
+  .nav-logo-text span { color: var(--blue); }
+
+  /* Categories dropdown */
+  .nav-cats { position: relative; flex-shrink: 0; }
+
+  .nav-cats-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: none;
+    color: var(--text2);
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cats-btn:hover { background: var(--bg3); color: var(--text); }
+
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 180px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    display: none;
+    z-index: 100;
+  }
+
+  .nav-cats:hover .nav-dropdown { display: block; }
+
+  .nav-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-dropdown a:hover { background: var(--bg3); color: var(--blue); }
+
+  .nav-search {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+    margin-left: auto;
+  }
+
+  .nav-search-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 1rem 0.5rem 2.5rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .nav-search-input:focus { border-color: var(--blue); background: var(--bg2); }
+  .nav-search-input::placeholder { color: var(--text4); }
+
+  .nav-search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text4);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .dark-toggle {
+    width: 40px;
+    height: 22px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  [data-theme="dark"] .dark-toggle { background: var(--blue); border-color: var(--blue); }
+
+  .dark-toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  [data-theme="dark"] .dark-toggle::after { transform: translateX(18px); }
+
+  .dark-toggle-label {
+    font-size: 0.75rem;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* ===== HERO FEATURED ===== */
+  .hero-featured {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hero-featured:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+
+  .hero-image {
+    height: 420px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #1d4ed8 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);
+    z-index: 1;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(59,130,246,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(99,179,237,0.2) 0%, transparent 40%);
+    animation: patternPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes patternPulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+
+  .hero-label {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 2;
+  }
+
+  .hero-content-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    width: 100%;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .badge-featured { background: var(--blue); color: white; }
+  .badge-ai { background: #7C3AED; color: white; }
+  .badge-web { background: #059669; color: white; }
+  .badge-cloud { background: #0891B2; color: white; }
+  .badge-security { background: #DC2626; color: white; }
+  .badge-career { background: #D97706; color: white; }
+
+  .hero-content-overlay h1 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-excerpt {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    max-width: 600px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.8rem;
+  }
+
+  .author-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .author-avatar-mini {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #7C3AED);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* ===== FILTERS ===== */
+  .category-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 1.1rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text3);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+  .filter-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+
+  /* ===== ARTICLES GRID ===== */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .article-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  [data-theme="dark"] .article-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .article-image {
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .article-image-bg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    opacity: 0.15;
+    color: white;
+    font-weight: 900;
+  }
+
+  .article-card:hover .article-image-bg { transform: scale(1.05); }
+
+  .article-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .article-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .article-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .article-excerpt {
+    font-size: 0.82rem;
+    color: var(--text3);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .article-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .article-author-name { font-size: 0.75rem; color: var(--text2); font-weight: 600; }
+  .article-date { font-size: 0.72rem; color: var(--text4); }
+
+  .article-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    color: var(--text4);
+  }
+
+  .article-stats span {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    transition: color 0.2s ease;
+  }
+
+  .article-stats .like-btn { cursor: pointer; }
+  .article-stats .like-btn:hover { color: #EF4444; }
+  .article-stats .like-btn.liked { color: #EF4444; }
+
+  /* ===== LOAD MORE ===== */
+  .load-more-wrap { text-align: center; margin: 2.5rem 0; }
+
+  .btn-load-more {
+    padding: 0.85rem 2.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text2);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-load-more:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .sidebar-card {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .sidebar-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sidebar-card-body { padding: 1.25rem; }
+
+  /* Popular articles */
+  .popular-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .popular-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .popular-item:first-child { padding-top: 0; }
+  .popular-item:hover { opacity: 0.75; }
+
+  .popular-num {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 24px;
+    letter-spacing: -0.05em;
+  }
+
+  .popular-title { font-size: 0.82rem; font-weight: 600; color: var(--text2); line-height: 1.4; }
+  .popular-meta { font-size: 0.72rem; color: var(--text4); margin-top: 0.25rem; }
+
+  /* Newsletter */
+  .newsletter-desc { font-size: 0.85rem; color: var(--text3); margin-bottom: 1rem; line-height: 1.6; }
+
+  .newsletter-form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .newsletter-input {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .newsletter-input:focus { border-color: var(--blue); }
+  .newsletter-input::placeholder { color: var(--text4); }
+
+  .btn-subscribe {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-subscribe:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+  .newsletter-success {
+    display: none;
+    text-align: center;
+    color: #22C55E;
+    font-size: 0.85rem;
+    padding: 1rem;
+  }
+
+  /* Tag cloud */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    padding: 0.3rem 0.7rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .tag:hover { background: var(--blue); border-color: var(--blue); color: white; }
+
+  /* ===== ARTICLE MODAL ===== */
+  .article-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 500;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+  }
+
+  .article-modal-backdrop.open { display: flex; }
+
+  .article-modal {
+    background: var(--bg2);
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    animation: modalSlide 0.4s cubic-bezier(0.16,1,0.3,1);
+    border: 1px solid var(--border);
+  }
+
+  @keyframes modalSlide {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-top-bar {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .modal-close-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--bg3);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text3);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .modal-close-btn:hover { background: var(--border); color: var(--text); }
+
+  .modal-read-time {
+    font-size: 0.78rem;
+    color: var(--text4);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .reading-progress {
+    height: 3px;
+    background: var(--border);
+  }
+
+  .reading-progress-fill {
+    height: 100%;
+    background: var(--blue);
+    width: 0;
+    transition: width 0.1s;
+  }
+
+  .modal-article-content {
+    padding: 2rem;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .modal-article-image {
+    height: 220px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    opacity: 0.15;
+    color: white;
+    overflow: hidden;
+  }
+
+  .modal-article-content h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .modal-article-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text4);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-article-body {
+    font-size: 0.95rem;
+    color: var(--text2);
+    line-height: 1.9;
+  }
+
+  .modal-article-body h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 2rem 0 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-article-body p { margin-bottom: 1rem; }
+
+  .modal-article-body ul {
+    list-style: none;
+    margin-bottom: 1rem;
+    padding-left: 0;
+  }
+
+  .modal-article-body ul li {
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    color: var(--text2);
+  }
+
+  .modal-article-body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 0.8rem;
+  }
+
+  .modal-article-body blockquote {
+    border-left: 3px solid var(--blue);
+    padding: 0.75rem 1.25rem;
+    background: var(--bg3);
+    border-radius: 0 6px 6px 0;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--text3);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3rem 2rem 1.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand { max-width: 280px; }
+
+  .footer-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    text-decoration: none;
+  }
+
+  .footer-brand-desc { font-size: 0.85rem; color: var(--text3); line-height: 1.7; margin-bottom: 1.5rem; }
+
+  .footer-socials { display: flex; gap: 0.5rem; }
+
+  .footer-social {
+    width: 34px;
+    height: 34px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text3);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .footer-social:hover { background: var(--blue); border-color: var(--blue); color: white; }
+
+  .footer-col h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .footer-col ul a {
+    font-size: 0.85rem;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--blue); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text4);
+  }
+
+  /* ===== HIDDEN / NO RESULTS ===== */
+  .article-card.hidden { display: none; }
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text4);
+    display: none;
+  }
+  .no-results.show { display: block; }
+
+  @media (max-width: 1024px) {
+    .main-wrap { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .articles-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-inner { gap: 1rem; padding: 0 1rem; }
+    .nav-cats-btn span { display: none; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .sidebar { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .dark-toggle-label { display: none; }
+    .hero-image { height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">TI</div>
+      <span class="nav-logo-text">Tech<span>Insight</span></span>
+    </a>
+
+    <div class="nav-cats">
+      <button class="nav-cats-btn">
+        <span>カテゴリー</span> ▾
+      </button>
+      <div class="nav-dropdown">
+        <a href="#" onclick="filterArticles('AI'); return false;">🤖 AI・機械学習</a>
+        <a href="#" onclick="filterArticles('Web開発'); return false;">💻 Web開発</a>
+        <a href="#" onclick="filterArticles('クラウド'); return false;">☁️ クラウド</a>
+        <a href="#" onclick="filterArticles('セキュリティ'); return false;">🔐 セキュリティ</a>
+        <a href="#" onclick="filterArticles('キャリア'); return false;">💼 キャリア</a>
+      </div>
+    </div>
+
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input
+        type="text"
+        class="nav-search-input"
+        placeholder="記事を検索..."
+        id="searchInput"
+        oninput="searchArticles(this.value)"
+      >
+    </div>
+
+    <div class="nav-controls">
+      <span class="dark-toggle-label" id="themeLabel">ライト</span>
+      <div class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="ダークモード切替"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+  <main>
+
+    <!-- HERO FEATURED -->
+    <div class="hero-featured">
+      <div class="hero-image">
+        <div class="hero-pattern"></div>
+        <div class="hero-label"><span class="badge badge-featured">🌟 特集記事</span></div>
+        <div class="hero-content-overlay">
+          <span class="badge badge-ai" style="margin-bottom:0.75rem;display:inline-flex;">🤖 AI・機械学習</span>
+          <h1>GPT-5の登場で変わる開発者の仕事——2025年、AIエンジニアに必要なスキルセットとは</h1>
+          <p class="hero-excerpt">OpenAIが発表したGPT-5は、単なる言語モデルの進化を超え、コーディング支援、設計提案、バグ検出まで行う「AIペアプログラマー」として機能し始めている。本稿では、この技術革新が開発者キャリアに与える影響と、これからのエンジニアに求められるスキルを詳しく解説する。</p>
+          <div class="hero-meta">
+            <div class="author-mini">
+              <div class="author-avatar-mini">YM</div>
+              <span>山田 雄一</span>
+            </div>
+            <span>•</span>
+            <span>2025年12月15日</span>
+            <span>•</span>
+            <span>⏱ 8分で読める</span>
+            <span>•</span>
+            <span>❤ 1,284</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="category-filters">
+      <button class="filter-btn active" onclick="filterArticles('すべて', this)">すべて</button>
+      <button class="filter-btn" onclick="filterArticles('AI', this)">🤖 AI</button>
+      <button class="filter-btn" onclick="filterArticles('Web開発', this)">💻 Web開発</button>
+      <button class="filter-btn" onclick="filterArticles('クラウド', this)">☁️ クラウド</button>
+      <button class="filter-btn" onclick="filterArticles('セキュリティ', this)">🔐 セキュリティ</button>
+      <button class="filter-btn" onclick="filterArticles('キャリア', this)">💼 キャリア</button>
+    </div>
+
+    <!-- ARTICLES GRID -->
+    <div class="articles-grid" id="articlesGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="no-results" id="noResults">
+      <p style="font-size:2rem;margin-bottom:0.5rem">🔍</p>
+      <p>検索結果が見つかりませんでした</p>
+    </div>
+
+    <!-- LOAD MORE -->
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button class="btn-load-more" onclick="loadMore()">
+        さらに記事を読む <span id="loadMoreCount"></span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Popular -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">🔥 人気記事</div>
+      <div class="sidebar-card-body">
+        <div class="popular-item" onclick="openArticleModal(0)">
+          <div class="popular-num">01</div>
+          <div>
+            <div class="popular-title">Rustを2025年に学ぶべき5つの理由</div>
+            <div class="popular-meta">42,130 views · 💙 2.1k</div>
+          </div>
+        </div>
+        <div class="popular-item" onclick="openArticleModal(3)">
+          <div class="popular-num">02</div>
+          <div>
+            <div class="popular-title">AWSとGoogle Cloudのコスト比較 — どちらを選ぶべきか？</div>
+            <div class="popular-meta">38,540 views · 💙 1.8k</div>
+          </div>
+        </div>
+        <div class="popular-item" onclick="openArticleModal(6)">
+          <div class="popular-num">03</div>
+          <div>
+            <div class="popular-title">ゼロトラストセキュリティの実装ガイド2025</div>
+            <div class="popular-meta">29,870 views · 💙 1.4k</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">📬 ニュースレター</div>
+      <div class="sidebar-card-body">
+        <p class="newsletter-desc">毎週月曜日、厳選したテックニュースをお届けします。読者数 18,000人突破！</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" class="newsletter-input" placeholder="your@email.com" required>
+          <button type="submit" class="btn-subscribe">無料で購読する</button>
+        </form>
+        <div class="newsletter-success" id="newsletterSuccess">
+          ✅ 登録完了！ありがとうございます。
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">🏷️ タグ</div>
+      <div class="sidebar-card-body">
+        <div class="tag-cloud">
+          <a class="tag" href="#" onclick="filterTag('JavaScript'); return false">JavaScript</a>
+          <a class="tag" href="#" onclick="filterTag('TypeScript'); return false">TypeScript</a>
+          <a class="tag" href="#" onclick="filterTag('React'); return false">React</a>
+          <a class="tag" href="#" onclick="filterTag('Next.js'); return false">Next.js</a>
+          <a class="tag" href="#" onclick="filterTag('Rust'); return false">Rust</a>
+          <a class="tag" href="#" onclick="filterTag('Python'); return false">Python</a>
+          <a class="tag" href="#" onclick="filterTag('Docker'); return false">Docker</a>
+          <a class="tag" href="#" onclick="filterTag('Kubernetes'); return false">Kubernetes</a>
+          <a class="tag" href="#" onclick="filterTag('AWS'); return false">AWS</a>
+          <a class="tag" href="#" onclick="filterTag('LLM'); return false">LLM</a>
+          <a class="tag" href="#" onclick="filterTag('セキュリティ'); return false">セキュリティ</a>
+          <a class="tag" href="#" onclick="filterTag('キャリア'); return false">キャリア</a>
+          <a class="tag" href="#" onclick="filterTag('Web3'); return false">Web3</a>
+          <a class="tag" href="#" onclick="filterTag('DevOps'); return false">DevOps</a>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ARTICLE MODAL -->
+<div class="article-modal-backdrop" id="articleModal">
+  <div class="article-modal">
+    <div class="reading-progress"><div class="reading-progress-fill" id="progressFill"></div></div>
+    <div class="modal-top-bar">
+      <div class="modal-read-time">⏱ <span id="modalReadTime"></span></div>
+      <button class="modal-close-btn" onclick="closeArticleModal()">✕</button>
+    </div>
+    <div class="modal-article-content" id="modalArticleContent" onscroll="updateProgress(this)">
+      <div id="modalArticleInner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-brand-logo">
+          <div class="nav-logo-icon">TI</div>
+          <span class="nav-logo-text">Tech<span>Insight</span></span>
+        </a>
+        <p class="footer-brand-desc">テクノロジーの最前線を日本語でわかりやすく届けるメディア。エンジニア、デザイナー、マネージャー、すべての技術者のために。</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">X</a>
+          <a href="#" class="footer-social">Gh</a>
+          <a href="#" class="footer-social">Rs</a>
+          <a href="#" class="footer-social">Yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>カテゴリー</h4>
+        <ul>
+          <li><a href="#">AI・機械学習</a></li>
+          <li><a href="#">Web開発</a></li>
+          <li><a href="#">クラウド</a></li>
+          <li><a href="#">セキュリティ</a></li>
+          <li><a href="#">キャリア</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>TechInsight</h4>
+        <ul>
+          <li><a href="#">私たちについて</a></li>
+          <li><a href="#">執筆者募集</a></li>
+          <li><a href="#">広告掲載</a></li>
+          <li><a href="#">プレスリリース</a></li>
+          <li><a href="#">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>リソース</h4>
+        <ul>
+          <li><a href="#">ニュースレター</a></li>
+          <li><a href="#">Podcast</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">利用規約</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 TechInsight. All rights reserved.</span>
+      <span>Designed with ❤ in Tokyo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== DATA =====
+  const avatarColors = [
+    'linear-gradient(135deg,#3B82F6,#7C3AED)',
+    'linear-gradient(135deg,#059669,#0891B2)',
+    'linear-gradient(135deg,#DC2626,#D97706)',
+    'linear-gradient(135deg,#7C3AED,#EC4899)',
+    'linear-gradient(135deg,#0891B2,#3B82F6)',
+    'linear-gradient(135deg,#D97706,#059669)',
+  ];
+
+  const articleImages = [
+    'linear-gradient(135deg,#1a1a3a,#1e3a5f,#1d4ed8)',
+    'linear-gradient(135deg,#1a3a1a,#0d4d2e,#059669)',
+    'linear-gradient(135deg,#3a1a1a,#6b1515,#DC2626)',
+    'linear-gradient(135deg,#1a1a1a,#2d2d2d,#0891B2)',
+    'linear-gradient(135deg,#2a1a3a,#4c1d95,#7C3AED)',
+    'linear-gradient(135deg,#3a2a1a,#78350f,#D97706)',
+    'linear-gradient(135deg,#0f1a2e,#1e3a5f,#3B82F6)',
+    'linear-gradient(135deg,#1a0a1a,#4c1d95,#EC4899)',
+    'linear-gradient(135deg,#0a1a1a,#103d3d,#0891B2)',
+    'linear-gradient(135deg,#1a1a0a,#3d3a10,#D97706)',
+    'linear-gradient(135deg,#1a0a0a,#4d1d1d,#EF4444)',
+    'linear-gradient(135deg,#0a2a1a,#0d5a2e,#22C55E)',
+  ];
+
+  const allArticles = [
+    {
+      id: 0,
+      cat: 'Web開発',
+      catBadge: 'badge-web',
+      title: 'Rustを2025年に学ぶべき5つの理由',
+      excerpt: 'Rustは2016年以来Stack Overflow人気言語ランキング1位を維持し続けています。パフォーマンス、安全性、そして将来性——なぜ今Rustなのかを徹底解説します。',
+      author: '鈴木 健太', authorInitials: 'SK',
+      date: '2025年12月10日', readTime: '6分', likes: 842,
+      tags: ['Rust', 'プログラミング言語', 'システム開発'],
+      body: `
+        <h2>なぜRustが注目されているのか</h2>
+        <p>Rustは2010年にMozillaが開発した比較的新しいプログラミング言語です。しかし、その設計哲学は革命的でした。メモリ安全性をコンパイル時に保証しながら、C/C++と同等のパフォーマンスを実現するという、これまで「不可能」とされてきた目標を達成しています。</p>
+        <h2>1. メモリ安全性の保証</h2>
+        <p>Googleの研究によると、Chromeのバグの約70%がメモリ安全性に関する問題です。Rustの所有権システムはこれをコンパイル時に防ぎます。ランタイムのオーバーヘッドなしに、バッファオーバーフローやuse-after-freeといった脆弱性を根絶できます。</p>
+        <blockquote>「Rustを採用してから、セキュリティ関連のバグが90%削減されました」— Microsoft Azure CTOのマーク・リシノビッチ氏</blockquote>
+        <h2>2. WebAssemblyとの相性</h2>
+        <p>Rustは現在、最もWebAssemblyにコンパイルされている言語の一つです。ブラウザ上でネイティブに近いパフォーマンスを実現するアプリケーション開発に最適です。</p>
+        <h2>3. Linux カーネルへの採用</h2>
+        <p>2022年、Linuxカーネルは60年以上にわたるC言語一強の歴史を破り、Rustを公式にサポートしました。これは業界全体へのRust採用の大きなシグナルとなっています。</p>
+        <ul>
+          <li>Android OSのシステムコンポーネント</li>
+          <li>Microsoft Windowsのカーネルドライバー</li>
+          <li>AWSのファイアクラッカーVMM</li>
+          <li>Cloudflareのネットワークプロキシ</li>
+        </ul>
+        <h2>4. 高い開発者満足度</h2>
+        <p>Stack Overflowの開発者調査で、Rustは9年連続で「最も愛されているプログラミング言語」第1位を獲得しています。一度Rustを学んだ開発者の多くが、その安全性と表現力に魅了されています。</p>
+        <h2>5. キャリアへの影響</h2>
+        <p>Rustエンジニアの平均年収は他の言語エンジニアより約20-30%高い傾向があります。需要に対して供給が少ないため、Rustのスキルは現在の転職市場で非常に価値があります。</p>
+      `
+    },
+    {
+      id: 1,
+      cat: 'AI',
+      catBadge: 'badge-ai',
+      title: 'LLMアプリ開発入門：RAGパターンで作る社内ナレッジベース',
+      excerpt: '社内文書をLLMに読み込ませ、自然言語で検索・回答できるシステムをPythonとLangChainで構築する実践的なチュートリアル。',
+      author: '田中 美咲', authorInitials: 'TM',
+      date: '2025年12月8日', readTime: '12分', likes: 634,
+      tags: ['AI', 'LLM', 'Python', 'LangChain'],
+      body: `<h2>RAGとは何か</h2><p>RAG（Retrieval-Augmented Generation）は、LLMの知識不足を補うためのアーキテクチャパターンです。外部データソースから関連情報を取得し、それをコンテキストとしてLLMに渡すことで、より正確で最新の回答を生成できます。</p><h2>システムアーキテクチャ</h2><p>今回構築するシステムは以下のコンポーネントで構成されます：ドキュメントローダー、テキストスプリッター、埋め込みモデル、ベクトルデータベース、そしてLLMチェーンです。</p><blockquote>RAGを活用することで、ChatGPTの知識カットオフ問題を回避し、リアルタイムの社内情報に基づいた回答が可能になります。</blockquote><h2>実装ステップ</h2><ul><li>PDFやSlackログなどのドキュメント取り込み</li><li>テキストをチャンクに分割</li><li>OpenAI Embeddingsでベクトル化</li><li>Pineconeへのベクトル保存</li><li>クエリ時の類似検索と回答生成</li></ul>`
+    },
+    {
+      id: 2,
+      cat: 'Web開発',
+      catBadge: 'badge-web',
+      title: 'Next.js 15の新機能を完全解説——Partial Prerendering時代の到来',
+      excerpt: 'Next.js 15で正式安定版となったPartial Prerenderingは、静的・動的コンテンツを同一ページで共存させる革新的な手法です。実例とともに解説します。',
+      author: '伊藤 大輝', authorInitials: 'ID',
+      date: '2025年12月5日', readTime: '9分', likes: 521,
+      tags: ['Next.js', 'React', 'Web開発'],
+      body: `<h2>Partial Prerenderingとは</h2><p>Partial Prerendering（PPR）は、単一のルートで静的なシェルと動的なコンテンツを組み合わせることができる新しいレンダリングモデルです。ユーザーへの初期表示を爆速にしながら、動的データも扱えます。</p><h2>従来の問題点</h2><p>これまでのNext.jsでは、一つのページ内でSSGとSSRを混在させることが難しく、動的なデータが一つでもあるとページ全体がサーバーサイドレンダリングになっていました。</p><blockquote>PPRにより、ページの「静的な骨格」を即座に配信し、動的な部分はストリーミングで後から埋めることが可能になりました。</blockquote><ul><li>Time to First Byte (TTFB) の大幅改善</li><li>動的データの柔軟な扱い</li><li>Edge Runtimeとの親和性</li></ul>`
+    },
+    {
+      id: 3,
+      cat: 'クラウド',
+      catBadge: 'badge-cloud',
+      title: 'AWSとGoogle Cloudのコスト比較 — どちらを選ぶべきか？',
+      excerpt: '実際のワークロードを元にAWS・GCPの料金を徹底比較。スタートアップから大企業まで、用途別に最適なクラウドプロバイダーの選び方を解説。',
+      author: '松本 龍之介', authorInitials: 'MR',
+      date: '2025年12月3日', readTime: '10分', likes: 398,
+      tags: ['AWS', 'GCP', 'クラウド', 'コスト最適化'],
+      body: `<h2>クラウド選定の落とし穴</h2><p>多くの企業がクラウドプロバイダーを選ぶ際に「有名だから」「みんな使っているから」という理由でAWSを選びます。しかし、ワークロードの特性によっては、GCPやAzureの方が大幅にコストを削減できるケースがあります。</p><h2>コンピューティングコストの比較</h2><p>汎用的なWebアプリケーションのケースでは、AWS t3.mediumとGCP e2-mediumを比較した場合、GCPが約20%安価です。ただし、スポットインスタンス（AWS）とプリエンプティブルVM（GCP）を活用すると、両者の差は縮まります。</p><blockquote>GCPは機械学習ワークロードに特に強く、TPUの利用や BigQueryとの連携が必要な場合は圧倒的に有利です。</blockquote><ul><li>コンピューティング: GCP優位（特にE2シリーズ）</li><li>ストレージ: 大差なし（用途による）</li><li>ネットワーク: AWS優位（グローバルカバレッジ）</li><li>機械学習: GCP優位（TPU、Vertex AI）</li><li>サポートエコシステム: AWS優位（サードパーティ製品数）</li></ul>`
+    },
+    {
+      id: 4,
+      cat: 'AI',
+      catBadge: 'badge-ai',
+      title: 'TypeScriptで作るAIエージェント——LangGraph実践入門',
+      excerpt: 'LangGraphを使って複数のAIエージェントが協調して作業するマルチエージェントシステムをTypeScriptで実装する方法を、実際のコードで解説。',
+      author: '山口 さくら', authorInitials: 'YS',
+      date: '2025年11月30日', readTime: '14分', likes: 467,
+      tags: ['AI', 'TypeScript', 'LangGraph', 'エージェント'],
+      body: `<h2>AIエージェントとは何か</h2><p>AIエージェントは、与えられた目標を達成するために自律的に行動を決定し実行するシステムです。単純なLLM呼び出しと異なり、エージェントはツールを使い、状態を管理し、複数ステップの推論を行います。</p><h2>LangGraphの設計思想</h2><p>LangGraphは、AIワークフローをグラフ（ノードとエッジ）として定義するフレームワークです。各ノードが処理を行い、エッジが次のノードへの遷移を決定します。これにより複雑な条件分岐や並列処理が実現できます。</p><blockquote>マルチエージェントシステムは「集合知」を活用します。専門エージェントが協調することで、単一エージェントより高品質な結果を得られます。</blockquote>`
+    },
+    {
+      id: 5,
+      cat: 'キャリア',
+      catBadge: 'badge-career',
+      title: '30代エンジニアのキャリア戦略——マネージャーかスペシャリストか',
+      excerpt: 'テック業界でよくある「Y字路」のキャリア選択。マネジメントパスとテクニカルパス、それぞれのメリット・デメリットと判断基準を現役エンジニアが語る。',
+      author: '中村 翔太', authorInitials: 'NS',
+      date: '2025年11月28日', readTime: '7分', likes: 723,
+      tags: ['キャリア', 'エンジニア', 'マネジメント'],
+      body: `<h2>30代エンジニアの岐路</h2><p>多くのエンジニアが30代前半に直面する問いがあります。「マネージャーになるべきか、テクニカルスペシャリストとして深化するべきか」。この選択は将来のキャリアと収入に大きく影響します。</p><h2>マネジメントパスの実態</h2><p>マネジメントパスは魅力的に見えますが、「コードを書く時間が激減する」「成果が見えにくい」「人間関係のストレスが増える」という現実があります。向いている人の特徴として、コミュニケーションが得意で他者の成長に喜びを感じる人、組織全体の成果に興味がある人が挙げられます。</p><blockquote>「コードを書くのが好きなのにマネージャーになった結果、燃え尽きてしまった」という例は業界に多い。自己分析が重要です。</blockquote><ul><li>マネジメント: 組織影響力・報酬の天井が高い</li><li>スペシャリスト: 技術的充実感・市場価値の明確さ</li><li>ハイブリッド: スタッフエンジニア・エンジニアリングマネージャー兼務</li></ul>`
+    },
+    {
+      id: 6,
+      cat: 'セキュリティ',
+      catBadge: 'badge-security',
+      title: 'ゼロトラストセキュリティの実装ガイド2025——中小企業向け実践編',
+      excerpt: '「信頼しない、常に検証する」ゼロトラストの原則を中小企業が現実的なコストで実装するための具体的なステップとツール選定ガイド。',
+      author: '木村 奈緒', authorInitials: 'KN',
+      date: '2025年11月25日', readTime: '11分', likes: 312,
+      tags: ['セキュリティ', 'ゼロトラスト', 'インフラ'],
+      body: `<h2>なぜゼロトラストなのか</h2><p>従来の境界型セキュリティモデルは、「社内ネットワーク内は安全」という前提に立っていました。しかしリモートワーク、クラウド移行、SaaSの普及により、この前提は崩れています。ゼロトラストは「誰も、何も信頼しない」という原則から始めます。</p><h2>ゼロトラストの3原則</h2><ul><li>すべてのアクセスを検証する（IDベース認証の徹底）</li><li>最小権限の原則（必要最小限のアクセスのみ付与）</li><li>侵害を前提として設計する（内部からの攻撃も想定）</li></ul><blockquote>ゼロトラストは製品ではなく思想です。一つのツールを入れれば完成するものではなく、継続的な改善が必要です。</blockquote>`
+    },
+    {
+      id: 7,
+      cat: 'Web開発',
+      catBadge: 'badge-web',
+      title: 'CSS Grid vs Flexbox——2025年、どちらをいつ使うべきか',
+      excerpt: 'CSS GridとFlexboxはどちらも強力なレイアウトシステムです。それぞれの得意な場面と苦手な場面を実例とともに整理します。',
+      author: '佐藤 ゆり', authorInitials: 'SY',
+      date: '2025年11月22日', readTime: '5分', likes: 589,
+      tags: ['CSS', 'Web開発', 'フロントエンド'],
+      body: `<h2>一次元 vs 二次元</h2><p>最もシンプルな使い分けの原則は「一次元レイアウトにはFlexbox、二次元レイアウトにはGrid」です。しかし現実はもう少し複雑です。</p><h2>Flexboxが輝く場面</h2><ul><li>ナビゲーションバーのアイテム整列</li><li>ボタングループの水平配置</li><li>カードの内部コンテンツ整列</li><li>中央揃え（垂直・水平）</li></ul><h2>Gridが輝く場面</h2><ul><li>ページ全体のレイアウト設計</li><li>記事のグリッド表示</li><li>複雑なダッシュボードレイアウト</li><li>レスポンシブなカードグリッド</li></ul>`
+    },
+    {
+      id: 8,
+      cat: 'クラウド',
+      catBadge: 'badge-cloud',
+      title: 'Kubernetes入門——2025年版：Minikubeから本番まで',
+      excerpt: 'コンテナオーケストレーションの標準となったKubernetes。ローカル環境の構築から、本番クラスターの運用まで、最新のベストプラクティスを解説。',
+      author: '渡辺 慎一', authorInitials: 'WS',
+      date: '2025年11月20日', readTime: '15分', likes: 445,
+      tags: ['Kubernetes', 'Docker', 'クラウド', 'DevOps'],
+      body: `<h2>Kubernetesが必要な理由</h2><p>単一のDockerコンテナで済むアプリケーションなら、Kubernetesは不要かもしれません。しかしサービスが複数になり、可用性が求められ、スケーリングが必要になった瞬間、Kubernetesの価値が見え始めます。</p><h2>主要概念の理解</h2><ul><li>Pod: 最小デプロイ単位（1つ以上のコンテナ）</li><li>Deployment: Podの宣言的管理</li><li>Service: Podへの安定したネットワークアクセス</li><li>Ingress: 外部HTTPトラフィックのルーティング</li><li>ConfigMap / Secret: 設定と機密情報の管理</li></ul><blockquote>Kubernetesは複雑ですが、その複雑さには理由があります。大規模分散システムの本質的な複雑さを管理するためのツールです。</blockquote>`
+    },
+  ];
+
+  const PAGE_SIZE = 6;
+  let currentArticles = [...allArticles];
+  let displayedCount = PAGE_SIZE;
+  let currentFilter = 'すべて';
+  let currentSearch = '';
+
+  // ===== DARK MODE =====
+  function toggleDark() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeLabel').textContent = isDark ? 'ライト' : 'ダーク';
+    localStorage.setItem('techinsight-theme', isDark ? 'light' : 'dark');
+  }
+
+  // Load saved theme
+  (function() {
+    const saved = localStorage.getItem('techinsight-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('themeLabel').textContent = 'ダーク';
+    }
+  })();
+
+  // ===== RENDER ARTICLES =====
+  function getFilteredArticles() {
+    return allArticles.filter(a => {
+      const matchCat = currentFilter === 'すべて' || a.cat === currentFilter;
+      const searchLower = currentSearch.toLowerCase();
+      const matchSearch = !currentSearch ||
+        a.title.toLowerCase().includes(searchLower) ||
+        a.excerpt.toLowerCase().includes(searchLower) ||
+        a.author.toLowerCase().includes(searchLower) ||
+        (a.tags && a.tags.some(t => t.toLowerCase().includes(searchLower)));
+      return matchCat && matchSearch;
+    });
+  }
+
+  function renderArticles() {
+    const filtered = getFilteredArticles();
+    const grid = document.getElementById('articlesGrid');
+    const noResults = document.getElementById('noResults');
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      noResults.classList.add('show');
+      loadMoreWrap.style.display = 'none';
+      return;
+    }
+
+    noResults.classList.remove('show');
+    const toShow = filtered.slice(0, displayedCount);
+    const remaining = filtered.length - toShow.length;
+
+    grid.innerHTML = toShow.map((a, i) => `
+      <div class="article-card" onclick="openArticleModal(${a.id})">
+        <div class="article-image">
+          <div class="article-image-bg" style="background:${articleImages[a.id % articleImages.length]}">
+            ${a.cat}
+          </div>
+          <div class="article-badge"><span class="badge ${a.catBadge}">${getCatEmoji(a.cat)} ${a.cat}</span></div>
+        </div>
+        <div class="article-body">
+          <h3 class="article-title">${a.title}</h3>
+          <p class="article-excerpt">${a.excerpt}</p>
+          <div class="article-footer">
+            <div class="article-author-info">
+              <div class="author-avatar-mini" style="background:${avatarColors[a.id % avatarColors.length]}">${a.authorInitials}</div>
+              <div>
+                <div class="article-author-name">${a.author}</div>
+                <div class="article-date">${a.date}</div>
+              </div>
+            </div>
+            <div class="article-stats">
+              <span>⏱ ${a.readTime}</span>
+              <span class="like-btn" onclick="toggleLike(event, ${a.id})" id="like-${a.id}">❤ ${a.likes.toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    if (remaining > 0) {
+      loadMoreWrap.style.display = 'block';
+      document.getElementById('loadMoreCount').textContent = `(あと${remaining}件)`;
+    } else {
+      loadMoreWrap.style.display = 'none';
+    }
+  }
+
+  function getCatEmoji(cat) {
+    const map = { 'AI': '🤖', 'Web開発': '💻', 'クラウド': '☁️', 'セキュリティ': '🔐', 'キャリア': '💼' };
+    return map[cat] || '📄';
+  }
+
+  function filterArticles(cat, btn) {
+    currentFilter = cat;
+    currentSearch = '';
+    document.getElementById('searchInput').value = '';
+    displayedCount = PAGE_SIZE;
+
+    // Update active button
+    if (btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    renderArticles();
+  }
+
+  function searchArticles(val) {
+    currentSearch = val;
+    displayedCount = PAGE_SIZE;
+    currentFilter = 'すべて';
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-btn').classList.add('active');
+    renderArticles();
+  }
+
+  function filterTag(tag) {
+    currentSearch = tag;
+    document.getElementById('searchInput').value = tag;
+    currentFilter = 'すべて';
+    displayedCount = PAGE_SIZE;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-btn').classList.add('active');
+    renderArticles();
+  }
+
+  function loadMore() {
+    displayedCount += PAGE_SIZE;
+    renderArticles();
+  }
+
+  // ===== LIKES =====
+  const likedArticles = new Set();
+
+  function toggleLike(event, id) {
+    event.stopPropagation();
+    const article = allArticles.find(a => a.id === id);
+    if (!article) return;
+    const btn = document.getElementById('like-' + id);
+    if (likedArticles.has(id)) {
+      likedArticles.delete(id);
+      article.likes--;
+      if (btn) { btn.classList.remove('liked'); btn.innerHTML = `❤ ${article.likes.toLocaleString()}`; }
+    } else {
+      likedArticles.add(id);
+      article.likes++;
+      if (btn) { btn.classList.add('liked'); btn.innerHTML = `❤ ${article.likes.toLocaleString()}`; }
+    }
+  }
+
+  // ===== ARTICLE MODAL =====
+  function openArticleModal(id) {
+    const article = allArticles.find(a => a.id === id);
+    if (!article) return;
+
+    document.getElementById('modalReadTime').textContent = `読了時間：${article.readTime}`;
+
+    const wordCount = (article.body.replace(/<[^>]+>/g, '').length / 400).toFixed(0);
+
+    document.getElementById('modalArticleInner').innerHTML = `
+      <div class="modal-article-image" style="background:${articleImages[id % articleImages.length]};font-weight:900;color:white;">
+        ${article.cat}
+      </div>
+      <div class="article-badge" style="margin-bottom:0.75rem"><span class="badge ${article.catBadge}">${getCatEmoji(article.cat)} ${article.cat}</span></div>
+      <h1>${article.title}</h1>
+      <div class="modal-article-meta">
+        <div class="author-mini">
+          <div class="author-avatar-mini" style="background:${avatarColors[id % avatarColors.length]}">${article.authorInitials}</div>
+          <span style="color:var(--text2);font-weight:600">${article.author}</span>
+        </div>
+        <span>${article.date}</span>
+        <span>⏱ ${article.readTime}</span>
+        <span>❤ ${article.likes.toLocaleString()}</span>
+      </div>
+      <div class="modal-article-body">
+        <p style="font-size:1rem;font-weight:500;color:var(--text2);margin-bottom:1.5rem;line-height:1.8;">${article.excerpt}</p>
+        ${article.body}
+      </div>
+    `;
+
+    document.getElementById('articleModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeArticleModal() {
+    document.getElementById('articleModal').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('progressFill').style.width = '0';
+  }
+
+  function updateProgress(el) {
+    const scrolled = el.scrollTop;
+    const total = el.scrollHeight - el.clientHeight;
+    const pct = total > 0 ? (scrolled / total) * 100 : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  document.getElementById('articleModal').addEventListener('click', function(e) {
+    if (e.target === this) closeArticleModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeArticleModal();
+  });
+
+  // ===== NEWSLETTER =====
+  function subscribeNewsletter(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById('newsletterSuccess').style.display = 'block';
+  }
+
+  // ===== INIT =====
+  renderArticles();
+</script>
+</body>
+</html>
