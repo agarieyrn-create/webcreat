@@ -637,18 +637,21 @@
     </div>
     <div class="programs-grid">
       <div class="program-card">
+        <div style="height:180px;overflow:hidden;border-radius:12px;margin-bottom:1.25rem;"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&h=400&fit=crop&q=80" alt="植林プログラム" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
         <div class="program-icon">🌱</div>
         <div class="program-title">植林プログラム</div>
         <p class="program-desc">国内外の森林地帯で毎年10万本以上の植林活動を実施。地域コミュニティとの協働により、持続可能な森林再生を目指しています。特に熱帯雨林の回復に力を入れています。</p>
         <button class="btn-program">詳しく見る →</button>
       </div>
       <div class="program-card">
+        <div style="height:180px;overflow:hidden;border-radius:12px;margin-bottom:1.25rem;"><img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&h=400&fit=crop&q=80" alt="海洋保護" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
         <div class="program-icon">🌊</div>
         <div class="program-title">海洋保護</div>
         <p class="program-desc">サンゴ礁の保護と海洋プラスチック除去活動を展開。ダイバーボランティアと連携し、日本の美しい海を次世代に残すための取り組みを続けています。</p>
         <button class="btn-program">詳しく見る →</button>
       </div>
       <div class="program-card">
+        <div style="height:180px;overflow:hidden;border-radius:12px;margin-bottom:1.25rem;"><img src="https://images.unsplash.com/photo-1427504494785-dabb52c38dbb?w=600&h=400&fit=crop&q=80" alt="気候教育" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
         <div class="program-icon">📚</div>
         <div class="program-title">気候教育</div>
         <p class="program-desc">全国の小中学校で環境教育ワークショップを実施。子供たちが気候変動の現実を理解し、行動を起こす力を育む教育プログラムを提供しています。</p>
@@ -861,9 +864,9 @@ const campaigns = [
 ];
 
 const stories = [
-  { initials: 'SK', bg: '#2D6A4F', name: '佐藤 恵子', role: 'ボランティア 3年目 — 植林チーム', text: '最初は不安でしたが、仲間と一緒に木を植える体験は本当に感動的でした。自分が植えた木が大きく育っているのを見るたびに、やってよかったと心から思います。' },
-  { initials: 'MT', bg: '#228BE6', name: '水田 拓也', role: '寄付者 — 毎月5,000円', text: 'GreenHopeへの寄付を始めて2年。毎月届くレポートで活動の成果を実感できます。自分の寄付がどこに使われているか透明性があり、安心して継続できています。' },
-  { initials: 'YN', bg: '#8B5E3C', name: '吉田 奈々', role: '受益コミュニティ — 高知県', text: '植林プログラムのおかげで、荒れていた山が少しずつ緑に戻っています。地域の水源も安定し、農業にも良い影響が出ています。GreenHopeには感謝してもしきれません。' }
+  { initials: 'SK', bg: '#2D6A4F', img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&h=80&fit=crop&q=80&crop=face', name: '佐藤 恵子', role: 'ボランティア 3年目 — 植林チーム', text: '最初は不安でしたが、仲間と一緒に木を植える体験は本当に感動的でした。自分が植えた木が大きく育っているのを見るたびに、やってよかったと心から思います。' },
+  { initials: 'MT', bg: '#228BE6', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&q=80&crop=face', name: '水田 拓也', role: '寄付者 — 毎月5,000円', text: 'GreenHopeへの寄付を始めて2年。毎月届くレポートで活動の成果を実感できます。自分の寄付がどこに使われているか透明性があり、安心して継続できています。' },
+  { initials: 'YN', bg: '#8B5E3C', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80&crop=face', name: '吉田 奈々', role: '受益コミュニティ — 高知県', text: '植林プログラムのおかげで、荒れていた山が少しずつ緑に戻っています。地域の水源も安定し、農業にも良い影響が出ています。GreenHopeには感謝してもしきれません。' }
 ];
 
 const partners = ['環境省', '国連環境計画', 'WWFジャパン', '東京大学', '三菱商事財団', 'トヨタ環境基金', 'ソニー社会貢献', 'パタゴニア'];
@@ -895,7 +898,7 @@ document.getElementById('campaigns-grid').innerHTML = campaigns.map((c, i) => `
 document.getElementById('stories-grid').innerHTML = stories.map(s => `
   <div class="story-card">
     <div class="story-header">
-      <div class="story-avatar" style="background:${s.bg}">${s.initials}</div>
+      <div class="story-avatar" style="background:${s.bg};overflow:hidden;padding:0;">${s.img ? `<img src="${s.img}" alt="${s.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" loading="lazy">` : s.initials}</div>
       <div>
         <div class="story-name">${s.name}</div>
         <div class="story-role">${s.role}</div>
