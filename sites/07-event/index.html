@@ -720,7 +720,6 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <nav>
   <a href="#" class="nav-logo">Dev<span>Conf</span></a>
   <ul class="nav-links">
-    <li><a href="#sessions">Sessions</a></li>
     <li><a href="#speakers">Speakers</a></li>
     <li><a href="#schedule">Schedule</a></li>
     <li><a href="#sponsors">Sponsors</a></li>
@@ -743,12 +742,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
   </div>
   <div class="hero-btns">
     <button class="btn btn-primary" onclick="openModal('General')">Register Now →</button>
-    <a href="#sessions" class="btn btn-outline">View Sessions</a>
+    <a href="#schedule" class="btn btn-outline">View Schedule</a>
   </div>
   <div class="hero-meta">
-    <div class="hero-meta-item"><span class="icon">📍</span> 東京国際フォーラム</div>
-    <div class="hero-meta-item"><span class="icon">🗓️</span> 2026.09.15 – 16</div>
-    <div class="hero-meta-item"><span class="icon">🎤</span> 60+ Speakers</div>
+    <div class="hero-meta-item">東京コンベンションホール（架空）</div>
+    <div class="hero-meta-item">2026.09.15 – 16</div>
+    <div class="hero-meta-item">60+ Speakers</div>
     <div class="hero-meta-item">講演とワークショップ</div>
   </div>
 </section>
@@ -767,7 +766,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 </section>
 
 <!-- SCHEDULE -->
-<section id="schedule sessions" style="background: rgba(13,17,23,0.9);">
+<section id="schedule" style="background: rgba(13,17,23,0.9);">
   <div class="section-inner">
     <div class="section-header">
       <div class="section-label">// schedule</div>
@@ -819,21 +818,21 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
         <div class="venue-map-grid"></div>
         <div class="venue-map-pin">
           <div class="pin"></div>
-          <div class="pin-label">東京国際フォーラム</div>
+          <div class="pin-label">東京コンベンションホール（架空）</div>
         </div>
       </div>
       <div class="venue-info">
-        <h3>東京国際フォーラム</h3>
+        <h3>東京コンベンションホール（架空）</h3>
         <div class="venue-detail">
-          <span class="icon">📍</span>
-          <p>〒100-0005 東京都千代田区丸の内3丁目5-1</p>
+          
+          <p>東京都千代田区○○1-2-3（架空の会場です）</p>
         </div>
         <div class="venue-detail">
-          <span class="icon">🚉</span>
+          
           <p>JR有楽町駅 徒歩1分 / 東京メトロ有楽町線 有楽町駅 直結</p>
         </div>
         <div class="venue-detail">
-          <span class="icon">🏛️</span>
+          
           <p>ホールA・B・C・D、展示ホール、会議室を使用（全フロア対応）</p>
         </div>
         <ul class="access-steps">
@@ -868,7 +867,6 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="footer-col">
         <h4>Event</h4>
         <ul>
-          <li><a href="#sessions">Sessions</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#schedule">Schedule</a></li>
           <li><a href="#venue">Venue</a></li>
@@ -886,7 +884,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
-          <li><a href="#">info@devconf.jp</a></li>
+          <li><a href="#">info@example.com</a></li>
           <li><a href="#">Press Enquiries</a></li>
           <li><a href="#">Sponsorship</a></li>
           <li><a href="#">Volunteer</a></li>
@@ -894,12 +892,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 DevConf Japan. All rights reserved. // Built with ❤️ by developers, for developers.</p>
+      <p>© 2026 DevConf Japan. All rights reserved..</p>
       <div class="footer-socials">
         <a class="social-btn" href="#">𝕏</a>
         <a class="social-btn" href="#">in</a>
         <a class="social-btn" href="#">▶</a>
-        <a class="social-btn" href="#">⚡</a>
+        
       </div>
     </div>
   </div>
@@ -910,7 +908,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <div class="modal-overlay" id="purchase-modal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">🎟️ チケット購入</div>
+      <div class="modal-title">チケット購入</div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div id="modal-form-content">
@@ -1027,14 +1025,14 @@ setInterval(updateCountdown, 1000);
 
 // ---- DATA ----
 const speakers = [
-  { initials: 'TY', img: 'images/portfolio/event-01.webp', name: 'Tanaka Yuki', company: 'Google Japan', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
-  { initials: 'SK', img: 'images/portfolio/event-02.webp', name: 'Sato Kenji', company: 'Microsoft Azure', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Azure'] },
-  { initials: 'MW', img: 'images/portfolio/event-03.webp', name: 'Maya Watanabe', company: 'Vercel', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
-  { initials: 'RN', img: 'images/portfolio/event-04.webp', name: 'Ren Nakamura', company: 'OpenAI', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
-  { initials: 'AK', img: 'images/portfolio/event-05.webp', name: 'Aoi Kimura', company: 'Stripe', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
-  { initials: 'HI', img: 'images/portfolio/event-06.webp', name: 'Hiro Ishida', company: 'LINE Corp', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
-  { initials: 'YM', img: 'images/portfolio/event-07.webp', name: 'Yuki Matsuda', company: 'Cloudflare', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
-  { initials: 'KO', img: 'images/portfolio/event-08.webp', name: 'Kana Ogawa', company: 'GitHub', talk: 'AI-Powered Developer Tools & Copilot', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'GitHub'] },
+  { initials: 'TY', img: 'images/portfolio/event-01.webp', name: 'Tanaka Yuki', company: 'Lumen Works', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
+  { initials: 'SK', img: 'images/portfolio/event-02.webp', name: 'Sato Kenji', company: 'Northstar Cloud', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Cloud'] },
+  { initials: 'MW', img: 'images/portfolio/event-03.webp', name: 'Maya Watanabe', company: 'Edgeline', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
+  { initials: 'RN', img: 'images/portfolio/event-04.webp', name: 'Ren Nakamura', company: 'Kumo AI Lab', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
+  { initials: 'AK', img: 'images/portfolio/event-05.webp', name: 'Aoi Kimura', company: 'Paycraft', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
+  { initials: 'HI', img: 'images/portfolio/event-06.webp', name: 'Hiro Ishida', company: 'Hibiki Messaging', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
+  { initials: 'YM', img: 'images/portfolio/event-07.webp', name: 'Yuki Matsuda', company: 'Shield Net', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
+  { initials: 'KO', img: 'images/portfolio/event-08.webp', name: 'Kana Ogawa', company: 'Codeyard', talk: 'AI-Powered Developer Tools', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'DevTools'] },
 ];
 
 const scheduleData = {
@@ -1086,7 +1084,7 @@ const faqs = [
   { q: '録画・アーカイブはありますか？', a: 'GeneralおよびVIPチケット保有者は、イベント終了後2週間以内に全セッションのアーカイブ動画へアクセスできます。Early Birdチケットでは主要キーノートのみ提供されます。' },
   { q: 'ワークショップへの参加方法は？', a: 'GeneralおよびVIPチケット保有者はすべてのワークショップに参加可能です。人気ワークショップは事前予約制のため、登録完了後に届くメールから各ワークショップの座席を確保してください。' },
   { q: 'ランチや食事は提供されますか？', a: '両日ともランチは含まれています。ベジタリアン・ヴィーガン・グルテンフリー対応のメニューもご用意しています。VIPチケットでは初日夜のSpeaker Dinnerにもご招待します。' },
-  { q: '企業の複数名参加向けの団体割引はありますか？', a: '10名以上の団体でのお申し込みに対しては15%の割引が適用されます。20名以上の場合は25%割引となります。詳細はsponsors@devconf.jpまでお問い合わせください。' },
+  { q: '企業の複数名参加向けの団体割引はありますか？', a: '10名以上の団体でのお申し込みに対しては15%の割引が適用されます。20名以上の場合は25%割引となります。詳細はsponsors@example.comまでお問い合わせください。' },
 ];
 
 // ---- RENDER ----
@@ -1133,15 +1131,15 @@ document.getElementById('tickets-grid').innerHTML = tickets.map(t => `
 
 document.getElementById('sponsors-content').innerHTML = `
   <div class="sponsor-tier">
-    <div class="sponsor-tier-label gold">🥇 Gold Sponsors</div>
+    <div class="sponsor-tier-label gold">Gold Sponsors</div>
     <div class="sponsor-logos">${sponsors.gold.map(s => `<div class="sponsor-logo lg">${s}</div>`).join('')}</div>
   </div>
   <div class="sponsor-tier">
-    <div class="sponsor-tier-label silver">🥈 Silver Sponsors</div>
+    <div class="sponsor-tier-label silver">Silver Sponsors</div>
     <div class="sponsor-logos">${sponsors.silver.map(s => `<div class="sponsor-logo md">${s}</div>`).join('')}</div>
   </div>
   <div class="sponsor-tier">
-    <div class="sponsor-tier-label bronze">🥉 Bronze Sponsors</div>
+    <div class="sponsor-tier-label bronze">Bronze Sponsors</div>
     <div class="sponsor-logos">${sponsors.bronze.map(s => `<div class="sponsor-logo sm">${s}</div>`).join('')}</div>
   </div>
 `;
@@ -1181,7 +1179,7 @@ function openModal(tier) {
   // Re-render form
   document.getElementById('purchase-modal').querySelector('.modal').innerHTML = `
     <div class="modal-header">
-      <div class="modal-title">🎟️ チケット購入 — ${tier}</div>
+      <div class="modal-title">チケット購入 — ${tier}</div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="form-group">
@@ -1239,7 +1237,7 @@ function submitPurchase() {
   if (!name || !email) { alert('お名前とメールアドレスをご入力ください。'); return; }
   document.getElementById('purchase-modal').querySelector('.modal').innerHTML = `
     <div class="success-msg">
-      <div class="success-icon">✅</div>
+      
       <h3>ご購入ありがとうございます！</h3>
       <p style="margin-top:0.5rem;">確認メールを ${email} に送信しました。<br>DevConf 2026でお会いしましょう！</p>
       <button class="btn btn-outline" style="margin-top:1.5rem;" onclick="closeModal()">閉じる</button>

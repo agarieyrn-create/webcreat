@@ -356,7 +356,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
             <option>4LDK+</option>
           </select>
         </div>
-        <button class="btn-search" onclick="applyFilters()">🔍 検索</button>
+        <button class="btn-search" onclick="applyFilters()">検索</button>
       </div>
     </div>
     <div class="hero-stats">
@@ -372,7 +372,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <div class="main-layout">
   <!-- FILTER -->
   <aside class="filter-panel">
-    <h3>🔍 絞り込み検索</h3>
+    <h3>絞り込み検索</h3>
     <div class="filter-section">
       <h4>エリア</h4>
       <div class="filter-check-list">
@@ -427,7 +427,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <button class="prop-tab active" onclick="setTab('all', this)">すべて</button>
       <button class="prop-tab" onclick="setTab('mansion', this)">マンション</button>
       <button class="prop-tab" onclick="setTab('house', this)">一戸建て</button>
-      <button class="prop-tab" onclick="setTab('saved', this)">❤️ 保存済み</button>
+      <button class="prop-tab" onclick="setTab('saved', this)">保存済み</button>
     </div>
     <div class="results-header">
       <div class="results-count"><strong id="results-count">12</strong>件の物件が見つかりました</div>
@@ -442,7 +442,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
     <!-- MAP -->
     <div class="map-section">
-      <h3>🗺️ エリアマップ</h3>
+      <h3>エリアマップ</h3>
       <div class="map-placeholder" id="map-area">
         <div class="map-grid"></div>
         <div class="map-overlay-label"><p>物件をクリックすると位置を確認できます</p></div>
@@ -451,7 +451,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
     <!-- SAVED -->
     <div class="saved-section" id="saved-section" style="display:none">
-      <h3>❤️ 保存済み物件 <span id="saved-count-badge" style="background:#FFF0F0;color:#E53E3E;padding:0.2rem 0.6rem;border-radius:100px;font-size:0.75rem;">0</span></h3>
+      <h3>保存済み物件 <span id="saved-count-badge" style="background:#FFF0F0;color:#E53E3E;padding:0.2rem 0.6rem;border-radius:100px;font-size:0.75rem;">0</span></h3>
       <div id="saved-grid" class="property-grid"></div>
       <div class="saved-empty" id="saved-empty">保存した物件はまだありません</div>
     </div>
@@ -558,16 +558,16 @@ function renderProperties(props, containerId = 'property-grid') {
         <div class="prop-img-overlay"></div>
         <div class="prop-type-badge">${p.type}</div>
         <button class="prop-fav-btn ${favorites.includes(p.id) ? 'favorited' : ''}" onclick="toggleFav(event,${p.id})" title="お気に入り">
-          ${favorites.includes(p.id) ? '❤️' : '🤍'}
+          ${favorites.includes(p.id) ? '♥' : '♡'}
         </button>
       </div>
       <div class="prop-body">
         <div class="prop-price">${p.price}<span>/月</span></div>
-        <div class="prop-location">📍 ${p.area} · ${p.station} 徒歩${p.walk}分</div>
+        <div class="prop-location">${p.area} · ${p.station} 徒歩${p.walk}分</div>
         <div class="prop-specs">
-          <span class="prop-spec">🛏 ${p.rooms}</span>
-          <span class="prop-spec">📐 ${p.size}㎡</span>
-          <span class="prop-spec">🏗 築${p.age === 0 ? '新築' : p.age + '年'}</span>
+          <span class="prop-spec">${p.rooms}</span>
+          <span class="prop-spec">${p.size}㎡</span>
+          <span class="prop-spec">築${p.age === 0 ? '新築' : p.age + '年'}</span>
         </div>
         <div class="prop-badges">${p.badges.map(b => `<span class="prop-badge">${b}</span>`).join('')}</div>
         <button class="btn-detail">詳細を見る →</button>
@@ -593,7 +593,7 @@ document.getElementById('agents-grid').innerHTML = agents.map(a => `
       <div class="agent-stat"><div class="val">${a.deals}</div><div class="lbl">成約件数</div></div>
       <div class="agent-stat"><div class="val">★ ${a.rating}</div><div class="lbl">満足度</div></div>
     </div>
-    <button class="btn-contact-agent">📞 問い合わせる</button>
+    <button class="btn-contact-agent">問い合わせる</button>
   </div>
 `).join('');
 
@@ -732,9 +732,9 @@ function openPropModal(id) {
       <div class="modal-header-row">
         <div>
           <div class="modal-price">${p.price}<span>/月</span></div>
-          <div class="modal-address">📍 ${p.area} · ${p.station} 徒歩${p.walk}分 · ${p.floor}</div>
+          <div class="modal-address">${p.area} · ${p.station} 徒歩${p.walk}分 · ${p.floor}</div>
         </div>
-        <button style="background:none;border:none;font-size:1.5rem;cursor:pointer;" onclick="toggleFav(event,${p.id})">${favorites.includes(p.id) ? '❤️' : '🤍'}</button>
+        <button style="background:none;border:none;font-size:1.5rem;cursor:pointer;" onclick="toggleFav(event,${p.id})">${favorites.includes(p.id) ? '♥' : '♡'}</button>
       </div>
       <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:0.5rem;">${p.name}</h3>
       <div class="modal-specs-grid">
@@ -744,13 +744,13 @@ function openPropModal(id) {
         <div class="modal-spec"><div class="val">${p.floor}</div><div class="lbl">階数</div></div>
       </div>
       <div class="prop-badges" style="margin-bottom:1rem;">${p.badges.map(b => `<span class="prop-badge">${b}</span>`).join('')}</div>
-      <div class="modal-floorplan">🏠 間取り図</div>
+      <div class="modal-floorplan">間取り図</div>
       <div style="margin-bottom:1.25rem;">
         <div style="font-size:0.85rem;font-weight:700;color:var(--gray);margin-bottom:0.5rem;">近隣施設</div>
-        <div class="nearby-list">${p.nearby.map(n => `<span class="nearby-chip">📍 ${n}</span>`).join('')}</div>
+        <div class="nearby-list">${p.nearby.map(n => `<span class="nearby-chip">${n}</span>`).join('')}</div>
       </div>
       <div class="modal-contact-form">
-        <h4>📩 エージェントに問い合わせる</h4>
+        <h4>エージェントに問い合わせる</h4>
         <input type="text" class="form-input-sm" placeholder="お名前" id="mc-name">
         <input type="email" class="form-input-sm" placeholder="メールアドレス">
         <input type="tel" class="form-input-sm" placeholder="電話番号">
@@ -770,7 +770,7 @@ function submitContact() {
   if (!name) { alert('お名前をご入力ください。'); return; }
   document.querySelector('.modal-contact-form').innerHTML = `
     <div style="text-align:center;padding:1.5rem;">
-      <div style="font-size:2.5rem;margin-bottom:0.75rem;">✅</div>
+      
       <h4>お問い合わせを送信しました</h4>
       <p style="color:var(--gray);font-size:0.9rem;margin-top:0.5rem;">担当エージェントより24時間以内にご連絡いたします。</p>
     </div>

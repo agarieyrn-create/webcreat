@@ -981,15 +981,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       </button>
       <div class="nav-dropdown">
         <a href="#" onclick="filterArticles('AI'); return false;">AI・機械学習</a>
-        <a href="#" onclick="filterArticles('Web開発'); return false;">💻 Web開発</a>
-        <a href="#" onclick="filterArticles('クラウド'); return false;">☁️ クラウド</a>
-        <a href="#" onclick="filterArticles('セキュリティ'); return false;">🔐 セキュリティ</a>
-        <a href="#" onclick="filterArticles('キャリア'); return false;">💼 キャリア</a>
+        <a href="#" onclick="filterArticles('Web開発'); return false;">Web開発</a>
+        <a href="#" onclick="filterArticles('クラウド'); return false;">クラウド</a>
+        <a href="#" onclick="filterArticles('セキュリティ'); return false;">セキュリティ</a>
+        <a href="#" onclick="filterArticles('キャリア'); return false;">キャリア</a>
       </div>
     </div>
 
     <div class="nav-search">
-      <span class="nav-search-icon">🔍</span>
+      <span class="nav-search-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
       <input
         type="text"
         class="nav-search-input"
@@ -1038,11 +1038,11 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     <!-- CATEGORY FILTERS -->
     <div class="category-filters">
       <button class="filter-btn active" onclick="filterArticles('すべて', this)">すべて</button>
-      <button class="filter-btn" onclick="filterArticles('AI', this)">🤖 AI</button>
-      <button class="filter-btn" onclick="filterArticles('Web開発', this)">💻 Web開発</button>
-      <button class="filter-btn" onclick="filterArticles('クラウド', this)">☁️ クラウド</button>
-      <button class="filter-btn" onclick="filterArticles('セキュリティ', this)">🔐 セキュリティ</button>
-      <button class="filter-btn" onclick="filterArticles('キャリア', this)">💼 キャリア</button>
+      <button class="filter-btn" onclick="filterArticles('AI', this)">AI</button>
+      <button class="filter-btn" onclick="filterArticles('Web開発', this)">Web開発</button>
+      <button class="filter-btn" onclick="filterArticles('クラウド', this)">クラウド</button>
+      <button class="filter-btn" onclick="filterArticles('セキュリティ', this)">セキュリティ</button>
+      <button class="filter-btn" onclick="filterArticles('キャリア', this)">キャリア</button>
     </div>
 
     <!-- ARTICLES GRID -->
@@ -1051,7 +1051,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     </div>
 
     <div class="no-results" id="noResults">
-      <p style="font-size:2rem;margin-bottom:0.5rem">🔍</p>
+      
       <p>検索結果が見つかりませんでした</p>
     </div>
 
@@ -1069,27 +1069,27 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
     <!-- Popular -->
     <div class="sidebar-card">
-      <div class="sidebar-card-header">🔥 人気記事</div>
+      <div class="sidebar-card-header">人気記事</div>
       <div class="sidebar-card-body">
         <div class="popular-item" onclick="openArticleModal(0)">
           <div class="popular-num">01</div>
           <div>
             <div class="popular-title">Rustを2025年に学ぶべき5つの理由</div>
-            <div class="popular-meta">42,130 views · 💙 2.1k</div>
+            <div class="popular-meta">42,130 views · ♥ 2.1k</div>
           </div>
         </div>
         <div class="popular-item" onclick="openArticleModal(3)">
           <div class="popular-num">02</div>
           <div>
             <div class="popular-title">AWSとGoogle Cloudのコスト比較 — どちらを選ぶべきか？</div>
-            <div class="popular-meta">38,540 views · 💙 1.8k</div>
+            <div class="popular-meta">38,540 views · ♥ 1.8k</div>
           </div>
         </div>
         <div class="popular-item" onclick="openArticleModal(6)">
           <div class="popular-num">03</div>
           <div>
             <div class="popular-title">ゼロトラストセキュリティの実装ガイド2025</div>
-            <div class="popular-meta">29,870 views · 💙 1.4k</div>
+            <div class="popular-meta">29,870 views · ♥ 1.4k</div>
           </div>
         </div>
       </div>
@@ -1097,7 +1097,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
     <!-- Newsletter -->
     <div class="sidebar-card">
-      <div class="sidebar-card-header">📬 ニュースレター</div>
+      <div class="sidebar-card-header">ニュースレター</div>
       <div class="sidebar-card-body">
         <p class="newsletter-desc">毎週月曜日、厳選したテックニュースをお届けします。読者数 18,000人突破！</p>
         <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
@@ -1105,14 +1105,14 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
           <button type="submit" class="btn-subscribe">無料で購読する</button>
         </form>
         <div class="newsletter-success" id="newsletterSuccess">
-          ✅ 登録完了！ありがとうございます。
+          登録しました。ありがとうございます。
         </div>
       </div>
     </div>
 
     <!-- Tags -->
     <div class="sidebar-card">
-      <div class="sidebar-card-header">🏷️ タグ</div>
+      <div class="sidebar-card-header">タグ</div>
       <div class="sidebar-card-body">
         <div class="tag-cloud">
           <a class="tag" href="#" onclick="filterTag('JavaScript'); return false">JavaScript</a>
@@ -1200,7 +1200,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     </div>
     <div class="footer-bottom">
       <span>© 2025 TechInsight. All rights reserved.</span>
-      <span>Designed with ❤ in Tokyo</span>
+      
     </div>
   </div>
   <p class="demo-photo-note" style="font-size:.8rem;line-height:1.7;opacity:.8;margin:.75rem auto 0;max-width:56ch">掲載写真はAI生成によるイメージです。このページは架空の制作デモです。</p>
@@ -1248,7 +1248,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
         <p>Rustは2010年にMozillaが開発した比較的新しいプログラミング言語です。しかし、その設計哲学は革命的でした。メモリ安全性をコンパイル時に保証しながら、C/C++と同等のパフォーマンスを実現するという、これまで「不可能」とされてきた目標を達成しています。</p>
         <h2>1. メモリ安全性の保証</h2>
         <p>Googleの研究によると、Chromeのバグの約70%がメモリ安全性に関する問題です。Rustの所有権システムはこれをコンパイル時に防ぎます。ランタイムのオーバーヘッドなしに、バッファオーバーフローやuse-after-freeといった脆弱性を根絶できます。</p>
-        <blockquote>「Rustを採用してから、セキュリティ関連のバグが90%削減されました」— Microsoft Azure CTOのマーク・リシノビッチ氏</blockquote>
+        
         <h2>2. WebAssemblyとの相性</h2>
         <p>Rustは現在、最もWebAssemblyにコンパイルされている言語の一つです。ブラウザ上でネイティブに近いパフォーマンスを実現するアプリケーション開発に最適です。</p>
         <h2>3. Linux カーネルへの採用</h2>
@@ -1424,7 +1424,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
           <div class="article-image-bg" style="background:${articleImages[a.id % articleImages.length]}">
             ${a.img ? `<img src="${a.img}" alt="${a.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" loading="lazy">` : a.cat}
           </div>
-          <div class="article-badge"><span class="badge ${a.catBadge}">${getCatEmoji(a.cat)} ${a.cat}</span></div>
+          <div class="article-badge"><span class="badge ${a.catBadge}">${a.cat}</span></div>
         </div>
         <div class="article-body">
           <h3 class="article-title">${a.title}</h3>
@@ -1439,7 +1439,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
             </div>
             <div class="article-stats">
               <span>⏱ ${a.readTime}</span>
-              <span class="like-btn" onclick="toggleLike(event, ${a.id})" id="like-${a.id}">❤ ${a.likes.toLocaleString()}</span>
+              <span class="like-btn" onclick="toggleLike(event, ${a.id})" id="like-${a.id}">♥ ${a.likes.toLocaleString()}</span>
             </div>
           </div>
         </div>
@@ -1455,8 +1455,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
   }
 
   function getCatEmoji(cat) {
-    const map = { 'AI': '🤖', 'Web開発': '💻', 'クラウド': '☁️', 'セキュリティ': '🔐', 'キャリア': '💼' };
-    return map[cat] || '📄';
+    return '';
   }
 
   function filterArticles(cat, btn) {
@@ -1508,11 +1507,11 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     if (likedArticles.has(id)) {
       likedArticles.delete(id);
       article.likes--;
-      if (btn) { btn.classList.remove('liked'); btn.innerHTML = `❤ ${article.likes.toLocaleString()}`; }
+      if (btn) { btn.classList.remove('liked'); btn.innerHTML = `♥ ${article.likes.toLocaleString()}`; }
     } else {
       likedArticles.add(id);
       article.likes++;
-      if (btn) { btn.classList.add('liked'); btn.innerHTML = `❤ ${article.likes.toLocaleString()}`; }
+      if (btn) { btn.classList.add('liked'); btn.innerHTML = `♥ ${article.likes.toLocaleString()}`; }
     }
   }
 
@@ -1529,7 +1528,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="modal-article-image" style="background:${articleImages[id % articleImages.length]};font-weight:900;color:white;">
         ${article.cat}
       </div>
-      <div class="article-badge" style="margin-bottom:0.75rem"><span class="badge ${article.catBadge}">${getCatEmoji(article.cat)} ${article.cat}</span></div>
+      <div class="article-badge" style="margin-bottom:0.75rem"><span class="badge ${article.catBadge}">${article.cat}</span></div>
       <h1>${article.title}</h1>
       <div class="modal-article-meta">
         <div class="author-mini">
@@ -1537,8 +1536,8 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
           <span style="color:var(--text2);font-weight:600">${article.author}</span>
         </div>
         <span>${article.date}</span>
-        <span>⏱ ${article.readTime}</span>
-        <span>❤ ${article.likes.toLocaleString()}</span>
+        <span>${article.readTime}</span>
+        <span>♥ ${article.likes.toLocaleString()}</span>
       </div>
       <div class="modal-article-body">
         <p style="font-size:1rem;font-weight:500;color:var(--text2);margin-bottom:1.5rem;line-height:1.8;">${article.excerpt}</p>

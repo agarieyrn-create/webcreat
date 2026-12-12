@@ -210,7 +210,7 @@
   }
   .feature-card:hover { border-color: rgba(255,229,0,0.3); transform: translateY(-4px); }
   .feature-card:hover::after { transform: scaleX(1); }
-  .feature-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+  .feature-icon { font-size: .85rem; font-weight: 700; letter-spacing: .12em; color: var(--gray); margin-bottom: 1rem; display: block; }
   .feature-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.625rem; }
   .feature-desc { font-size: 0.875rem; color: var(--gray); line-height: 1.6; }
 
@@ -491,7 +491,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
             <div class="phone-stat"><div class="val">8,240</div><div class="lbl">歩数</div></div>
             <div class="phone-stat"><div class="val">Day 12</div><div class="lbl">連続記録</div></div>
           </div>
-          <div class="phone-btn-pill">今日のワークアウトを開始 ⚡</div>
+          <div class="phone-btn-pill">今日のワークアウトを開始</div>
         </div>
         <div class="phone-glow"></div>
       </div>
@@ -522,7 +522,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="how-step">
         <div class="how-phone-mini">
           <div class="mini-screen-content">
-            <div style="font-size:1.5rem;margin-bottom:0.5rem;">👤</div>
+            
             <div class="mini-label">プロフィール設定</div>
             <div style="display:flex;flex-direction:column;gap:4px;width:100%;">
               <div class="mini-bar yellow" style="width:80%"></div>
@@ -538,7 +538,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="how-step">
         <div class="how-phone-mini">
           <div class="mini-screen-content">
-            <div style="font-size:1.5rem;margin-bottom:0.5rem;">⚡</div>
+            
             <div class="mini-label">ワークアウト開始</div>
             <div class="mini-num">Day 7</div>
             <div style="font-size:0.55rem;color:var(--yellow);margin-top:0.25rem;">連続記録中！</div>
@@ -551,7 +551,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="how-step">
         <div class="how-phone-mini">
           <div class="mini-screen-content">
-            <div style="font-size:1.5rem;margin-bottom:0.25rem;">📈</div>
+            
             <div class="mini-label">成果を確認</div>
             <div style="display:flex;justify-content:space-between;width:100%;margin-top:0.5rem;">
               <div style="text-align:center;">
@@ -691,9 +691,9 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <p>© 2026 FitLife Inc. All rights reserved.</p>
       <div class="social-btns">
         <a class="social-btn" href="#">𝕏</a>
-        <a class="social-btn" href="#">📸</a>
+        <a class="social-btn" href="#">IG</a>
         <a class="social-btn" href="#">▶</a>
-        <a class="social-btn" href="#">📘</a>
+        <a class="social-btn" href="#">f</a>
       </div>
     </div>
   </div>
@@ -703,12 +703,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <script>
 // ---- FEATURES DATA ----
 const features = [
-  { icon: '🤖', title: 'AI パーソナルトレーナー', desc: 'あなたの体型・目標・疲労度を分析し、毎日最適なワークアウトプランを自動生成。24時間いつでも相談できます。' },
-  { icon: '🥗', title: '栄養管理 & カロリー計算', desc: 'バーコードスキャンで食品を記録。AIが栄養バランスをリアルタイム分析し、食事改善のアドバイスを提供します。' },
-  { icon: '📺', title: 'ライブワークアウト', desc: '毎日複数回のライブセッションを配信。プロトレーナーと一緒にリアルタイムでトレーニングできます。' },
-  { icon: '📊', title: '進捗トラッキング', desc: '体重・体脂肪率・筋肉量の変化をグラフで可視化。30日間のビフォーアフター写真比較機能も搭載。' },
-  { icon: '👥', title: 'コミュニティ', desc: '記録を見せ合い、互いに励まし合えるコミュニティ機能。チャレンジやランキングも。' },
-  { icon: '📶', title: 'オフライン対応', desc: 'インターネット不要で全ワークアウトにアクセス。ジムでも、山の中でも、いつでもどこでもトレーニング可能。' },
+  { icon: '01', title: 'AI パーソナルトレーナー', desc: 'あなたの体型・目標・疲労度を分析し、毎日最適なワークアウトプランを自動生成。24時間いつでも相談できます。' },
+  { icon: '02', title: '栄養管理 & カロリー計算', desc: 'バーコードスキャンで食品を記録。AIが栄養バランスをリアルタイム分析し、食事改善のアドバイスを提供します。' },
+  { icon: '03', title: 'ライブワークアウト', desc: '毎日複数回のライブセッションを配信。プロトレーナーと一緒にリアルタイムでトレーニングできます。' },
+  { icon: '04', title: '進捗トラッキング', desc: '体重・体脂肪率・筋肉量の変化をグラフで可視化。30日間のビフォーアフター写真比較機能も搭載。' },
+  { icon: '05', title: 'コミュニティ', desc: '記録を見せ合い、互いに励まし合えるコミュニティ機能。チャレンジやランキングも。' },
+  { icon: '06', title: 'オフライン対応', desc: 'インターネット不要で全ワークアウトにアクセス。ジムでも、山の中でも、いつでもどこでもトレーニング可能。' },
 ];
 
 const workouts = [
@@ -733,7 +733,7 @@ const pricingData = {
       ]
     },
     {
-      plan: 'プレミアム', price: '¥1,980', period: '/月', featured: true, badge: '🔥 人気 No.1',
+      plan: 'プレミアム', price: '¥1,980', period: '/月', featured: true, badge: '人気 No.1',
       features: [
         { text: '全ワークアウト 200種類+', yes: true },
         { text: '栄養管理 & 食事記録', yes: true },
@@ -755,7 +755,7 @@ const pricingData = {
       ]
     },
     {
-      plan: 'プレミアム', price: '¥1,320', period: '/月 (年払い ¥15,840)', orig: '¥23,760/年', featured: true, badge: '🔥 人気 No.1',
+      plan: 'プレミアム', price: '¥1,320', period: '/月 (年払い ¥15,840)', orig: '¥23,760/年', featured: true, badge: '人気 No.1',
       features: [
         { text: '全ワークアウト 200種類+', yes: true },
         { text: '栄養管理 & 食事記録', yes: true },
@@ -809,8 +809,8 @@ document.getElementById('carousel-track').innerHTML = workouts.map(w => `
     <div class="workout-body">
       <div class="workout-name">${w.name}</div>
       <div class="workout-meta">
-        <span>⏱ ${w.dur}</span>
-        <span>🔥 ${w.cal} kcal</span>
+        <span>${w.dur}</span>
+        <span>${w.cal} kcal</span>
       </div>
     </div>
   </div>

@@ -1266,7 +1266,7 @@ function toggleWishlist(id, btn) {
   } else {
     wl.push(id);
     btn.classList.add('wishlisted');
-    showToast('ウィッシュリストに追加しました ♥');
+    showToast('お気に入りに追加しました');
   }
   localStorage.setItem('luxe_wishlist', JSON.stringify(wl));
 }
