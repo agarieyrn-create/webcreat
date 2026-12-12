@@ -172,7 +172,7 @@
     position:absolute;
     inset:0;
     background:linear-gradient(135deg,#1A1A1A 0%,#2D2520 40%,#3D3028 100%);
-    background-image: linear-gradient(to bottom, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.75) 100%), url('images/portfolio/tech-06.webp');
+    background-image: linear-gradient(to bottom, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.75) 100%), url('images/portfolio/hero-editorial-fashion.webp');
     background-size: cover;
     background-position: center;
     z-index:0;
@@ -910,6 +910,29 @@
   .toast.show { transform:translateX(-50%) translateY(0); }
   .toast-gold { color:var(--gold); font-size:1rem; }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--cream:#f8f6f0;--cream-dark:#eeeae1;--gold:#ac9477;--gold-dark:#6a5744;--gold-light:#cbb99f;--shadow:none;--shadow-lg:none}
+.hero-pattern,.hero-glow,.hero-scroll-hint,.hero-btn::before{display:none}
+.hero-content{text-align:left;margin-left:clamp(16px,7.5vw,110px);max-width:42rem;padding-right:16px;align-self:center}
+.hero{justify-content:flex-start}
+.hero-title{font-family:Georgia,"Yu Mincho",serif;font-weight:400;letter-spacing:-.055em;line-height:.95;font-size:clamp(52px,9vw,119px);text-shadow:none}
+.hero-season{color:#f0e5d8;border-bottom:1px solid #c9b59d;display:inline-block;padding-bottom:5px}
+.hero-title-sub{color:#fff0db}
+.hero-btn{color:#25211b;background:#f5eee2;border-color:#f5eee2;box-shadow:none}
+.product-card,.product-img,.filter-btn,.hero-btn{border-radius:0}
+.product-card:hover{box-shadow:none;transform:none}
+@media(max-width:560px){.hero-content{margin-left:19px}.hero-season{font-size:.68rem}}
+
+</style>
 </head>
 <body>
 
@@ -957,10 +980,10 @@
   <div class="hero-pattern"></div>
   <div class="hero-glow"></div>
   <div class="hero-content">
-    <p class="hero-season">2024 Autumn / Winter Collection</p>
+    <p class="hero-season">AUTUMN / WINTER · EDIT 01</p>
     <h1 class="hero-title">Quiet<br>Luxury</h1>
-    <p class="hero-title-sub">静寂の贅沢</p>
-    <p class="hero-desc">素材の上質さと洗練されたデザインが融合する、LUXEの世界へようこそ。</p>
+    <p class="hero-title-sub">毎日着られる、いい素材。</p>
+    <p class="hero-desc">カシミアの肌ざわり、ウールの落ち感。素材で選ぶ、秋冬の服。</p>
     <a href="#filter-section" class="hero-btn">
       コレクションを見る
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

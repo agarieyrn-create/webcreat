@@ -413,6 +413,28 @@
   .social-btn { width: 36px; height: 36px; border-radius: 8px; background: var(--black3); border: 1px solid var(--border); color: var(--gray); font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.2s; }
   .social-btn:hover { border-color: var(--yellow); color: var(--yellow); }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--black:#141b18;--black2:#202923;--black3:#28352c;--yellow:#d6cc87;--yellow-dark:#b3a870;--yellow-pale:rgba(214,204,135,.12);--border:#54645a;--gray:#c5cfc6}
+#bg-grid,.phone-glow,.hero-chip::before{display:none!important}
+.hero-chip,.section-chip{border-radius:0;box-shadow:none;background:none;border:0;border-bottom:1px solid #a0a482;padding-left:0}
+.hero-title{font-size:clamp(33px,5.8vw,70px);line-height:1.19;letter-spacing:-.02em}
+.hero-title .highlight{text-shadow:none}
+.hero-social-proof{opacity:1}.hero-social-proof .stars{display:none}.hero-sub{max-width:31em}
+.feature-card::after{display:none}.feature-card,.workout-card,.pricing-card,.transform-card{border-radius:4px;box-shadow:none}
+.btn-store.primary{box-shadow:none}
+@media(max-width:540px){.hero-title{font-size:clamp(28px,9vw,45px)}}
+
+.animated-bg,.download-stats-row{display:none!important}
+</style>
 </head>
 <body>
 <div class="animated-bg"></div>
@@ -433,16 +455,12 @@
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-chip">30日チャレンジ — 今すぐ始めよう</div>
-      <h1 class="hero-title">
-        あなたの身体を変える、
-        <span class="highlight">30日間の</span>
-        <span class="highlight">チャレンジ</span>
-      </h1>
-      <p class="hero-sub">AIパーソナルトレーナーが24時間365日サポート。毎日のワークアウトと栄養管理で、理想の身体を実現しよう。</p>
+      <div class="hero-chip">30日間の運動プラン｜制作デモ</div>
+      <h1 class="hero-title">今日の運動を、<br><span class="highlight">ひとつ選ぶ。</span></h1>
+      <p class="hero-sub">筋力トレーニングからストレッチまで。続けやすい運動を、時間と難しさで選べます。</p>
       <div class="hero-social-proof">
         <div class="stars">★★★★★</div>
-        <div class="proof-text"><strong>4.9/5.0</strong> · <strong>100万ダウンロード突破</strong> · App Store 総合1位</div>
+        <div class="proof-text">ワークアウトと料金プランを試せるアプリ紹介デモです。</div>
       </div>
       <div class="hero-btns">
         <a href="#download" class="btn-store primary">
@@ -607,7 +625,7 @@
   <div class="download-inner">
     <div class="section-chip">Download</div>
     <h2 class="download-title">今すぐ<span>無料</span>でスタート</h2>
-    <p class="download-sub">7日間無料トライアル付き。クレジットカード不要。<br>App StoreとGoogle Playから今すぐダウンロード。</p>
+    <p class="download-sub">このページはアプリ紹介の制作デモです。実際のダウンロードや申込みはできません。</p>
     <div class="download-wrap">
       <div class="qr-placeholder">
         <div class="qr-grid" id="qr-grid"></div>
@@ -625,10 +643,10 @@
       </div>
     </div>
     <div class="download-stats-row">
-      <div class="dl-stat"><div class="val">100万+</div><div class="lbl">ダウンロード数</div></div>
-      <div class="dl-stat"><div class="val">★ 4.9</div><div class="lbl">App Store評価</div></div>
-      <div class="dl-stat"><div class="val">94%</div><div class="lbl">30日達成率</div></div>
-      <div class="dl-stat"><div class="val">-6.8kg</div><div class="lbl">平均体重減少</div></div>
+
+
+
+
     </div>
   </div>
 </section>
@@ -689,7 +707,7 @@ const features = [
   { icon: '🥗', title: '栄養管理 & カロリー計算', desc: 'バーコードスキャンで食品を記録。AIが栄養バランスをリアルタイム分析し、食事改善のアドバイスを提供します。' },
   { icon: '📺', title: 'ライブワークアウト', desc: '毎日複数回のライブセッションを配信。プロトレーナーと一緒にリアルタイムでトレーニングできます。' },
   { icon: '📊', title: '進捗トラッキング', desc: '体重・体脂肪率・筋肉量の変化をグラフで可視化。30日間のビフォーアフター写真比較機能も搭載。' },
-  { icon: '👥', title: 'コミュニティ', desc: '100万人のFitLifeユーザーと繋がり、互いに励まし合えるコミュニティ機能。チャレンジやランキングも。' },
+  { icon: '👥', title: 'コミュニティ', desc: '記録を見せ合い、互いに励まし合えるコミュニティ機能。チャレンジやランキングも。' },
   { icon: '📶', title: 'オフライン対応', desc: 'インターネット不要で全ワークアウトにアクセス。ジムでも、山の中でも、いつでもどこでもトレーニング可能。' },
 ];
 

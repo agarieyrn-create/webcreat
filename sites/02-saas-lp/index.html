@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIFlow — AI搭載のライティングアシスタント | 文章作成を10倍速く</title>
+<title>AIFlow — メモから伝わる下書きへ｜制作デモ</title>
 <style>
   :root {
     --purple: #6366F1;
@@ -882,6 +882,30 @@
     .cta-buttons .btn { width:100%; justify-content:center; }
   }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--purple:#345847;--purple-dark:#254539;--purple-light:#527561;--violet:#345847;--off-white:#f1f4ee;--grad:#345847;--grad-text:none;--shadow:none;--shadow-lg:none;--border:#d6ddd2}
+.hero{background:#f3f5ef;min-height:auto;text-align:left}
+.hero-bg-circle,.hero-badge-tag,.typewriter-cursor,.preview-glow{display:none!important}
+.hero-title{font-size:clamp(31px,5vw,61px);max-width:15ch;line-height:1.3;letter-spacing:-.04em}
+.hero-badge{border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;letter-spacing:.14em;color:#345847}
+.typewriter-wrap{background:none;color:#345847;-webkit-text-fill-color:currentColor}
+.hero-content{text-align:left}
+.hero-cta{justify-content:flex-start}
+.btn-primary,.pricing-card.featured .btn{background:#345847;color:#fff;box-shadow:none}
+.feature-card,.pricing-card,.testi-card,.faq-item{border-radius:5px;box-shadow:none!important}
+.feature-card::after{display:none}
+@media(max-width:600px){.hero-title{max-width:none}.hero-cta a{white-space:normal}}
+
+</style>
 </head>
 <body>
 
@@ -920,15 +944,11 @@
     <div class="hero-content">
       <div class="hero-badge">
         <span class="hero-badge-tag">NEW</span>
-        GPT-4o powered — 2024年最新モデル搭載
+        プロダクト紹介｜制作デモ
       </div>
-      <h1 class="hero-title">
-        AIで<br>
-        <span class="typewriter-wrap" id="typewriter"><span id="typewriterText"></span><span class="typewriter-cursor"></span></span>
-        を加速する
-      </h1>
+      <h1 class="hero-title">一行から、<br>伝わる下書きへ。</h1><span id="typewriter" hidden><span id="typewriterText"></span><span class="typewriter-cursor"></span></span>
       <p class="hero-subtitle">
-        AIFlowは、ブログ・SNS・メール・プレゼン資料など、あらゆる文章作成を驚異的なスピードで支援するAIライティングアシスタントです。
+        メールや記事の書き出しに迷ったら。メモを入れてたたき台をつくり、自分の言葉で整える。AIFlowはそのための文章ツールです。
       </p>
       <div class="hero-cta">
         <a href="#" class="btn btn-primary">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenHope — 地球の未来を守る環境NPO</title>
+<title>GreenHope — 森を育て、海をきれいに。環境NPO</title>
 <style>
   :root {
     --forest: #2D6A4F;
@@ -562,6 +562,28 @@
   .success-box h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
   .success-box p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--forest:#3d5945;--forest-dark:#263f33;--forest-light:#6d856e;--forest-pale:#dbe7da;--brown:#715945;--sky:#bacbc2;--sky-dark:#4a6a63;--off-white:#f5f1e5}
+.hero-overlay{background:rgba(18,37,26,.1)}
+.hero-content{text-align:left;margin:0 auto;width:min(1080px,100%);padding-inline:clamp(21px,7vw,106px)}
+.hero-title{font-family:"Yu Mincho","Noto Serif JP",Georgia,serif;letter-spacing:.035em;font-weight:600;font-size:clamp(38px,7vw,83px)}
+.hero-badge{color:#edf4e9;background:transparent;border:0;border-bottom:1px solid #c0d0bc;border-radius:0;padding-left:0}
+.hero-btns{justify-content:flex-start}.hero-scroll{display:none}
+.program-card,.campaign-card,.story-card,.stat-card{border-radius:2px;box-shadow:none!important}
+.program-card::before{display:none}
+.btn-hero-primary{background:#e7e8d5;color:#253b2b}
+@media(max-width:560px){.hero-sub br{display:none}.hero-title{font-size:clamp(33px,8vw,57px)}}
+
+</style>
 </head>
 <body>
 
@@ -589,13 +611,13 @@
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <div class="hero-badge">🌿 NPO法人 GreenHope</div>
+    <div class="hero-badge">GREENHOPE｜環境活動の紹介デモ</div>
     <h1 class="hero-title">地球の未来を守る</h1>
     <p class="hero-sub">私たちは、森林保護・海洋保全・気候変動教育を通じて<br>持続可能な地球環境を次世代に残すために活動しています。</p>
-    <p class="hero-impact">これまでに <span class="num">100万本</span>の木を植え、<span class="num">50,000人以上</span>のボランティアと共に地球を守ってきました</p>
+    <p class="hero-impact">苗木を植える。海岸でごみを拾う。地域で続けられる活動から。</p>
     <div class="hero-btns">
-      <button class="btn btn-hero-primary" onclick="openDonateModal()">💚 今すぐ寄付する</button>
-      <a href="#volunteer" class="btn btn-hero-outline">🙋 ボランティアに参加</a>
+      <button class="btn btn-hero-primary" onclick="openDonateModal()">寄付の流れを見る</button>
+      <a href="#volunteer" class="btn btn-hero-outline">ボランティア活動を見る</a>
     </div>
   </div>
   <div class="hero-scroll"><span></span></div>

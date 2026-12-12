@@ -840,6 +840,31 @@
 
   select option { background:var(--navy-mid); }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--navy:#132230;--navy-light:#1b3040;--navy-mid:#223643;--blue:#9bc2d4;--blue-light:#c6e0ed;--blue-glow:transparent;--card-bg:#1b2d3a;--card-border:#45555d;--gray:#c1cdd2}
+#particle-canvas,.hero-glow,.hero-badge-dot,.hero-scroll{display:none!important}
+.hero{position:relative;min-height:min(740px,88svh);text-align:left}
+.hero-content{text-align:left;max-width:1120px;margin-inline:auto;width:100%;padding-inline:clamp(22px,6vw,86px)}
+.hero-title{max-width:13em;line-height:1.32;letter-spacing:-.025em;font-size:clamp(31px,5.9vw,66px)}
+.hero-title .gradient-text{color:#c3e0eb;background:none;-webkit-text-fill-color:currentColor}
+.hero-badge{padding:0 0 8px;border:0;border-bottom:1px solid #a1b8c2;border-radius:0;background:none;color:#dbedf2;box-shadow:none}
+.hero-buttons{justify-content:flex-start}
+.btn-primary,.btn-primary:hover{background:#d4e5ea;color:#172a34;border-color:#d4e5ea}
+.service-card,.team-card,.testimonial-card{border-radius:4px;box-shadow:none!important}
+.service-card::before{display:none}
+@media(max-width:600px){.hero-content{padding-inline:22px}.hero-buttons>*{max-width:100%;white-space:normal}}
+
+.hero{background-image:linear-gradient(90deg,rgba(16,29,41,.95) 2%,rgba(16,29,41,.78) 40%,rgba(16,29,41,.19) 97%),url('images/portfolio/leadersHero-01.webp')}
+</style>
 </head>
 <body>
 
@@ -881,14 +906,9 @@
     <div class="hero-content">
       <div class="hero-badge">
         <span class="hero-badge-dot"></span>
-        2024年 Gartner Magic Quadrant リーダー
+        企業ITコンサルティング｜制作デモ
       </div>
-      <h1 class="hero-title">
-        次世代の<br>
-        <span class="gradient-text">デジタルトランス</span><br>
-        <span class="gradient-text">フォーメーション</span><br>
-        を実現する
-      </h1>
+      <h1 class="hero-title">業務が止まらない<br>IT基盤をつくる。</h1>
       <p class="hero-subtitle">
         TechNova Corpは、クラウドインフラ・AI・サイバーセキュリティ・DevOpsの領域で、
         企業のデジタル戦略を包括的にサポートするITコンサルティング企業です。
@@ -1399,8 +1419,7 @@ function animate() {
   drawLines();
   requestAnimationFrame(animate);
 }
-animate();
-
+// Decorative particle canvas disabled.
 // ===== INTERSECTION OBSERVER REVEAL =====
 const reveals = document.querySelectorAll('.reveal');
 const revealObs = new IntersectionObserver((entries) => {

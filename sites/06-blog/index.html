@@ -943,6 +943,27 @@
     .hero-image { height: 300px; }
   }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--blue:#335d67;--blue-dark:#254751;--blue-light:#426976;--bg:#f8f5ed;--bg3:#eeeae0;--border:#d8d1c4;--nav-bg:#f8f5ed;--text:#1e282f;--text2:#37444a}
+.hero-pattern{display:none}
+.hero-featured,.article-card,.sidebar-card{border-radius:2px;box-shadow:none!important}
+.hero-image::before{background:linear-gradient(0deg,rgba(21,30,34,.87),rgba(21,30,34,.06) 95%)}
+.hero-content-overlay h1{font-family:"Yu Mincho","Noto Serif JP",Georgia,serif;letter-spacing:.01em;font-size:clamp(25px,4vw,47px);line-height:1.33}
+.hero-content-overlay .badge,.hero-label .badge{border-radius:0}.article-badge{border-radius:2px}
+.hero-excerpt{max-width:48ch;line-height:1.62}.article-card:hover{transform:none}
+@media(max-width:580px){.hero-excerpt{display:none}.hero-content-overlay h1{font-size:clamp(21px,6vw,29px)}}
+
+.hero-image{background:#29343b url('images/portfolio/hero-editorial-blog.webp') center 47% / cover no-repeat!important}
+</style>
 </head>
 <body>
 
@@ -959,7 +980,7 @@
         <span>カテゴリー</span> ▾
       </button>
       <div class="nav-dropdown">
-        <a href="#" onclick="filterArticles('AI'); return false;">🤖 AI・機械学習</a>
+        <a href="#" onclick="filterArticles('AI'); return false;">AI・機械学習</a>
         <a href="#" onclick="filterArticles('Web開発'); return false;">💻 Web開発</a>
         <a href="#" onclick="filterArticles('クラウド'); return false;">☁️ クラウド</a>
         <a href="#" onclick="filterArticles('セキュリティ'); return false;">🔐 セキュリティ</a>
@@ -993,11 +1014,11 @@
     <div class="hero-featured">
       <div class="hero-image">
         <div class="hero-pattern"></div>
-        <div class="hero-label"><span class="badge badge-featured">🌟 特集記事</span></div>
+        <div class="hero-label"><span class="badge badge-featured">特集</span></div>
         <div class="hero-content-overlay">
-          <span class="badge badge-ai" style="margin-bottom:0.75rem;display:inline-flex;">🤖 AI・機械学習</span>
-          <h1>GPT-5の登場で変わる開発者の仕事——2025年、AIエンジニアに必要なスキルセットとは</h1>
-          <p class="hero-excerpt">OpenAIが発表したGPT-5は、単なる言語モデルの進化を超え、コーディング支援、設計提案、バグ検出まで行う「AIペアプログラマー」として機能し始めている。本稿では、この技術革新が開発者キャリアに与える影響と、これからのエンジニアに求められるスキルを詳しく解説する。</p>
+          <span class="badge badge-ai" style="margin-bottom:0.75rem;display:inline-flex;">AI・機械学習</span>
+          <h1>AIと書くコードを、チームでどう見直すか</h1>
+          <p class="hero-excerpt">AIが出したコードをそのまま採用しない。設計の意図とテスト観点を残す、チーム開発の読みもの。</p>
           <div class="hero-meta">
             <div class="author-mini">
               <div class="author-avatar-mini">YM</div>
@@ -1006,9 +1027,9 @@
             <span>•</span>
             <span>2025年12月15日</span>
             <span>•</span>
-            <span>⏱ 8分で読める</span>
+            <span>8分で読める</span>
             <span>•</span>
-            <span>❤ 1,284</span>
+            <span>編集部の読みもの</span>
           </div>
         </div>
       </div>

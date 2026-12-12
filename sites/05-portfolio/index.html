@@ -969,6 +969,29 @@
     .nav-links { display: none; }
   }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--black:#1c2428;--near-black:#1c2428;--dark:#233036;--dark2:#2b3b41;--mid:#52656c;--light:#c8d4d2;--pale:#e6eeeb;--coral:#d9b5a0;--coral-light:#edc9af;--coral-dark:#ab7967}
+*,*::before,*::after{cursor:auto!important}.cursor,.cursor-ring,.hero-bg-grid,.hero-number,.type-cursor,.scroll-indicator{display:none!important}
+a,button,[role="button"]{cursor:pointer!important}
+.hero{min-height:70vh}.hero-content{width:min(960px,100%);margin-inline:auto}
+.hero-name{font-family:Georgia,"Yu Mincho",serif;font-weight:400;letter-spacing:-.08em;font-size:clamp(48px,10vw,125px);line-height:.88}
+.hero-name-line{display:inline-block;margin-right:.12em;animation:none;opacity:1;transform:none}
+.hero-eyebrow{letter-spacing:.12em}.hero-eyebrow::before{display:none}
+.hero-role{max-width:33ch;color:#e4eae7}
+.project-card{border-radius:0;box-shadow:none}.project-card:hover{transform:none}
+.btn-primary{background:#e9c3ad;color:#221d18;border-color:#e9c3ad}
+@media(max-width:560px){.hero-name{font-size:clamp(42px,14vw,73px)}.hero-actions{flex-wrap:wrap}}
+
+</style>
 </head>
 <body>
 
@@ -994,13 +1017,13 @@
   <div class="hero-number">YT</div>
   <div class="hero-content">
     <div class="hero-eyebrow">
-      <span>Senior UX/UI Designer — Tokyo & Remote</span>
+      <span>UX / UI DESIGN · SELECTED PROJECTS</span>
     </div>
     <h1 class="hero-name">
       <span class="hero-name-line">Yuki</span>
       <span class="hero-name-line"><span>Tanaka</span></span>
     </h1>
-    <p class="hero-role" id="heroRole"><span id="typeText"></span><span class="type-cursor"></span></p>
+    <p class="hero-role" id="heroRole">迷わず使える画面を設計します。<span id="typeText" hidden></span><span class="type-cursor"></span></p>
     <div class="hero-actions">
       <a href="#work" class="btn btn-primary">View My Work →</a>
       <a href="#contact" class="btn btn-outline">Get In Touch</a>

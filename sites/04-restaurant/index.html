@@ -891,6 +891,28 @@
     .about-values { grid-template-columns: 1fr; }
   }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--red:#703a32;--red-light:#85493f;--red-dark:#492b27;--cream:#f8f0e5;--cream-dark:#eee3d6;--gold:#c8ab82;--gold-light:#e5cea9;--dark:#241c17;--text:#2b231e;--text-light:#65584b}
+.hero-sakura,.hero-scroll,.hero-btn::before{display:none!important}
+.hero-overlay{background:rgba(30,23,18,.18)}
+.hero-content{width:min(1080px,100%);margin:0 auto;text-align:left;padding:0 clamp(25px,7vw,104px)}
+.hero-kanji{font-family:"Yu Mincho","Noto Serif JP",Georgia,serif;letter-spacing:.13em;font-weight:600;line-height:1.2;text-shadow:none;font-size:clamp(44px,8vw,100px)}
+.hero-divider{margin-left:0}.hero-kanji span{color:#fff}
+.hero-btn{background:#eee4d5;color:#36291e;border-radius:0;border-color:#eee4d5}
+.menu-item,.gallery-item,.course-card{border-radius:0;box-shadow:none}
+@media(max-width:540px){.hero-content{padding-inline:22px}}
+
+.hero-bg{background-image:linear-gradient(90deg,rgba(32,24,18,.75),rgba(32,24,18,.19)),url('images/portfolio/sakuraHero-01.webp')}
+</style>
 </head>
 <body>
 
@@ -916,11 +938,11 @@
   <div class="hero-sakura" id="sakura"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <p class="hero-subtitle">Tokyo · Ginza · Since 1998</p>
+    <p class="hero-subtitle">銀座の季節料理｜制作デモ</p>
     <h1 class="hero-kanji">桜<span>厨</span>房</h1>
     <p class="hero-english">Sakura Kitchen</p>
     <div class="hero-divider"></div>
-    <p class="hero-tagline">本物の和の心を、一皿に込めて</p>
+    <p class="hero-tagline">旬のお造りと、炭火で仕上げる一皿。</p>
     <a href="#reservation" class="hero-btn">ご予約はこちら</a>
   </div>
   <div class="hero-scroll">SCROLL</div>

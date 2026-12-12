@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevConf 2026 — Japan's Largest Developer Conference</title>
+<title>DevConf 2026 — 東京のソフトウェア開発者カンファレンス</title>
 <style>
   :root {
     --bg: #0D1117;
@@ -85,7 +85,7 @@
     justify-content: center;
     text-align: center;
     padding: 6rem 2rem 4rem;
-    background-image: linear-gradient(to bottom, rgba(5,5,20,0.85) 0%, rgba(5,5,20,0.7) 100%), url('images/portfolio/tech-05.webp');
+    background-image: linear-gradient(to bottom, rgba(5,5,20,0.85) 0%, rgba(5,5,20,0.7) 100%), url('images/portfolio/hero-editorial-eventlive.webp');
     background-size: cover;
     background-position: center;
   }
@@ -688,6 +688,29 @@
   .success-msg h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
   .success-msg p { color: var(--gray); font-size: 0.9rem; }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--bg:#241e27;--bg2:#332831;--bg3:#40333b;--neon:#e7bd8d;--neon2:#cda273;--gray:#d1c5cc;--border:#66545e;--accent:#efd2b9}
+#bg-canvas,.hero-badge::before{display:none!important}
+.hero{text-align:left;align-items:flex-start;padding-left:clamp(24px,9vw,132px);padding-right:24px}
+.hero-title{font-family:Georgia,"Yu Mincho",serif;font-size:clamp(53px,13vw,144px);font-weight:400;letter-spacing:-.07em;text-shadow:none}
+.hero-badge{color:#f8e4c8;background:transparent;border:0;border-bottom:1px solid #e7bd8d;border-radius:0;padding-left:0}
+.hero-year{text-shadow:none}.hero-btns,.hero-meta{justify-content:flex-start}
+.btn-primary,.btn-primary:hover{background:#e9bf95;color:#291d26;border-color:#e9bf95;box-shadow:none}
+.speaker-card,.ticket-card,.cd-block{border-radius:4px;box-shadow:none!important}
+@media(max-width:610px){.hero-meta{gap:.8rem}.hero-title{line-height:1.05}}
+
+.countdown{display:none}.hero-year{font-family:Georgia,serif}.hero-sub{max-width:34ch}
+.hero{background-image:linear-gradient(90deg,rgba(24,17,23,.9),rgba(24,17,23,.36)),url('images/portfolio/hero-editorial-eventlive.webp')}
+</style>
 </head>
 <body>
 
@@ -707,11 +730,11 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">LIVE — SEPTEMBER 15–16, 2026 · TOKYO</div>
+  <div class="hero-badge">TOKYO / SEPT 15–16 · イベント制作デモ</div>
   <h1 class="hero-title"><span class="green">Dev</span>Conf</h1>
   <div class="hero-year">// 2026</div>
-  <p class="hero-sub">Japan's Largest Developer Conference</p>
-  <p class="hero-tagline">Join <span class="accent">5,000+</span> Developers. Build the Future.</p>
+  <p class="hero-sub">ソフトウェア開発者のためのイベントデモ</p>
+  <p class="hero-tagline">現場の実装を持ち寄る、講演とワークショップの2日間。</p>
   <div class="countdown">
     <div class="cd-block"><div class="cd-num" id="cd-days">000</div><div class="cd-label">Days</div></div>
     <div class="cd-block"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
@@ -726,7 +749,7 @@
     <div class="hero-meta-item"><span class="icon">📍</span> 東京国際フォーラム</div>
     <div class="hero-meta-item"><span class="icon">🗓️</span> 2026.09.15 – 16</div>
     <div class="hero-meta-item"><span class="icon">🎤</span> 60+ Speakers</div>
-    <div class="hero-meta-item"><span class="icon">⚡</span> 5,000+ Attendees</div>
+    <div class="hero-meta-item">講演とワークショップ</div>
   </div>
 </section>
 
@@ -984,8 +1007,7 @@ function animCanvas() {
   });
   requestAnimationFrame(animCanvas);
 }
-animCanvas();
-
+// Decorative particle canvas disabled.
 // ---- COUNTDOWN ----
 function updateCountdown() {
   const target = new Date('2026-09-15T09:00:00+09:00').getTime();

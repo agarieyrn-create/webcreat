@@ -1,364 +1,41 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WebCreat — AIウェブ制作ポートフォリオ</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0a0f;
-      --surface: #13131a;
-      --border: #1e1e2e;
-      --accent: #7c3aed;
-      --accent-light: #a78bfa;
-      --text: #e2e8f0;
-      --text-muted: #64748b;
-      --gradient: linear-gradient(135deg, #7c3aed, #2563eb);
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    header {
-      text-align: center;
-      padding: 80px 24px 60px;
-      background: radial-gradient(ellipse at top, #1a0a3e 0%, var(--bg) 70%);
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(124, 58, 237, 0.2);
-      border: 1px solid rgba(124, 58, 237, 0.4);
-      color: var(--accent-light);
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      margin-bottom: 20px;
-      letter-spacing: 0.05em;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 16px;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      margin-top: 40px;
-      flex-wrap: wrap;
-    }
-
-    .stat {
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 2rem;
-      font-weight: 800;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      display: block;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
-    }
-
-    .card-thumb {
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card-thumb::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: inherit;
-      opacity: 0.15;
-    }
-
-    .card-body {
-      padding: 20px;
-    }
-
-    .card-number {
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .card-genre {
-      font-size: 0.8rem;
-      color: var(--accent-light);
-      margin-bottom: 10px;
-    }
-
-    .card-features {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .card-features li {
-      background: rgba(124, 58, 237, 0.1);
-      border: 1px solid rgba(124, 58, 237, 0.2);
-      color: var(--text-muted);
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 32px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    footer a {
-      color: var(--accent-light);
-      text-decoration: none;
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="badge">AI Web制作エージェントチーム</div>
-  <h1>WebCreat Portfolio</h1>
-  <p>5つのAIエージェントが協力して自動生成した10種類のウェブサイト</p>
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-number">10</div>
-      <div class="stat-label">制作サイト</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">5</div>
-      <div class="stat-label">AIエージェント</div>
-    </div>
-    <div class="stat">
-      <div class="stat-number">100%</div>
-      <div class="stat-label">Vanilla JS</div>
-    </div>
-  </div>
-</header>
-
-<main>
-  <div class="grid">
-
-    <a class="card" href="sites/01-corporate/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0f172a, #1e3a5f);">🏢</div>
-      <div class="card-body">
-        <div class="card-number">01</div>
-        <div class="card-title">TechNova Corp</div>
-        <div class="card-genre">企業コーポレートサイト</div>
-        <ul class="card-features">
-          <li>パーティクル背景</li>
-          <li>カウンター</li>
-          <li>お問い合わせフォーム</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/02-saas-lp/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0d1117, #1a2744);">🤖</div>
-      <div class="card-body">
-        <div class="card-number">02</div>
-        <div class="card-title">AIFlow</div>
-        <div class="card-genre">SaaSランディングページ</div>
-        <ul class="card-features">
-          <li>タイプライター</li>
-          <li>料金比較</li>
-          <li>FAQアコーディオン</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/03-ecommerce/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #1a0a0a, #3d1515);">👗</div>
-      <div class="card-body">
-        <div class="card-number">03</div>
-        <div class="card-title">LUXE</div>
-        <div class="card-genre">ファッションECサイト</div>
-        <ul class="card-features">
-          <li>カート機能</li>
-          <li>フィルター</li>
-          <li>商品モーダル</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/04-restaurant/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0a1a0a, #1a3a1a);">🌸</div>
-      <div class="card-body">
-        <div class="card-number">04</div>
-        <div class="card-title">Sakura Kitchen</div>
-        <div class="card-genre">レストランサイト</div>
-        <ul class="card-features">
-          <li>タブメニュー</li>
-          <li>予約フォーム</li>
-          <li>ギャラリー</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/05-portfolio/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0a0a1a, #1a1040);">✨</div>
-      <div class="card-body">
-        <div class="card-number">05</div>
-        <div class="card-title">Yuki Creative</div>
-        <div class="card-genre">クリエイターポートフォリオ</div>
-        <ul class="card-features">
-          <li>カスタムカーソル</li>
-          <li>ケーススタディ</li>
-          <li>スキルバー</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/06-blog/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0a0f1a, #0d2035);">📝</div>
-      <div class="card-body">
-        <div class="card-number">06</div>
-        <div class="card-title">TechInsight</div>
-        <div class="card-genre">テックブログ</div>
-        <ul class="card-features">
-          <li>ダークモード</li>
-          <li>リアルタイム検索</li>
-          <li>カテゴリフィルター</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/07-event/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0f0a1a, #1e0a3a);">🎤</div>
-      <div class="card-body">
-        <div class="card-number">07</div>
-        <div class="card-title">DevConf 2026</div>
-        <div class="card-genre">カンファレンスサイト</div>
-        <ul class="card-features">
-          <li>カウントダウン</li>
-          <li>チケット購入</li>
-          <li>スケジュール</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/08-nonprofit/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0a1a0f, #0d3020);">🌿</div>
-      <div class="card-body">
-        <div class="card-number">08</div>
-        <div class="card-title">GreenHope</div>
-        <div class="card-genre">NPO寄付サイト</div>
-        <ul class="card-features">
-          <li>寄付モーダル</li>
-          <li>進捗バー</li>
-          <li>ボランティア登録</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/09-real-estate/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #0a0f1a, #132040);">🏠</div>
-      <div class="card-body">
-        <div class="card-number">09</div>
-        <div class="card-title">HouseFind</div>
-        <div class="card-genre">不動産検索サイト</div>
-        <ul class="card-features">
-          <li>物件フィルター</li>
-          <li>お気に入り</li>
-          <li>詳細モーダル</li>
-        </ul>
-      </div>
-    </a>
-
-    <a class="card" href="sites/10-fitness/index.html">
-      <div class="card-thumb" style="background: linear-gradient(135deg, #1a0a0a, #3a1a00);">💪</div>
-      <div class="card-body">
-        <div class="card-number">10</div>
-        <div class="card-title">FitLife</div>
-        <div class="card-genre">フィットネスアプリLP</div>
-        <ul class="card-features">
-          <li>カルーセル</li>
-          <li>料金トグル</li>
-          <li>スマホモックアップ</li>
-        </ul>
-      </div>
-    </a>
-
-  </div>
-</main>
-
-<footer>
-  <p>Built with <a href="https://github.com/agarieyrn-create/webcreat">WebCreat Agent System</a> — 5 AI Agents × Claude claude-opus-4-6</p>
-</footer>
-
-</body>
-</html>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebCreat｜業種で見るWeb制作デモ</title><meta name="description" content="実在しない設定で、Webサイトのデザインと操作を試せる10作品。">
+<style>
+:root{--paper:#f5f2e9;--ink:#202b2b;--sub:#4f605d;--line:#bfc6ba;--accent:#813e2d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:1110px;margin:auto;padding:0 clamp(18px,4vw,46px)}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+header{padding:clamp(25px,6vw,75px) 0 20px}.label{display:flex;justify-content:space-between;gap:1rem;border-top:2px solid var(--ink);padding-top:11px;color:var(--sub);font-size:.75rem;letter-spacing:.13em;font-weight:700}
+h1,h2{font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif;font-weight:600}h1{font-size:clamp(2rem,7vw,5rem);letter-spacing:-.08em;margin:.62em 0 .14em;line-height:1.14}header p{max-width:45em;margin:.7em 0 1em;color:var(--sub)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding:.4rem 0 1rem}nav a{padding:.45em 0;text-decoration:none;border-bottom:1px solid var(--line);font-size:.86rem;font-weight:700}nav a:hover{color:var(--accent);border-color:var(--accent)}
+section{margin:2.3rem 0 3.8rem;scroll-margin-top:1rem}h2{border-bottom:1px solid var(--ink);font-size:clamp(1.31rem,3vw,1.9rem);padding:0 0 .55rem;margin:0 0 1rem}.n{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.1em;color:var(--accent);margin-right:.6rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.7rem 1.2rem}.tile{min-width:0;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.tile a{text-decoration:none}.tile a:hover .name{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.tile img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block;background:#e3e5dc;border:1px solid var(--line)}
+.tag{font-size:.72rem;letter-spacing:.08em;color:var(--accent);margin:.6rem 0 .1rem;font-weight:700}.name{font-family:Georgia,"Yu Mincho",serif;font-weight:600;font-size:clamp(1.2rem,2.3vw,1.62rem);line-height:1.1;margin:.24rem 0}.summary{color:var(--sub);font-size:.88rem;line-height:1.55;margin:.5rem 0 0}
+footer{padding:1.3rem 0 2.8rem;border-top:1px solid var(--line);color:var(--sub);font-size:.83rem}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:435px){.grid{grid-template-columns:1fr;gap:1rem}.tile a{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:12px}.tile img{height:100%;aspect-ratio:1.1;object-fit:cover}.tag{margin-top:0}.summary{font-size:.795rem}.name{font-size:1.2rem}section{margin:1.4rem 0 2.2rem}}
+</style></head><body><div class="wrap">
+<header><div class="label"><span>WEB CREAT / SELECTED DEMOS</span><a href="https://agarieyrn-create.github.io/">制作実績の一覧</a></div><h1>Webデザイン、<br>10の制作例。</h1><p>会社の紹介、店舗への案内、使って確かめる商品一覧。用途の違う10サイトを、業種から見比べられます。</p>
+<nav aria-label="業種から探す">
+<a href="#genre-01">会社・サービス</a>
+<a href="#genre-02">店舗・暮らし</a>
+<a href="#genre-03">情報発信・イベント</a>
+</nav></header><main>
+<section id="genre-01" aria-labelledby="heading-01"><h2 id="heading-01"><span class="n">01</span>会社・サービス</h2><div class="grid">
+<article class="tile"><a href="sites/01-corporate/index.html"><img src="sites/01-corporate/images/portfolio/leadersHero-01.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">企業サイト</p><h3 class="name">TechNova Corp</h3><p class="summary">クラウドやAIに関わる支援内容と、担当チームを紹介。</p></div></a></article>
+<article class="tile"><a href="sites/02-saas-lp/index.html"><img src="sites/02-saas-lp/images/portfolio/techmore-01.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">SaaSの紹介LP</p><h3 class="name">AIFlow</h3><p class="summary">メモから下書きをつくる文章ツール。料金と導入の流れを確認。</p></div></a></article>
+<article class="tile"><a href="sites/03-ecommerce/index.html"><img src="sites/03-ecommerce/images/portfolio/hero-editorial-fashion.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">ファッションEC</p><h3 class="name">LUXE</h3><p class="summary">冬の衣服を素材から選ぶ。商品詳細とカートの操作ができる。</p></div></a></article>
+<article class="tile"><a href="sites/05-portfolio/index.html"><img src="sites/05-portfolio/images/portfolio/projects-03.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">制作ポートフォリオ</p><h3 class="name">Yuki Tanaka</h3><p class="summary">仕事の進め方と、6つのUIデザイン事例。</p></div></a></article>
+</div></section>
+<section id="genre-02" aria-labelledby="heading-02"><h2 id="heading-02"><span class="n">02</span>店舗・暮らし</h2><div class="grid">
+<article class="tile"><a href="sites/04-restaurant/index.html"><img src="sites/04-restaurant/images/portfolio/sakuraHero-01.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">和食店サイト</p><h3 class="name">Sakura Kitchen</h3><p class="summary">旬の献立、席の雰囲気、予約の流れ。</p></div></a></article>
+<article class="tile"><a href="sites/09-real-estate/index.html"><img src="sites/09-real-estate/images/portfolio/hero-editorial-house.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">不動産サイト</p><h3 class="name">HouseFind</h3><p class="summary">東京の架空物件を、エリアや家賃から検索。</p></div></a></article>
+<article class="tile"><a href="sites/10-fitness/index.html"><img src="sites/10-fitness/images/portfolio/fitHero-01.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">フィットネスアプリのLP</p><h3 class="name">FitLife</h3><p class="summary">運動を時間や難しさで選べるアプリの紹介。</p></div></a></article>
+</div></section>
+<section id="genre-03" aria-labelledby="heading-03"><h2 id="heading-03"><span class="n">03</span>情報発信・イベント</h2><div class="grid">
+<article class="tile"><a href="sites/06-blog/index.html"><img src="sites/06-blog/images/portfolio/hero-editorial-blog.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">技術メディア</p><h3 class="name">TechInsight</h3><p class="summary">特集と技術記事を、カテゴリや検索から読む。</p></div></a></article>
+<article class="tile"><a href="sites/07-event/index.html"><img src="sites/07-event/images/portfolio/hero-editorial-eventlive.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">技術イベント</p><h3 class="name">DevConf</h3><p class="summary">登壇者とセッション、参加方法を一つのページに。</p></div></a></article>
+<article class="tile"><a href="sites/08-nonprofit/index.html"><img src="sites/08-nonprofit/images/portfolio/ngo_scene-02.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><div><p class="tag">NPOの活動紹介</p><h3 class="name">GreenHope</h3><p class="summary">植林と海岸清掃の写真から、支援の流れへ。</p></div></a></article>
+</div></section>
+</main><footer>掲載内容・人物・物件・団体などは制作デモの設定です。写真はAI生成イメージです。<br><a href="https://github.com/agarieyrn-create/webcreat">制作プロジェクトのソース</a></footer></div></body></html>

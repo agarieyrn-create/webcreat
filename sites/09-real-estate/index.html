@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HouseFind — 日本最大の不動産物件検索サイト</title>
+<title>HouseFind — 東京の物件検索｜制作デモ</title>
 <style>
   :root {
     --navy: #1E3A5F;
@@ -268,6 +268,28 @@
   .saved-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
   .saved-empty { text-align: center; padding: 2rem; color: var(--gray); font-size: 0.9rem; }
 </style>
+<style id="site-editorial-polish">
+
+html{scroll-padding-top:85px}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none}
+.demo-photo-note{max-width:65ch;line-height:1.65}
+@media(max-width:580px){h1,h2{overflow-wrap:anywhere}.hero{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+:root{--navy:#364b40;--navy-dark:#293931;--navy-light:#4c6252;--orange:#b47856;--orange-dark:#88523c;--off-white:#f7f4ed;--border:#d9d5c9;--card-shadow:none}
+.hero{background:#394c40}.hero::before{background:none}
+.hero-inner{text-align:left}
+.hero-title{font-family:"Yu Mincho","Noto Serif JP",Georgia,serif;font-size:clamp(30px,6vw,60px);letter-spacing:.01em;font-weight:600;text-shadow:none}
+.hero-title span{color:#f1dcc4}.hero-label{background:none;border:0;border-bottom:1px solid #ddc9b2;border-radius:0;padding-left:0}
+.hero-stats{justify-content:flex-start}
+.search-box,.property-card,.agent-card{border-radius:4px;box-shadow:none!important}
+.property-card:hover{transform:none}
+
+.hero-stats{display:none}
+.hero{background:linear-gradient(90deg,rgba(22,32,24,.91),rgba(22,32,24,.27)),url('images/portfolio/hero-editorial-house.webp') center 62% / cover no-repeat}
+</style>
 </head>
 <body>
 
@@ -289,9 +311,9 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <div class="hero-label">Japan's Modern Property Platform</div>
-    <h1 class="hero-title">理想の家を、<span>見つけよう</span></h1>
-    <p class="hero-sub">300,000件以上の物件から、あなたにぴったりの一軒を</p>
+    <div class="hero-label">東京の賃貸・住宅情報｜検索デモ</div>
+    <h1 class="hero-title">東京の住まいを、<span>条件から探す。</span></h1>
+    <p class="hero-sub">エリア・家賃・間取りで物件を絞り込めます。表示される物件は架空のサンプルです。</p>
     <div class="search-box">
       <div class="search-tabs">
         <button class="search-tab active">賃貸</button>
