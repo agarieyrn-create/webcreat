@@ -289,6 +289,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
 .hero-stats{display:none}
 .hero{background:linear-gradient(90deg,rgba(22,32,24,.91),rgba(22,32,24,.27)),url('images/portfolio/hero-editorial-house.webp') center 62% / cover no-repeat}
+@media(max-width:760px){.nav-links,.btn-nav-login{display:none}.btn-nav-register{white-space:nowrap}.filter-panel{display:none}}
 </style>
 </head>
 <body>
@@ -516,18 +517,18 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <script>
 // ---- PROPERTY DATA ----
 const properties = [
-  { id:1, type:'マンション', area:'渋谷区', station:'渋谷駅', walk:5, price:'18.5万', priceNum:185000, rooms:'2LDK', size:65, age:3, badges:['オートロック','ペット可','宅配BOX'], img:'images/portfolio/places1-01.webp', name:'グランドマークス渋谷', address:'渋谷区渋谷2-15-1', floor:'9F', nearby:['スーパー 徒歩3分','コンビニ 徒歩1分','病院 徒歩8分'] },
-  { id:2, type:'一戸建て', area:'世田谷区', station:'三軒茶屋駅', walk:8, price:'28万', priceNum:280000, rooms:'4LDK', size:110, age:8, badges:['駐車場','庭付き','南向き'], img:'images/portfolio/places1-02.webp', name:'世田谷ヒルズ', address:'世田谷区太子堂3-10', floor:'2F', nearby:['公園 徒歩5分','小学校 徒歩7分','スーパー 徒歩4分'] },
-  { id:3, type:'マンション', area:'新宿区', station:'新宿駅', walk:6, price:'12万', priceNum:120000, rooms:'1LDK', size:42, age:12, badges:['オートロック','宅配BOX'], img:'images/portfolio/places1-03.webp', name:'アーバンコート新宿', address:'新宿区西新宿1-2-3', floor:'5F', nearby:['コンビニ 徒歩2分','薬局 徒歩5分','ジム 徒歩10分'] },
-  { id:4, type:'マンション', area:'港区', station:'六本木駅', walk:3, price:'32万', priceNum:320000, rooms:'3LDK', size:90, age:2, badges:['コンシェルジュ','フィットネス','タワー'], img:'images/portfolio/places1-04.webp', name:'ザ・タワー六本木', address:'港区六本木3-5-2', floor:'28F', nearby:['レストラン 多数','コンビニ 徒歩1分','病院 徒歩5分'] },
-  { id:5, type:'一戸建て', area:'目黒区', station:'中目黒駅', walk:10, price:'22万', priceNum:220000, rooms:'3LDK', size:85, age:15, badges:['庭付き','駐車場','ペット可'], img:'images/portfolio/places1-05.webp', name:'目黒ガーデンハウス', address:'目黒区上目黒2-8-12', floor:'1F', nearby:['目黒川 徒歩3分','スーパー 徒歩6分','保育園 徒歩5分'] },
-  { id:6, type:'マンション', area:'品川区', station:'品川駅', walk:7, price:'14万', priceNum:140000, rooms:'2LDK', size:58, age:5, badges:['オートロック','ペット可','駅近'], img:'images/portfolio/places1-06.webp', name:'パークハイム品川', address:'品川区高輪4-3-7', floor:'7F', nearby:['コンビニ 徒歩3分','スーパー 徒歩8分'] },
-  { id:7, type:'マンション', area:'渋谷区', station:'恵比寿駅', walk:4, price:'25万', priceNum:250000, rooms:'2LDK', size:72, age:1, badges:['新築','オートロック','宅配BOX','EV'], img:'images/portfolio/places2-01.webp', name:'レジデンス恵比寿', address:'渋谷区恵比寿1-10-3', floor:'12F', nearby:['恵比寿ガーデン 徒歩5分','スーパー 徒歩4分'] },
-  { id:8, type:'一戸建て', area:'世田谷区', station:'用賀駅', walk:6, price:'35万', priceNum:350000, rooms:'4LDK', size:130, age:0, badges:['新築','駐車場2台','太陽光','ZEH'], img:'images/portfolio/places2-02.webp', name:'世田谷新築邸宅', address:'世田谷区用賀2-15', floor:'2F', nearby:['砧公園 徒歩10分','小学校 徒歩8分'] },
-  { id:9, type:'マンション', area:'新宿区', station:'四谷三丁目駅', walk:2, price:'16万', priceNum:160000, rooms:'1LDK', size:48, age:7, badges:['オートロック','浴室乾燥機'], img:'images/portfolio/places2-03.webp', name:'コンフォート四谷', address:'新宿区四谷3-11-5', floor:'4F', nearby:['スーパー 徒歩5分','コンビニ 徒歩2分'] },
-  { id:10, type:'マンション', area:'目黒区', station:'学芸大学駅', walk:8, price:'20万', priceNum:200000, rooms:'3LDK', size:78, age:6, badges:['ペット可','オートロック','宅配BOX'], img:'images/portfolio/places2-04.webp', name:'グリーンコート学芸大', address:'目黒区鷹番3-2-8', floor:'3F', nearby:['公園 徒歩7分','スーパー 徒歩5分','学校 徒歩10分'] },
-  { id:11, type:'マンション', area:'港区', station:'麻布十番駅', walk:3, price:'28万', priceNum:280000, rooms:'2LDK', size:68, age:4, badges:['タワー','コンシェルジュ','眺望良好'], img:'images/portfolio/places2-05.webp', name:'パークタワー麻布', address:'港区麻布十番2-3-1', floor:'18F', nearby:['麻布十番商店街 徒歩2分','スーパー 徒歩5分'] },
-  { id:12, type:'一戸建て', area:'品川区', station:'大崎駅', walk:12, price:'24万', priceNum:240000, rooms:'3LDK', size:95, age:10, badges:['駐車場','ペット可','庭付き'], img:'images/portfolio/places2-06.webp', name:'大崎ファミリーハウス', address:'品川区大崎4-5-12', floor:'2F', nearby:['スーパー 徒歩6分','公園 徒歩8分','保育園 徒歩5分'] },
+  { id:1, type:'マンション', area:'渋谷区', station:'渋谷駅', walk:5, price:'18.5万', priceNum:185000, rooms:'2LDK', size:65, age:3, badges:['オートロック','ペット可','宅配BOX'], img:'images/portfolio/places1-01.webp', name:'グランドマークス渋谷', address:'渋谷区渋谷2丁目', floor:'9F', nearby:['スーパー 徒歩3分','コンビニ 徒歩1分','病院 徒歩8分'] },
+  { id:2, type:'一戸建て', area:'世田谷区', station:'三軒茶屋駅', walk:8, price:'28万', priceNum:280000, rooms:'4LDK', size:110, age:8, badges:['駐車場','庭付き','南向き'], img:'images/portfolio/places1-02.webp', name:'世田谷ヒルズ', address:'世田谷区太子堂3丁目', floor:'2F', nearby:['公園 徒歩5分','小学校 徒歩7分','スーパー 徒歩4分'] },
+  { id:3, type:'マンション', area:'新宿区', station:'新宿駅', walk:6, price:'12万', priceNum:120000, rooms:'1LDK', size:42, age:12, badges:['オートロック','宅配BOX'], img:'images/portfolio/places1-03.webp', name:'アーバンコート新宿', address:'新宿区西新宿1丁目', floor:'5F', nearby:['コンビニ 徒歩2分','薬局 徒歩5分','ジム 徒歩10分'] },
+  { id:4, type:'マンション', area:'港区', station:'六本木駅', walk:3, price:'32万', priceNum:320000, rooms:'3LDK', size:90, age:2, badges:['コンシェルジュ','フィットネス','タワー'], img:'images/portfolio/places1-04.webp', name:'ザ・タワー六本木', address:'港区六本木3丁目', floor:'28F', nearby:['レストラン 多数','コンビニ 徒歩1分','病院 徒歩5分'] },
+  { id:5, type:'一戸建て', area:'目黒区', station:'中目黒駅', walk:10, price:'22万', priceNum:220000, rooms:'3LDK', size:85, age:15, badges:['庭付き','駐車場','ペット可'], img:'images/portfolio/places1-05.webp', name:'目黒ガーデンハウス', address:'目黒区上目黒2丁目', floor:'1F', nearby:['目黒川 徒歩3分','スーパー 徒歩6分','保育園 徒歩5分'] },
+  { id:6, type:'マンション', area:'品川区', station:'品川駅', walk:7, price:'14万', priceNum:140000, rooms:'2LDK', size:58, age:5, badges:['オートロック','ペット可','駅近'], img:'images/portfolio/places1-06.webp', name:'パークハイム品川', address:'品川区高輪4丁目', floor:'7F', nearby:['コンビニ 徒歩3分','スーパー 徒歩8分'] },
+  { id:7, type:'マンション', area:'渋谷区', station:'恵比寿駅', walk:4, price:'25万', priceNum:250000, rooms:'2LDK', size:72, age:1, badges:['新築','オートロック','宅配BOX','EV'], img:'images/portfolio/places2-01.webp', name:'レジデンス恵比寿', address:'渋谷区恵比寿1丁目', floor:'12F', nearby:['恵比寿ガーデン 徒歩5分','スーパー 徒歩4分'] },
+  { id:8, type:'一戸建て', area:'世田谷区', station:'用賀駅', walk:6, price:'35万', priceNum:350000, rooms:'4LDK', size:130, age:0, badges:['新築','駐車場2台','太陽光','ZEH'], img:'images/portfolio/places2-02.webp', name:'世田谷新築邸宅', address:'世田谷区用賀2丁目', floor:'2F', nearby:['砧公園 徒歩10分','小学校 徒歩8分'] },
+  { id:9, type:'マンション', area:'新宿区', station:'四谷三丁目駅', walk:2, price:'16万', priceNum:160000, rooms:'1LDK', size:48, age:7, badges:['オートロック','浴室乾燥機'], img:'images/portfolio/places2-03.webp', name:'コンフォート四谷', address:'新宿区四谷3丁目', floor:'4F', nearby:['スーパー 徒歩5分','コンビニ 徒歩2分'] },
+  { id:10, type:'マンション', area:'目黒区', station:'学芸大学駅', walk:8, price:'20万', priceNum:200000, rooms:'3LDK', size:78, age:6, badges:['ペット可','オートロック','宅配BOX'], img:'images/portfolio/places2-04.webp', name:'グリーンコート学芸大', address:'目黒区鷹番3丁目', floor:'3F', nearby:['公園 徒歩7分','スーパー 徒歩5分','学校 徒歩10分'] },
+  { id:11, type:'マンション', area:'港区', station:'麻布十番駅', walk:3, price:'28万', priceNum:280000, rooms:'2LDK', size:68, age:4, badges:['タワー','コンシェルジュ','眺望良好'], img:'images/portfolio/places2-05.webp', name:'パークタワー麻布', address:'港区麻布十番2丁目', floor:'18F', nearby:['麻布十番商店街 徒歩2分','スーパー 徒歩5分'] },
+  { id:12, type:'一戸建て', area:'品川区', station:'大崎駅', walk:12, price:'24万', priceNum:240000, rooms:'3LDK', size:95, age:10, badges:['駐車場','ペット可','庭付き'], img:'images/portfolio/places2-06.webp', name:'大崎ファミリーハウス', address:'品川区大崎4丁目', floor:'2F', nearby:['スーパー 徒歩6分','公園 徒歩8分','保育園 徒歩5分'] },
 ];
 
 const agents = [
@@ -567,7 +568,7 @@ function renderProperties(props, containerId = 'property-grid') {
         <div class="prop-specs">
           <span class="prop-spec">${p.rooms}</span>
           <span class="prop-spec">${p.size}㎡</span>
-          <span class="prop-spec">築${p.age === 0 ? '新築' : p.age + '年'}</span>
+          <span class="prop-spec">${p.age === 0 ? '新築' : '築' + p.age + '年'}</span>
         </div>
         <div class="prop-badges">${p.badges.map(b => `<span class="prop-badge">${b}</span>`).join('')}</div>
         <button class="btn-detail">詳細を見る →</button>
@@ -740,7 +741,7 @@ function openPropModal(id) {
       <div class="modal-specs-grid">
         <div class="modal-spec"><div class="val">${p.rooms}</div><div class="lbl">間取り</div></div>
         <div class="modal-spec"><div class="val">${p.size}㎡</div><div class="lbl">専有面積</div></div>
-        <div class="modal-spec"><div class="val">築${p.age === 0 ? '新築' : p.age + '年'}</div><div class="lbl">築年数</div></div>
+        <div class="modal-spec"><div class="val">${p.age === 0 ? '新築' : '築' + p.age + '年'}</div><div class="lbl">築年数</div></div>
         <div class="modal-spec"><div class="val">${p.floor}</div><div class="lbl">階数</div></div>
       </div>
       <div class="prop-badges" style="margin-bottom:1rem;">${p.badges.map(b => `<span class="prop-badge">${b}</span>`).join('')}</div>

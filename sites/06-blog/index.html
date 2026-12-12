@@ -960,6 +960,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 .hero-content-overlay h1{font-family:"Yu Mincho","Noto Serif JP",Georgia,serif;letter-spacing:.01em;font-size:clamp(25px,4vw,47px);line-height:1.33}
 .hero-content-overlay .badge,.hero-label .badge{border-radius:0}.article-badge{border-radius:2px}
 .hero-excerpt{max-width:48ch;line-height:1.62}.article-card:hover{transform:none}
+/* phone & tone fixes */
+.hero-meta{flex-wrap:wrap;row-gap:.35rem}.hero-meta>*{white-space:nowrap}
+.filter-btn,.badge{border-radius:3px}
+.author-avatar-mini{background:var(--blue)}
+.badge-ai{background:#5b4a6e}.badge-web{background:#3f6b55}.badge-cloud{background:#3d6572}.badge-security{background:#8a4a42}.badge-career{background:#8a6a3a}
+@media(max-width:580px){.hero-meta{gap:.6rem}.hero-meta>span:nth-of-type(n+3){display:none}}
 @media(max-width:580px){.hero-excerpt{display:none}.hero-content-overlay h1{font-size:clamp(21px,6vw,29px)}}
 
 .hero-image{background:#29343b url('images/portfolio/hero-editorial-blog.webp') center 47% / cover no-repeat!important}
@@ -1099,7 +1105,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     <div class="sidebar-card">
       <div class="sidebar-card-header">ニュースレター</div>
       <div class="sidebar-card-body">
-        <p class="newsletter-desc">毎週月曜日、厳選したテックニュースをお届けします。読者数 18,000人突破！</p>
+        <p class="newsletter-desc">毎週月曜日に、その週に読んでおきたい記事をまとめてお届けします。</p>
         <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
           <input type="email" class="newsletter-input" placeholder="your@email.com" required>
           <button type="submit" class="btn-subscribe">無料で購読する</button>
@@ -1199,7 +1205,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 TechInsight. All rights reserved.</span>
+      <span>© 2026 TechInsight. All rights reserved.</span>
       
     </div>
   </div>
@@ -1208,14 +1214,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
 <script>
   // ===== DATA =====
-  const avatarColors = [
-    'linear-gradient(135deg,#3B82F6,#7C3AED)',
-    'linear-gradient(135deg,#059669,#0891B2)',
-    'linear-gradient(135deg,#DC2626,#D97706)',
-    'linear-gradient(135deg,#7C3AED,#EC4899)',
-    'linear-gradient(135deg,#0891B2,#3B82F6)',
-    'linear-gradient(135deg,#D97706,#059669)',
-  ];
+  const avatarColors = ['#335d67','#6b5a45','#4f6b55','#7a4f4f','#4a5a72','#6d6456'];
 
   const articleImages = [
     'linear-gradient(135deg,#1a1a3a,#1e3a5f,#1d4ed8)',

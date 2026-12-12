@@ -581,6 +581,8 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 .program-card,.campaign-card,.story-card,.stat-card{border-radius:2px;box-shadow:none!important}
 .program-card::before{display:none}
 .btn-hero-primary{background:#e7e8d5;color:#253b2b}
+@media(max-width:600px){.stat-num{font-size:1.55rem;white-space:nowrap}}
+@media(max-width:760px){nav{padding:0 1rem}.nav-links li:not(:last-child){display:none}}
 @media(max-width:560px){.hero-sub br{display:none}.hero-title{font-size:clamp(33px,8vw,57px)}}
 
 </style>
@@ -627,12 +629,12 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <section class="stats-section" id="impact">
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-num" data-target="1000000" data-suffix="万本">0</div>
+      <div class="stat-num" data-target="100" data-suffix="万本">0</div>
       <div class="stat-label">植林した木の本数</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" data-target="50" data-suffix="の生態系">0</div>
-      <div class="stat-label">保護した生態系</div>
+      <div class="stat-num" data-target="50" data-suffix="か所">0</div>
+      <div class="stat-label">守っている森と海辺</div>
     </div>
     <div class="stat-card">
       <div class="stat-num" data-target="50000" data-suffix="人">0</div>
