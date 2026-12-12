@@ -85,7 +85,7 @@
     justify-content: center;
     text-align: center;
     padding: 6rem 2rem 4rem;
-    background-image: linear-gradient(to bottom, rgba(5,5,20,0.85) 0%, rgba(5,5,20,0.7) 100%), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80&fit=crop');
+    background-image: linear-gradient(to bottom, rgba(5,5,20,0.85) 0%, rgba(5,5,20,0.7) 100%), url('images/portfolio/tech-05.webp');
     background-size: cover;
     background-position: center;
   }
@@ -738,6 +738,7 @@
       <h2 class="section-title">World-Class Speakers</h2>
       <p class="section-sub">Industry leaders and open source legends sharing cutting-edge insights</p>
     </div>
+    <p style="text-align:center;margin:0 auto 1.5rem;max-width:46ch">登壇者・所属はデモの設定です。実在組織の登壇や協賛を示すものではありません。写真はAI生成イメージです。</p>
     <div class="speakers-grid" id="speakers-grid"></div>
   </div>
 </section>
@@ -879,6 +880,7 @@
       </div>
     </div>
   </div>
+  <p class="demo-photo-note" style="font-size:.8rem;line-height:1.7;opacity:.8;margin:.75rem auto 0;max-width:56ch">掲載写真はAI生成によるイメージです。このページは架空の制作デモです。</p>
 </footer>
 
 <!-- PURCHASE MODAL -->
@@ -1003,14 +1005,14 @@ setInterval(updateCountdown, 1000);
 
 // ---- DATA ----
 const speakers = [
-  { initials: 'TY', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80&crop=face', name: 'Tanaka Yuki', company: 'Google Japan', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
-  { initials: 'SK', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80&crop=face', name: 'Sato Kenji', company: 'Microsoft Azure', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Azure'] },
-  { initials: 'MW', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&q=80&crop=face', name: 'Maya Watanabe', company: 'Vercel', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
-  { initials: 'RN', img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&q=80&crop=face', name: 'Ren Nakamura', company: 'OpenAI', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
-  { initials: 'AK', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=80&crop=face', name: 'Aoi Kimura', company: 'Stripe', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
-  { initials: 'HI', img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&q=80&crop=face', name: 'Hiro Ishida', company: 'LINE Corp', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
-  { initials: 'YM', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80&crop=face', name: 'Yuki Matsuda', company: 'Cloudflare', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
-  { initials: 'KO', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80&crop=face', name: 'Kana Ogawa', company: 'GitHub', talk: 'AI-Powered Developer Tools & Copilot', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'GitHub'] },
+  { initials: 'TY', img: 'images/portfolio/event-01.webp', name: 'Tanaka Yuki', company: 'Google Japan', talk: 'The Future of WebAssembly: Beyond the Browser', bg: '#1a4a2e', tags: ['Wasm', 'Rust', 'V8'] },
+  { initials: 'SK', img: 'images/portfolio/event-02.webp', name: 'Sato Kenji', company: 'Microsoft Azure', talk: 'Scaling Kubernetes to 1M Nodes', bg: '#1a2a4a', tags: ['K8s', 'Go', 'Azure'] },
+  { initials: 'MW', img: 'images/portfolio/event-03.webp', name: 'Maya Watanabe', company: 'Vercel', talk: 'Edge Computing & React Server Components', bg: '#3a1a4a', tags: ['Next.js', 'Edge', 'React'] },
+  { initials: 'RN', img: 'images/portfolio/event-04.webp', name: 'Ren Nakamura', company: 'OpenAI', talk: 'Integrating LLMs into Production Systems', bg: '#4a2a1a', tags: ['AI/ML', 'Python', 'APIs'] },
+  { initials: 'AK', img: 'images/portfolio/event-05.webp', name: 'Aoi Kimura', company: 'Stripe', talk: 'Designing Resilient Payment Infrastructure', bg: '#1a4a40', tags: ['Infra', 'Go', 'Postgres'] },
+  { initials: 'HI', img: 'images/portfolio/event-06.webp', name: 'Hiro Ishida', company: 'LINE Corp', talk: 'Building Realtime Apps at Massive Scale', bg: '#2a4a1a', tags: ['WebSocket', 'Kafka', 'Java'] },
+  { initials: 'YM', img: 'images/portfolio/event-07.webp', name: 'Yuki Matsuda', company: 'Cloudflare', talk: 'Zero-Trust Security Architecture', bg: '#4a1a1a', tags: ['Security', 'Rust', 'Workers'] },
+  { initials: 'KO', img: 'images/portfolio/event-08.webp', name: 'Kana Ogawa', company: 'GitHub', talk: 'AI-Powered Developer Tools & Copilot', bg: '#1a3a4a', tags: ['AI', 'TypeScript', 'GitHub'] },
 ];
 
 const scheduleData = {

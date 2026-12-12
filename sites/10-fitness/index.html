@@ -65,7 +65,7 @@
     overflow: hidden;
     background-image:
       linear-gradient(to right, rgba(10,10,10,0.97) 40%, rgba(10,10,10,0.55) 100%),
-      url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400&q=80&fit=crop');
+      url('images/portfolio/fitHero-01.webp');
     background-size: cover;
     background-position: center;
   }
@@ -595,8 +595,8 @@
   <div class="section-inner">
     <div class="section-header">
       <div class="section-chip">Transformations</div>
-      <h2 class="section-title">リアルな変化、リアルな声</h2>
-      <p class="section-sub">FitLifeで実際に変わったユーザーのストーリー</p>
+      <h2 class="section-title">トレーニングでの変化・表示例</h2>
+      <p class="section-sub">架空のユーザー事例です。人物画像はAI生成で、写真と数値は実際の成果を示すものではありません。</p>
     </div>
     <div class="transform-grid" id="transform-grid"></div>
   </div>
@@ -679,6 +679,7 @@
       </div>
     </div>
   </div>
+  <p class="demo-photo-note" style="font-size:.8rem;line-height:1.7;opacity:.8;margin:.75rem auto 0;max-width:56ch">掲載写真はAI生成によるイメージです。このページは架空の制作デモです。</p>
 </footer>
 
 <script>
@@ -693,12 +694,12 @@ const features = [
 ];
 
 const workouts = [
-  { img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=480&h=320&fit=crop&q=80', name: '上半身 パワートレーニング', dur: '35分', cal: 280, level: 'intermediate' },
-  { img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=480&h=320&fit=crop&q=80', name: 'HIIT インターバル', dur: '20分', cal: 320, level: 'advanced' },
-  { img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=480&h=320&fit=crop&q=80', name: 'ヨガ モーニングフロー', dur: '30分', cal: 140, level: 'beginner' },
-  { img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=480&h=320&fit=crop&q=80', name: 'サイクリング エンデュランス', dur: '45分', cal: 420, level: 'intermediate' },
-  { img: 'https://images.unsplash.com/photo-1549576490-b0ec4ca97b1c?w=480&h=320&fit=crop&q=80', name: 'フルボディ バーン', dur: '25分', cal: 350, level: 'advanced' },
-  { img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&h=320&fit=crop&q=80', name: 'ストレッチ & リカバリー', dur: '20分', cal: 80, level: 'beginner' },
+  { img: 'images/portfolio/gym-01.webp', name: '上半身 パワートレーニング', dur: '35分', cal: 280, level: 'intermediate' },
+  { img: 'images/portfolio/gym-02.webp', name: 'HIIT インターバル', dur: '20分', cal: 320, level: 'advanced' },
+  { img: 'images/portfolio/gym-03.webp', name: 'ヨガ モーニングフロー', dur: '30分', cal: 140, level: 'beginner' },
+  { img: 'images/portfolio/gym-04.webp', name: 'サイクリング エンデュランス', dur: '45分', cal: 420, level: 'intermediate' },
+  { img: 'images/portfolio/gym-05.webp', name: 'フルボディ バーン', dur: '25分', cal: 350, level: 'advanced' },
+  { img: 'images/portfolio/gym-06.webp', name: 'ストレッチ & リカバリー', dur: '20分', cal: 80, level: 'beginner' },
 ];
 
 const pricingData = {
@@ -751,20 +752,20 @@ const pricingData = {
 const transformations = [
   {
     name: '田中 誠', period: '30日間のチャレンジ', weightDiff: '-5.2kg', muscleDiff: '+2.1%',
-    beforeImg: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=240&h=360&fit=crop&q=80&crop=top',
-    afterImg:  'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=240&h=360&fit=crop&q=80&crop=top',
+    beforeImg: 'images/portfolio/fitness-01.webp',
+    afterImg:  'images/portfolio/fitness-04.webp',
     quote: '毎朝20分のHIITを続けた結果、これほど変われるとは思いませんでした。AIトレーナーのアドバイスが的確すぎる！'
   },
   {
     name: '鈴木 あかね', period: '60日間のプログラム', weightDiff: '-7.7kg', muscleDiff: '+1.8%',
-    beforeImg: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=240&h=360&fit=crop&q=80&crop=top',
-    afterImg:  'https://images.unsplash.com/photo-1552058426-2c66a776bcfe?w=240&h=360&fit=crop&q=80&crop=top',
+    beforeImg: 'images/portfolio/fitness-02.webp',
+    afterImg:  'images/portfolio/fitness-05.webp',
     quote: 'ヨガとHIITを組み合わせたプランで、体型が劇的に変化。栄養管理機能のおかげで食事改革もできました。'
   },
   {
     name: '佐藤 大輔', period: '90日間のトレーニング', weightDiff: '-6.8kg', muscleDiff: '+4.3%',
-    beforeImg: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=360&fit=crop&q=80&crop=top',
-    afterImg:  'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=240&h=360&fit=crop&q=80&crop=top',
+    beforeImg: 'images/portfolio/fitness-03.webp',
+    afterImg:  'images/portfolio/fitness-06.webp',
     quote: '3ヶ月で筋肉量が大幅アップ。コミュニティの仲間の応援が継続の原動力になりました。ありがとうFitLife！'
   },
 ];

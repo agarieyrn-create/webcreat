@@ -483,6 +483,7 @@
       <p>すべての物件情報は掲載時点のものです。最新情報はエージェントにお問い合わせください。</p>
     </div>
   </div>
+  <p class="demo-photo-note" style="font-size:.8rem;line-height:1.7;opacity:.8;margin:.75rem auto 0;max-width:56ch">掲載写真はAI生成によるイメージです。このページは架空の制作デモです。</p>
 </footer>
 
 <!-- PROPERTY MODAL -->
@@ -493,24 +494,24 @@
 <script>
 // ---- PROPERTY DATA ----
 const properties = [
-  { id:1, type:'マンション', area:'渋谷区', station:'渋谷駅', walk:5, price:'18.5万', priceNum:185000, rooms:'2LDK', size:65, age:3, badges:['オートロック','ペット可','宅配BOX'], img:'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop&q=80', name:'グランドマークス渋谷', address:'渋谷区渋谷2-15-1', floor:'9F', nearby:['スーパー 徒歩3分','コンビニ 徒歩1分','病院 徒歩8分'] },
-  { id:2, type:'一戸建て', area:'世田谷区', station:'三軒茶屋駅', walk:8, price:'28万', priceNum:280000, rooms:'4LDK', size:110, age:8, badges:['駐車場','庭付き','南向き'], img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop&q=80', name:'世田谷ヒルズ', address:'世田谷区太子堂3-10', floor:'2F', nearby:['公園 徒歩5分','小学校 徒歩7分','スーパー 徒歩4分'] },
-  { id:3, type:'マンション', area:'新宿区', station:'新宿駅', walk:6, price:'12万', priceNum:120000, rooms:'1LDK', size:42, age:12, badges:['オートロック','宅配BOX'], img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop&q=80', name:'アーバンコート新宿', address:'新宿区西新宿1-2-3', floor:'5F', nearby:['コンビニ 徒歩2分','薬局 徒歩5分','ジム 徒歩10分'] },
-  { id:4, type:'マンション', area:'港区', station:'六本木駅', walk:3, price:'32万', priceNum:320000, rooms:'3LDK', size:90, age:2, badges:['コンシェルジュ','フィットネス','タワー'], img:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80', name:'ザ・タワー六本木', address:'港区六本木3-5-2', floor:'28F', nearby:['レストラン 多数','コンビニ 徒歩1分','病院 徒歩5分'] },
-  { id:5, type:'一戸建て', area:'目黒区', station:'中目黒駅', walk:10, price:'22万', priceNum:220000, rooms:'3LDK', size:85, age:15, badges:['庭付き','駐車場','ペット可'], img:'https://images.unsplash.com/photo-1449844908441-8829872d2bf6?w=600&h=400&fit=crop&q=80', name:'目黒ガーデンハウス', address:'目黒区上目黒2-8-12', floor:'1F', nearby:['目黒川 徒歩3分','スーパー 徒歩6分','保育園 徒歩5分'] },
-  { id:6, type:'マンション', area:'品川区', station:'品川駅', walk:7, price:'14万', priceNum:140000, rooms:'2LDK', size:58, age:5, badges:['オートロック','ペット可','駅近'], img:'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=600&h=400&fit=crop&q=80', name:'パークハイム品川', address:'品川区高輪4-3-7', floor:'7F', nearby:['コンビニ 徒歩3分','スーパー 徒歩8分'] },
-  { id:7, type:'マンション', area:'渋谷区', station:'恵比寿駅', walk:4, price:'25万', priceNum:250000, rooms:'2LDK', size:72, age:1, badges:['新築','オートロック','宅配BOX','EV'], img:'https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=600&h=400&fit=crop&q=80', name:'レジデンス恵比寿', address:'渋谷区恵比寿1-10-3', floor:'12F', nearby:['恵比寿ガーデン 徒歩5分','スーパー 徒歩4分'] },
-  { id:8, type:'一戸建て', area:'世田谷区', station:'用賀駅', walk:6, price:'35万', priceNum:350000, rooms:'4LDK', size:130, age:0, badges:['新築','駐車場2台','太陽光','ZEH'], img:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop&q=80', name:'世田谷新築邸宅', address:'世田谷区用賀2-15', floor:'2F', nearby:['砧公園 徒歩10分','小学校 徒歩8分'] },
-  { id:9, type:'マンション', area:'新宿区', station:'四谷三丁目駅', walk:2, price:'16万', priceNum:160000, rooms:'1LDK', size:48, age:7, badges:['オートロック','浴室乾燥機'], img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop&q=80', name:'コンフォート四谷', address:'新宿区四谷3-11-5', floor:'4F', nearby:['スーパー 徒歩5分','コンビニ 徒歩2分'] },
-  { id:10, type:'マンション', area:'目黒区', station:'学芸大学駅', walk:8, price:'20万', priceNum:200000, rooms:'3LDK', size:78, age:6, badges:['ペット可','オートロック','宅配BOX'], img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&q=80', name:'グリーンコート学芸大', address:'目黒区鷹番3-2-8', floor:'3F', nearby:['公園 徒歩7分','スーパー 徒歩5分','学校 徒歩10分'] },
-  { id:11, type:'マンション', area:'港区', station:'麻布十番駅', walk:3, price:'28万', priceNum:280000, rooms:'2LDK', size:68, age:4, badges:['タワー','コンシェルジュ','眺望良好'], img:'https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&h=400&fit=crop&q=80', name:'パークタワー麻布', address:'港区麻布十番2-3-1', floor:'18F', nearby:['麻布十番商店街 徒歩2分','スーパー 徒歩5分'] },
-  { id:12, type:'一戸建て', area:'品川区', station:'大崎駅', walk:12, price:'24万', priceNum:240000, rooms:'3LDK', size:95, age:10, badges:['駐車場','ペット可','庭付き'], img:'https://images.unsplash.com/photo-1583608564544-b9a4ccb4de4e?w=600&h=400&fit=crop&q=80', name:'大崎ファミリーハウス', address:'品川区大崎4-5-12', floor:'2F', nearby:['スーパー 徒歩6分','公園 徒歩8分','保育園 徒歩5分'] },
+  { id:1, type:'マンション', area:'渋谷区', station:'渋谷駅', walk:5, price:'18.5万', priceNum:185000, rooms:'2LDK', size:65, age:3, badges:['オートロック','ペット可','宅配BOX'], img:'images/portfolio/places1-01.webp', name:'グランドマークス渋谷', address:'渋谷区渋谷2-15-1', floor:'9F', nearby:['スーパー 徒歩3分','コンビニ 徒歩1分','病院 徒歩8分'] },
+  { id:2, type:'一戸建て', area:'世田谷区', station:'三軒茶屋駅', walk:8, price:'28万', priceNum:280000, rooms:'4LDK', size:110, age:8, badges:['駐車場','庭付き','南向き'], img:'images/portfolio/places1-02.webp', name:'世田谷ヒルズ', address:'世田谷区太子堂3-10', floor:'2F', nearby:['公園 徒歩5分','小学校 徒歩7分','スーパー 徒歩4分'] },
+  { id:3, type:'マンション', area:'新宿区', station:'新宿駅', walk:6, price:'12万', priceNum:120000, rooms:'1LDK', size:42, age:12, badges:['オートロック','宅配BOX'], img:'images/portfolio/places1-03.webp', name:'アーバンコート新宿', address:'新宿区西新宿1-2-3', floor:'5F', nearby:['コンビニ 徒歩2分','薬局 徒歩5分','ジム 徒歩10分'] },
+  { id:4, type:'マンション', area:'港区', station:'六本木駅', walk:3, price:'32万', priceNum:320000, rooms:'3LDK', size:90, age:2, badges:['コンシェルジュ','フィットネス','タワー'], img:'images/portfolio/places1-04.webp', name:'ザ・タワー六本木', address:'港区六本木3-5-2', floor:'28F', nearby:['レストラン 多数','コンビニ 徒歩1分','病院 徒歩5分'] },
+  { id:5, type:'一戸建て', area:'目黒区', station:'中目黒駅', walk:10, price:'22万', priceNum:220000, rooms:'3LDK', size:85, age:15, badges:['庭付き','駐車場','ペット可'], img:'images/portfolio/places1-05.webp', name:'目黒ガーデンハウス', address:'目黒区上目黒2-8-12', floor:'1F', nearby:['目黒川 徒歩3分','スーパー 徒歩6分','保育園 徒歩5分'] },
+  { id:6, type:'マンション', area:'品川区', station:'品川駅', walk:7, price:'14万', priceNum:140000, rooms:'2LDK', size:58, age:5, badges:['オートロック','ペット可','駅近'], img:'images/portfolio/places1-06.webp', name:'パークハイム品川', address:'品川区高輪4-3-7', floor:'7F', nearby:['コンビニ 徒歩3分','スーパー 徒歩8分'] },
+  { id:7, type:'マンション', area:'渋谷区', station:'恵比寿駅', walk:4, price:'25万', priceNum:250000, rooms:'2LDK', size:72, age:1, badges:['新築','オートロック','宅配BOX','EV'], img:'images/portfolio/places2-01.webp', name:'レジデンス恵比寿', address:'渋谷区恵比寿1-10-3', floor:'12F', nearby:['恵比寿ガーデン 徒歩5分','スーパー 徒歩4分'] },
+  { id:8, type:'一戸建て', area:'世田谷区', station:'用賀駅', walk:6, price:'35万', priceNum:350000, rooms:'4LDK', size:130, age:0, badges:['新築','駐車場2台','太陽光','ZEH'], img:'images/portfolio/places2-02.webp', name:'世田谷新築邸宅', address:'世田谷区用賀2-15', floor:'2F', nearby:['砧公園 徒歩10分','小学校 徒歩8分'] },
+  { id:9, type:'マンション', area:'新宿区', station:'四谷三丁目駅', walk:2, price:'16万', priceNum:160000, rooms:'1LDK', size:48, age:7, badges:['オートロック','浴室乾燥機'], img:'images/portfolio/places2-03.webp', name:'コンフォート四谷', address:'新宿区四谷3-11-5', floor:'4F', nearby:['スーパー 徒歩5分','コンビニ 徒歩2分'] },
+  { id:10, type:'マンション', area:'目黒区', station:'学芸大学駅', walk:8, price:'20万', priceNum:200000, rooms:'3LDK', size:78, age:6, badges:['ペット可','オートロック','宅配BOX'], img:'images/portfolio/places2-04.webp', name:'グリーンコート学芸大', address:'目黒区鷹番3-2-8', floor:'3F', nearby:['公園 徒歩7分','スーパー 徒歩5分','学校 徒歩10分'] },
+  { id:11, type:'マンション', area:'港区', station:'麻布十番駅', walk:3, price:'28万', priceNum:280000, rooms:'2LDK', size:68, age:4, badges:['タワー','コンシェルジュ','眺望良好'], img:'images/portfolio/places2-05.webp', name:'パークタワー麻布', address:'港区麻布十番2-3-1', floor:'18F', nearby:['麻布十番商店街 徒歩2分','スーパー 徒歩5分'] },
+  { id:12, type:'一戸建て', area:'品川区', station:'大崎駅', walk:12, price:'24万', priceNum:240000, rooms:'3LDK', size:95, age:10, badges:['駐車場','ペット可','庭付き'], img:'images/portfolio/places2-06.webp', name:'大崎ファミリーハウス', address:'品川区大崎4-5-12', floor:'2F', nearby:['スーパー 徒歩6分','公園 徒歩8分','保育園 徒歩5分'] },
 ];
 
 const agents = [
-  { img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&q=80&crop=face', name:'田中 健太', title:'シニアエージェント', areas:'渋谷区・目黒区・港区', deals:87, rating:'4.9' },
-  { img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&q=80&crop=face', name:'佐藤 美咲', title:'プロパティスペシャリスト', areas:'新宿区・品川区・世田谷区', deals:63, rating:'4.8' },
-  { img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80&crop=face', name:'吉田 一郎', title:'投資物件エキスパート', areas:'港区・中央区・千代田区', deals:142, rating:'5.0' },
+  { img:'images/portfolio/ngo-04.webp', name:'田中 健太', title:'シニアエージェント', areas:'渋谷区・目黒区・港区', deals:87, rating:'4.9' },
+  { img:'images/portfolio/ngo-05.webp', name:'佐藤 美咲', title:'プロパティスペシャリスト', areas:'新宿区・品川区・世田谷区', deals:63, rating:'4.8' },
+  { img:'images/portfolio/ngo-06.webp', name:'吉田 一郎', title:'投資物件エキスパート', areas:'港区・中央区・千代田区', deals:142, rating:'5.0' },
 ];
 
 // ---- STATE ----

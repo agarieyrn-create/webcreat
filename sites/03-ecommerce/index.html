@@ -172,7 +172,7 @@
     position:absolute;
     inset:0;
     background:linear-gradient(135deg,#1A1A1A 0%,#2D2520 40%,#3D3028 100%);
-    background-image: linear-gradient(to bottom, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.75) 100%), url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80&fit=crop');
+    background-image: linear-gradient(to bottom, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.75) 100%), url('images/portfolio/tech-06.webp');
     background-size: cover;
     background-position: center;
     z-index:0;
@@ -1062,6 +1062,7 @@
       </div>
     </div>
   </div>
+  <p class="demo-photo-note" style="font-size:.8rem;line-height:1.7;opacity:.8;margin:.75rem auto 0;max-width:56ch">掲載写真はAI生成によるイメージです。このページは架空の制作デモです。</p>
 </footer>
 
 <!-- CART SIDEBAR -->
@@ -1123,84 +1124,84 @@
 const products = [
   {
     id:1, name:'カシミア ハイネック ニット', category:'tops', price:38000,
-    img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion1-01.webp',
     badge:'new', sale:false,
     desc:'モンゴル産最高級カシミアを100%使用。柔らかな肌触りと保温性を兼ね備えた、秋冬の定番アイテム。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:2, name:'ウール テーパード トラウザー', category:'bottoms', price:42000,
-    img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion1-02.webp',
     badge:'new', sale:false,
     desc:'イタリア産ウールを使用したテーパードトラウザー。クリーンなシルエットが現代的な佇まいを演出。',
     sizes:['34','36','38','40','42']
   },
   {
     id:3, name:'レザー ミニマル トートバッグ', category:'accessories', price:68000,
-    img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion1-03.webp',
     badge:'', sale:false,
     desc:'イタリア・フィレンツェのタンナリーで鞣した最高級カーフレザー使用。経年変化を楽しむ一生物のバッグ。',
     sizes:['ONE']
   },
   {
     id:4, name:'ダブルフェイス ウール コート', category:'outerwear', price:128000,
-    img:'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion1-04.webp',
     badge:'new', sale:false,
     desc:'英国ハリス社のダブルフェイスウールを使用した贅沢なオーバーコート。ミニマルなデザインの中に確かな品質感。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:5, name:'シルク ブラウス', category:'tops', price:29800,
-    img:'https://images.unsplash.com/photo-1490481651971-daf8dad0b801?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion1-05.webp',
     badge:'', sale:true, oldPrice:42000,
     desc:'中国杭州産22匁シルクを使用した上品なブラウス。なめらかな光沢と肌への優しい感触が特長。',
     sizes:['XS','S','M','L']
   },
   {
     id:6, name:'プリーツ スカート', category:'bottoms', price:31000,
-    img:'https://images.unsplash.com/photo-1583496661160-fb5218cdf3d7?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion1-06.webp',
     badge:'new', sale:false,
     desc:'上質なウール混紡素材のプリーツスカート。膝下丈で品格のある着こなしを実現。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:7, name:'スクエア スカーフ 90', category:'accessories', price:18800,
-    img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion2-01.webp',
     badge:'', sale:false,
     desc:'14匁のシルクツイルを使用したスクエアスカーフ。LUXEオリジナルプリントが美しい一品。',
     sizes:['90×90cm']
   },
   {
     id:8, name:'カシミア チェスターコート', category:'outerwear', price:198000,
-    img:'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion2-02.webp',
     badge:'new', sale:false,
     desc:'スコットランド産ピュアカシミアのチェスターコート。伝統的な仕立てと現代的なシルエットが調和。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:9, name:'リネン ワイドパンツ', category:'bottoms', price:24800,
-    img:'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion2-03.webp',
     badge:'', sale:true, oldPrice:34000,
     desc:'フランス産高品質リネンを使用したワイドシルエットパンツ。リラックスしながらも洗練された印象。',
     sizes:['XS','S','M','L','XL']
   },
   {
     id:10, name:'メリノ クルーネック', category:'tops', price:22000,
-    img:'https://images.unsplash.com/photo-1618677366787-9727aacca7ea?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion2-04.webp',
     badge:'', sale:false,
     desc:'ニュージーランド産メリノウールのクルーネックニット。チクチクなく、一年中使えるオールシーズン対応。',
     sizes:['XS','S','M','L','XL','2XL']
   },
   {
     id:11, name:'ゴールド チェーン ネックレス', category:'accessories', price:32000,
-    img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion2-05.webp',
     badge:'new', sale:false,
     desc:'K18ゴールドのシンプルなチェーンネックレス。40cmと45cmのダブルウェイで様々なスタイルに対応。',
     sizes:['40cm','45cm']
   },
   {
     id:12, name:'テクニカル ブルゾン', category:'outerwear', price:52000,
-    img:'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&h=800&fit=crop&q=80',
+    img:'images/portfolio/fashion2-06.webp',
     badge:'', sale:true, oldPrice:72000,
     desc:'防水透湿加工を施した高機能テクニカルブルゾン。都市型アウトドアに対応するミニマルデザイン。',
     sizes:['XS','S','M','L','XL']
