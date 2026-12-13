@@ -364,22 +364,7 @@
     overflow: hidden;
   }
 
-  .about-image::before {
-    content: '料理人';
-    font-size: 5rem;
-    color: rgba(255,255,255,0.05);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    letter-spacing: 0.5em;
-  }
-
-  .about-image-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    opacity: 0.4;
-  }
+  .about-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   .about-image-deco {
     position: absolute;
@@ -716,31 +701,10 @@
     align-items: start;
   }
 
-  .map-placeholder {
-    aspect-ratio: 4/3;
-    background: linear-gradient(135deg, #e0d8d0, #c8b8a8);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-light);
-    font-size: 0.9rem;
-    letter-spacing: 0.2em;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(139,26,26,0.1);
-  }
+  .entrance-photo { margin: 0; min-width: 0; background: #e5d9ce; }
+  .entrance-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .entrance-photo figcaption { padding: 0.75rem 1rem; font-size: 0.8rem; color: var(--text-light); }
 
-  .map-placeholder::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(0deg, rgba(139,26,26,0.05) 0px, rgba(139,26,26,0.05) 1px, transparent 1px, transparent 40px),
-      repeating-linear-gradient(90deg, rgba(139,26,26,0.05) 0px, rgba(139,26,26,0.05) 1px, transparent 1px, transparent 40px);
-  }
-
-  .map-pin { font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.5; }
 
   .access-info { display: flex; flex-direction: column; gap: 2rem; }
 
@@ -930,7 +894,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     <div class="about-grid">
       <div class="about-image-wrap reveal-left">
         <div class="about-image">
-          
+          <img src="images/portfolio/chef-at-work.webp" alt="木のカウンターで刺身を盛り付ける料理人のイメージ" width="760" height="1000" loading="lazy" decoding="async">
         </div>
         <div class="about-image-deco"></div>
         <div class="about-image-deco2"></div>
@@ -1381,11 +1345,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
       <div class="section-line"></div>
     </div>
     <div class="access-grid">
-      <div class="map-placeholder reveal-left">
-        
-        <span>地図表示エリア</span>
-        <span style="font-size:0.75rem;margin-top:0.25rem;opacity:0.6">東京都中央区○○1-2-3（架空）</span>
-      </div>
+      <figure class="entrance-photo">
+        <img src="images/portfolio/restaurant-entrance.webp" alt="木の格子戸と生成りののれんがある店先のイメージ" width="760" height="1000" loading="lazy" decoding="async">
+        <figcaption>桜厨房の店先（架空のお店のイメージ）</figcaption>
+      </figure>
       <div class="access-info reveal-right">
         <div class="access-block">
           <h3>住所</h3>
