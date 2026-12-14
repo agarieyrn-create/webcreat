@@ -713,6 +713,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 .countdown{display:none}.hero-year{font-family:Georgia,serif}.hero-sub{max-width:34ch}
 .hero{background-image:linear-gradient(90deg,rgba(24,17,23,.9),rgba(24,17,23,.36)),url('images/portfolio/hero-editorial-eventlive.webp')}
 </style>
+<style>
+h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.pf-path{background:#201f1d;color:#fff7e8;font:500 15px/1.55 system-ui,sans-serif;padding:18px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 4vw;position:relative;z-index:1}
+.pf-path a,a.pf-home{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:inherit;text-decoration:none}
+.pf-path a:hover,a.pf-home:hover{text-decoration:underline;text-underline-offset:5px}
+.pf-path a img{position:static;width:clamp(78px,9vw,130px);height:auto;aspect-ratio:1.6;object-fit:cover;opacity:1}
+a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
+</style>
 </head>
 <body>
 
@@ -743,8 +752,8 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     <div class="cd-block"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Seconds</div></div>
   </div>
   <div class="hero-btns">
-    <button class="btn btn-primary" onclick="openModal('General')">Register Now →</button>
-    <a href="#schedule" class="btn btn-outline">View Schedule</a>
+    <button class="btn btn-primary" onclick="openModal('General')">参加券を選ぶ →</button>
+    <a href="#schedule" class="btn btn-outline">講演予定を見る</a>
   </div>
   <div class="hero-meta">
     <div class="hero-meta-item">東京コンベンションホール（架空）</div>
@@ -753,6 +762,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     <div class="hero-meta-item">講演とワークショップ</div>
   </div>
 </section>
+<div class="pf-path"><a href="#schedule">日別の講演予定 →</a>
+<a href="#tickets">参加券を選ぶ →</a>
+<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-07-event">← 制作実績一覧に戻る</a></div>
+
 
 <!-- SPEAKERS -->
 <section id="speakers" style="background: rgba(22,27,34,0.5);">
