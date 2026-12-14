@@ -865,6 +865,18 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 
 .hero{background-image:linear-gradient(90deg,rgba(16,29,41,.95) 2%,rgba(16,29,41,.78) 40%,rgba(16,29,41,.19) 97%),url('images/portfolio/leadersHero-01.webp')}
 </style>
+
+<style>
+.scene-gallery{background:#142636;color:#f2f6fb;padding:clamp(40px,6vw,84px) 0}
+.scene-gallery h2{font-size:clamp(1.45rem,3.2vw,2.3rem);line-height:1.35;margin:0 0 .5em}
+.scene-gallery .scene-lead{margin:0 0 1.5rem;line-height:1.7;max-width:62ch}
+.scene-gallery .scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.scene-gallery figure{margin:0;min-width:0}
+.scene-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.scene-gallery figcaption{font-size:.9rem;line-height:1.5;padding-top:.5rem}
+.scene-gallery .scene-credit{font-size:.76rem;line-height:1.6;margin-top:1.2rem;opacity:.82}
+@media(max-width:720px){.scene-gallery .scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -1161,6 +1173,13 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 </section>
 
 <!-- CONTACT -->
+<section class="scene-gallery" aria-labelledby="scene-gallery-heading"><div class="container"><h2 id="scene-gallery-heading">相談から検証まで</h2><p class="scene-lead">課題の整理、構成の検討、動作の確認。支援の進め方を、作業の場面でご紹介します。</p><div class="scene-grid">
+<figure><img src="images/portfolio/detail-review-room.webp" alt="小さな会議室で構成をレビュー" width="758" height="502" loading="lazy" decoding="async"><figcaption>小さな会議室で構成をレビュー</figcaption></figure>
+<figure><img src="images/portfolio/detail-architecture-notes.webp" alt="機器の構成を机上で整理" width="758" height="502" loading="lazy" decoding="async"><figcaption>機器の構成を机上で整理</figcaption></figure>
+<figure><img src="images/portfolio/detail-network-rack.webp" alt="ネットワーク機器の配線を確認" width="758" height="502" loading="lazy" decoding="async"><figcaption>ネットワーク機器の配線を確認</figcaption></figure>
+<figure><img src="images/portfolio/detail-planning-space.webp" alt="打ち合わせ前の作業スペース" width="758" height="502" loading="lazy" decoding="async"><figcaption>打ち合わせ前の作業スペース</figcaption></figure>
+</div><p class="scene-credit">このセクションの写真は架空の制作例に合わせたAI生成イメージです。</p></div></section>
+
 <section id="contact" class="section">
   <div class="container">
     <p class="section-label reveal">Contact Us</p>
