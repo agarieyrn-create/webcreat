@@ -291,6 +291,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 .hero{background:linear-gradient(90deg,rgba(22,32,24,.91),rgba(22,32,24,.27)),url('images/portfolio/hero-editorial-house.webp') center 62% / cover no-repeat}
 @media(max-width:760px){.nav-links,.btn-nav-login{display:none}.btn-nav-register{white-space:nowrap}.filter-panel{display:none}}
 </style>
+<style>
+h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.pf-path{background:#fdf5f1;color:#252b28;font:500 15px/1.55 system-ui,sans-serif;padding:18px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 4vw;position:relative;z-index:1}
+.pf-path a,a.pf-home{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:inherit;text-decoration:none}
+.pf-path a:hover,a.pf-home:hover{text-decoration:underline;text-underline-offset:5px}
+.pf-path a img{position:static;width:clamp(78px,9vw,130px);height:auto;aspect-ratio:1.6;object-fit:cover;opacity:1}
+a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
+</style>
 </head>
 <body>
 
@@ -313,7 +322,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-label">東京の賃貸・住宅情報｜検索デモ</div>
-    <h1 class="hero-title">東京の住まいを、<span>条件から探す。</span></h1>
+    <h1 class="hero-title">東京で<span>住まいを探す</span></h1>
     <p class="hero-sub">エリア・家賃・間取りで物件を絞り込めます。表示される物件は架空のサンプルです。</p>
     <div class="search-box">
       <div class="search-tabs">
@@ -368,6 +377,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
     </div>
   </div>
 </section>
+<div class="pf-path"><a href="#property-grid">物件一覧 →</a>
+<a href="#saved-section">保存した物件 →</a>
+<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-09-real-estate">← 制作実績一覧に戻る</a></div>
+
 
 <!-- MAIN LAYOUT -->
 <div class="main-layout">
