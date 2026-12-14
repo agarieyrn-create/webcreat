@@ -586,6 +586,15 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
 @media(max-width:560px){.hero-sub br{display:none}.hero-title{font-size:clamp(33px,8vw,57px)}}
 
 </style>
+<style>
+h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.pf-path{background:#f4f7fa;color:#252b28;font:500 15px/1.55 system-ui,sans-serif;padding:18px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 4vw;position:relative;z-index:1}
+.pf-path a,a.pf-home{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:inherit;text-decoration:none}
+.pf-path a:hover,a.pf-home:hover{text-decoration:underline;text-underline-offset:5px}
+.pf-path a img{position:static;width:clamp(78px,9vw,130px);height:auto;aspect-ratio:1.6;object-fit:cover;opacity:1}
+a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
+</style>
 </head>
 <body>
 
@@ -614,7 +623,7 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-badge">GREENHOPE｜環境活動の紹介デモ</div>
-    <h1 class="hero-title">地球の未来を守る</h1>
+    <h1 class="hero-title">森と海を守る</h1>
     <p class="hero-sub">私たちは、森林保護・海洋保全・気候変動教育を通じて<br>持続可能な地球環境を次世代に残すために活動しています。</p>
     <p class="hero-impact">苗木を植える。海岸でごみを拾う。地域で続けられる活動から。</p>
     <div class="hero-btns">
@@ -624,6 +633,10 @@ body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif
   </div>
   <div class="hero-scroll"><span></span></div>
 </section>
+<div class="pf-path"><a href="#volunteer"><img src="images/portfolio/ngo_scene-02.webp" alt="" loading="lazy" decoding="async">活動に参加する →</a>
+<a href="#donate"><img src="images/portfolio/ngo_scene-03.webp" alt="" loading="lazy" decoding="async">寄付で支援する →</a>
+<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-08-nonprofit">← 制作実績一覧に戻る</a></div>
+
 
 <!-- STATS -->
 <section class="stats-section" id="impact">
