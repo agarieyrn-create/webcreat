@@ -1002,7 +1002,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#191919;color:#f7eee4;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);letter-spacing:.05em}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 
 <!-- CUSTOM CURSOR -->
@@ -1035,7 +1042,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
     </h1>
     <p class="hero-role" id="heroRole">迷わず使える画面を設計します。<span id="typeText" hidden></span><span class="type-cursor"></span></p>
     <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">View My Work →</a>
+      <a href="#work" class="btn btn-primary">制作事例を見る →</a>
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
   </div>
@@ -1044,9 +1051,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
     <div class="scroll-line"></div>
   </div>
 </section>
-<div class="pf-path"><a href="#work"><img src="images/portfolio/projects-01.webp" alt="" loading="lazy" decoding="async">代表プロジェクト →</a>
-<a href="#process"><img src="images/portfolio/projects-02.webp" alt="" loading="lazy" decoding="async">制作の進め方 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-05-portfolio">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#work"><img src="images/portfolio/projects-01.webp" alt="" loading="lazy" decoding="async">銀行アプリなどの設計事例 →</a>
+<a href="#process"><img src="images/portfolio/projects-02.webp" alt="" loading="lazy" decoding="async">調査からデザインまで →</a>
+</div>
 
 
 <!-- ABOUT -->
@@ -1356,6 +1363,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 </section>
 
 <!-- FOOTER -->
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-05-portfolio">← 制作実績一覧に戻る</a></div>
 <footer>
   <div class="footer-left">
     <strong>Yuki Tanaka</strong> — UX/UI Designer · © 2026 All Rights Reserved

@@ -595,7 +595,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#f2f6f2;color:#154e49;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-family:serif}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 
 <!-- NAV -->
@@ -633,9 +640,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
   <div class="hero-scroll"><span></span></div>
 </section>
-<div class="pf-path"><a href="#volunteer"><img src="images/portfolio/ngo_scene-02.webp" alt="" loading="lazy" decoding="async">活動に参加する →</a>
-<a href="#donate"><img src="images/portfolio/ngo_scene-03.webp" alt="" loading="lazy" decoding="async">寄付で支援する →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-08-nonprofit">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#volunteer"><img src="images/portfolio/ngo_scene-02.webp" alt="" loading="lazy" decoding="async">ボランティアに参加 →</a>
+<a href="#donate"><img src="images/portfolio/ngo_scene-03.webp" alt="" loading="lazy" decoding="async">支援先と使い道を選ぶ →</a>
+</div>
 
 
 <!-- STATS -->
@@ -665,7 +672,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="section-inner">
     <div class="section-header">
       <div class="section-label">Our Programs</div>
-      <h2 class="section-title">私たちの活動プログラム</h2>
+      <h2 class="section-title">森・海・教育の3つの活動</h2>
       <p class="section-sub">GreenHopeは3つの主要プログラムを通じて、地球環境の保全に取り組んでいます。</p>
     </div>
     <div class="programs-grid">
@@ -778,6 +785,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 </section>
 
 <!-- FOOTER -->
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-08-nonprofit">← 制作実績一覧に戻る</a></div>
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">

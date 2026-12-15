@@ -886,7 +886,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#eef4f5;color:#163849;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 
 <!-- NAV -->
@@ -929,11 +936,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <span class="hero-badge-dot"></span>
         企業ITコンサルティング｜制作デモ
       </div>
-      <h1 class="hero-title">業務が止まらない<br>IT基盤をつくる。</h1>
+      <h1 class="hero-title">業務への影響を抑えて、<br>システムを移行する。</h1>
       <p class="hero-subtitle">
-        TechNova Corpは、クラウドインフラ・AI・サイバーセキュリティ・DevOpsの領域で、
-        企業のデジタル戦略を包括的にサポートするITコンサルティング企業です。
-      </p>
+        クラウドへの移行、社内データの活用、セキュリティ対策。現在の運用を伺い、小さく検証してから導入を進めます。</p>
       <div class="hero-buttons">
         <a href="#contact" class="btn btn-primary">
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -950,7 +955,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 </section>
 <div class="pf-path"><a href="#services"><img src="images/portfolio/detail-architecture-notes.webp" alt="" loading="lazy" decoding="async">課題別のサービス →</a>
 <a href="#team"><img src="images/portfolio/detail-planning-space.webp" alt="" loading="lazy" decoding="async">担当チーム →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-01-corporate">← 制作実績一覧に戻る</a></div>
+</div>
 
 
 <!-- SERVICES -->
@@ -958,7 +963,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="container">
     <div class="services-header">
       <p class="section-label reveal">Our Services</p>
-      <h2 class="section-title reveal reveal-delay-1">企業の成長を加速する<br>4つのコアサービス</h2>
+      <h2 class="section-title reveal reveal-delay-1">課題から選ぶ<br>4つの技術支援</h2>
       <p class="section-subtitle reveal reveal-delay-2">最新テクノロジーと深い専門知識で、お客様のビジネス課題を解決し、競争優位性を生み出します。</p>
     </div>
     <div class="services-grid">
@@ -1285,6 +1290,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 </section>
 
 <!-- FOOTER -->
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-01-corporate">← 制作実績一覧に戻る</a></div>
 <footer>
   <div class="container">
     <div class="footer-grid">

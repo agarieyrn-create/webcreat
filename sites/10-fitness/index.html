@@ -445,7 +445,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#191919;color:#f7eee4;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);letter-spacing:.05em}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="animated-bg"></div>
 
@@ -453,11 +460,11 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <nav>
   <a href="#" class="nav-logo">Fit<span>Life</span></a>
   <ul class="nav-links">
-    <li><a href="#features">Features</a></li>
-    <li><a href="#workouts">Workouts</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#community">Community</a></li>
-    <li><a href="#download" class="nav-download">App Download</a></li>
+    <li><a href="#features">特徴</a></li>
+    <li><a href="#workouts">運動一覧</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#community">利用例</a></li>
+    <li><a href="#download" class="nav-download">アプリを試す</a></li>
   </ul>
 </nav>
 
@@ -508,9 +515,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
     </div>
   </div>
 </section>
-<div class="pf-path"><a href="#workouts">運動を選ぶ →</a>
+<div class="pf-path"><a href="#workouts">今日のワークアウトを探す →</a>
 <a href="#pricing">プランを比べる →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-10-fitness">← 制作実績一覧に戻る</a></div>
+</div>
 
 
 <!-- FEATURES -->
@@ -592,7 +599,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="section-inner">
     <div class="section-header">
       <div class="section-chip">Workouts</div>
-      <h2 class="section-title">200種類以上のワークアウト</h2>
+      <h2 class="section-title">ワークアウトを選ぶ</h2>
       <p class="section-sub">あなたのレベル・目標・時間に合わせた最適なプログラムを選択</p>
     </div>
     <div class="carousel-wrap">
@@ -666,6 +673,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 </section>
 
 <!-- FOOTER -->
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-webcreat-sites-10-fitness">← 制作実績一覧に戻る</a></div>
 <footer>
   <div class="footer-inner">
     <div class="footer-grid">
