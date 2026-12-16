@@ -835,6 +835,18 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
       <div class="section-label">// venue</div>
       <h2 class="section-title">会場とアクセス</h2>
     </div>
+    <style>
+      .venue-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:0 0 2rem}
+      .venue-photos figure{margin:0}
+      .venue-photos img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:.6rem}
+      .venue-photos figcaption{margin:.65rem 0 0;color:var(--gray);font-size:.87rem}
+      @media(max-width:560px){.venue-photos{grid-template-columns:1fr;gap:1.05rem}}
+    </style>
+    <div class="venue-photos" aria-label="架空のイベント会場イメージ">
+      <figure><img src="images/portfolio/conference-stage.webp" alt="客席後方から見た講演ステージ" loading="lazy" decoding="async"><figcaption>メインホール｜基調講演・技術セッション</figcaption></figure>
+      <figure><img src="images/portfolio/conference-networking.webp" alt="窓際で参加者がノートパソコンを囲んで交流する様子" loading="lazy" decoding="async"><figcaption>交流スペース｜セッションの合間に参加者同士で交流</figcaption></figure>
+    </div>
+    <p style="color:var(--gray);font-size:.8rem;margin:-1rem 0 1.5rem">写真は架空の会場を表現したAI生成イメージです。</p>
     <div class="venue-grid">
       <div class="venue-map">
         <div class="venue-map-grid"></div>
