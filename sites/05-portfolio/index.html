@@ -1009,7 +1009,10 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 .pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
-</style></head>
+</style><style>
+.portfolio-context-photo{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:8px;margin:0 0 1rem;background:#ebe7ed}@media(max-width:560px){.process-steps{gap:1.75rem 1rem}.process-step{min-width:0;padding:0 .25rem}}
+</style>
+</head>
 <body>
 
 <!-- CUSTOM CURSOR -->
@@ -1266,21 +1269,25 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
     <div class="process-steps">
       <div class="process-step reveal">
         <div class="step-num">01</div>
+        <img class="portfolio-context-photo" src="images/portfolio/process-research.webp" alt="デザインスタジオで利用者の話を聞くリサーチ" width="672" height="420" loading="lazy" decoding="async">
         <h3 class="step-title">01 · Discover</h3>
         <p class="step-desc">Deep dive into user research, stakeholder interviews, and competitive analysis to understand the real problem.</p>
       </div>
       <div class="process-step reveal">
         <div class="step-num">02</div>
+        <img class="portfolio-context-photo" src="images/portfolio/process-synthesis.webp" alt="付箋で調査結果を整理している手元" width="672" height="420" loading="lazy" decoding="async">
         <h3 class="step-title">02 · Define</h3>
         <p class="step-desc">Synthesize research into user personas, journey maps, and a clear problem statement that guides design decisions.</p>
       </div>
       <div class="process-step reveal">
         <div class="step-num">03</div>
+        <img class="portfolio-context-photo" src="images/portfolio/process-prototype.webp" alt="スマートフォンとワイヤーフレームを使った試作" width="672" height="420" loading="lazy" decoding="async">
         <h3 class="step-title">03 · Design</h3>
         <p class="step-desc">Rapid ideation, wireframing, and high-fidelity prototyping with iterative feedback loops from users and stakeholders.</p>
       </div>
       <div class="process-step reveal">
         <div class="step-num">04</div>
+        <img class="portfolio-context-photo" src="images/portfolio/process-handoff.webp" alt="配色見本と画面パーツを見比べる実装引き継ぎ" width="672" height="420" loading="lazy" decoding="async">
         <h3 class="step-title">04 · Deliver</h3>
         <p class="step-desc">Pixel-perfect handoff with design systems, component libraries, and ongoing collaboration with dev teams.</p>
       </div>

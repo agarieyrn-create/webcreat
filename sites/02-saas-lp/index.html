@@ -926,7 +926,10 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 .pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
-</style></head>
+</style><style>
+.portfolio-context-photo{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:10px;margin:0 0 1.15rem;background:#e7eef4}
+</style>
+</head>
 <body>
 
 <!-- NAVBAR -->
@@ -1032,6 +1035,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
     </div>
     <div class="features-grid">
       <div class="feature-card reveal">
+        <img class="portfolio-context-photo" src="images/portfolio/draft-writing.webp" alt="ノートの構成メモを見ながら下書きを入力する手元" width="672" height="420" loading="lazy" decoding="async">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
@@ -1039,6 +1043,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <div class="feature-desc">プロンプト入力から数秒で高品質なコンテンツを生成。1時間かかる作業が5分で完了します。</div>
       </div>
       <div class="feature-card reveal reveal-delay-1">
+        <img class="portfolio-context-photo" src="images/portfolio/tone-editing.webp" alt="推敲で書き換えた二つの原稿と鉛筆" width="672" height="420" loading="lazy" decoding="async">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         </div>
@@ -1046,6 +1051,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <div class="feature-desc">ビジネス、カジュアル、技術文書など、用途に合わせたトーンとスタイルを自動調整。</div>
       </div>
       <div class="feature-card reveal reveal-delay-2">
+        <img class="portfolio-context-photo" src="images/portfolio/keyword-planning.webp" alt="記事に使うキーワードを付箋に整理する手元" width="672" height="420" loading="lazy" decoding="async">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
@@ -1053,6 +1059,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <div class="feature-desc">ターゲットキーワードを自然に組み込み、検索エンジン上位を狙えるコンテンツを自動生成。</div>
       </div>
       <div class="feature-card reveal reveal-delay-3">
+        <img class="portfolio-context-photo" src="images/portfolio/content-templates.webp" alt="書類の用途別に並べた原稿テンプレート" width="672" height="420" loading="lazy" decoding="async">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24"><path d="M5 8h14M5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg>
         </div>
@@ -1060,6 +1067,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <div class="feature-desc">ブログ、メール、広告文、プレスリリースなど、すぐに使える50以上のプロテンプレート。</div>
       </div>
       <div class="feature-card reveal reveal-delay-4">
+        <img class="portfolio-context-photo" src="images/portfolio/multilingual-draft.webp" alt="並べた二言語の原稿とヘッドホン" width="672" height="420" loading="lazy" decoding="async">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </div>
@@ -1067,6 +1075,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <div class="feature-desc">日本語・英語・中国語など40言語に対応。海外向けの文章もそのまま作れます。</div>
       </div>
       <div class="feature-card reveal reveal-delay-5">
+        <img class="portfolio-context-photo" src="images/portfolio/shared-editing.webp" alt="一台のノートパソコンで原稿を確認する二人" width="672" height="420" loading="lazy" decoding="async">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>

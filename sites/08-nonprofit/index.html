@@ -602,7 +602,10 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 .pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
-</style></head>
+</style><style>
+.portfolio-context-photo{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:10px;margin:0 0 1rem}.volunteer-activity-image{max-width:560px;margin-top:1.15rem}@media(max-width:540px){.campaigns-grid{grid-template-columns:minmax(0,1fr)}.campaign-card{min-width:0}}
+</style>
+</head>
 <body>
 
 <!-- NAV -->
@@ -718,6 +721,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
         <div class="section-label">Join Us</div>
         <h2>ボランティアとして<br>地球を守ろう</h2>
         <p>GreenHopeのボランティアネットワークに参加して、実際の環境保全活動に携わってみませんか？経験や専門知識は問いません。地球をよりよくしたいという気持ちがあれば大歓迎です。</p>
+        <img class="portfolio-context-photo volunteer-activity-image" src="images/portfolio/volunteer-shore.webp" alt="海岸に漂着したごみを仕分ける地域ボランティアのイメージ" width="672" height="420" loading="lazy" decoding="async">
         <ul class="volunteer-perks">
           <li>植林・清掃活動への参加</li>
           <li>活動記録・SNS発信のサポート</li>
@@ -882,18 +886,21 @@ const campaigns = [
   {
     bg: 'linear-gradient(135deg, #D8F3DC, #B7E4C7)',
     title: '東北の森を取り戻せ',
+    img: 'images/portfolio/campaign-forest.webp', imgAlt: '苗木を植える東北の森林再生ボランティアのイメージ',
     desc: '震災後に荒廃した森林地帯に5万本の木を植え、地域の生態系を回復させるプロジェクトです。',
     raised: 2850000, goal: 5000000, donors: 423, days: 24
   },
   {
     bg: 'linear-gradient(135deg, #E7F5FF, #BAE8FF)',
     title: '沖縄サンゴ礁保護2026',
+    img: 'images/portfolio/campaign-reef.webp', imgAlt: '沖縄の浅瀬でサンゴの苗床を見守るダイバーのイメージ',
     desc: '白化現象が進むサンゴ礁の保護と再生。ダイバーボランティアと共にサンゴの移植活動を行います。',
     raised: 1200000, goal: 3000000, donors: 287, days: 41
   },
   {
     bg: 'linear-gradient(135deg, #FFF3E0, #FFE0B2)',
     title: '全国1000校に環境教育を',
+    img: 'images/portfolio/campaign-classroom.webp', imgAlt: '環境教育キットに取り組む教室のイメージ',
     desc: '全国の小中学校に環境教育キットを届け、子供たちが気候変動について学べる機会を提供します。',
     raised: 780000, goal: 2000000, donors: 156, days: 67
   }
@@ -910,6 +917,7 @@ const partners = ['みどり共創基金', '青葉環境大学', 'うみまち�
 // ---- RENDER CAMPAIGNS ----
 document.getElementById('campaigns-grid').innerHTML = campaigns.map((c, i) => `
   <div class="campaign-card">
+    <img class="portfolio-context-photo campaign-activity-image" src="${c.img}" alt="${c.imgAlt}" width="672" height="420" loading="lazy" decoding="async">
     
     <div class="campaign-title">${c.title}</div>
     <p class="campaign-desc">${c.desc}</p>
